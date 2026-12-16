@@ -263,7 +263,8 @@ class Site:
         posta = a.get("eposta")
         govde = f"""<section class="bolum ilk duz"><h1>Bize ulaşın</h1>
 <p>Soru, konu önerisi, düzeltme ya da iş birliği teklifi için bize yazabilirsin.</p>
-{f'<h2>E-posta</h2><p><a class="dugme" href="mailto:{posta}">{posta}</a></p><p>İş birliği ve sponsorluk tekliflerinde kendini ve teklifini kısaca anlat. Kanal bilgileri <a href="/is-birligi/">İş birliği</a> sayfasında. Gelen her mesajı okuyoruz.</p>' if posta else ""}
+{f'<h2>E-posta</h2><p><a class="dugme" href="mailto:{posta}">{posta}</a></p><p>Gelen her mesajı okuyoruz.</p>' if posta else ""}
+<h2>İş birliği ve sponsorluk</h2><p>Marka, kurum ya da sponsorluk teklifin varsa önce kanal bilgilerine ve rakamlara göz at. Teklifinde kendini ve düşündüğün iş birliğini kısaca anlat.</p><p><a class="dugme" href="/is-birligi/">İş birliği sayfası</a></p>
 <h2>Sosyal medya</h2><p>Video konusu önermek için bir videonun <a href="{a['youtube']}">YouTube</a> yorumlarına yazabilir ya da <a href="{a['instagram']}">Instagram</a>'dan mesaj gönderebilirsin.</p>
 <p><a class="dugme ikinci" href="{a['youtube']}">{YT_LOGO}YouTube</a> <a class="dugme ikinci" href="{a['instagram']}">{IG_LOGO}Instagram</a></p>
 <h2>Bir hata mı gördün?</h2><p>Bir videoda yanlış bilgi fark ettiysen videonun adını ve hatayı e-postayla gönder. Kontrol edip gerekirse düzeltiyoruz.</p></section>"""
