@@ -1,6 +1,6 @@
 {
   "not": "Yalnızca gün, saat ve tür; konu yazma, sitede sürpriz kalıyor. Saatler Türkiye saati. Saat belli değilse yalnızca günü yaz (2026-12-20).",
-  "kaynak": "Hepsi 16 Aralık'ta YouTube Studio'daki planlı yayınlardan okundu.",
+  "kaynak": "16 Aralık'ta YouTube Studio'dan okundu; 17 Aralık'ta yeniden okundu: 28 Aralık 07.30 Short eklendi, 30 Aralık Short 19.00'a düzeltildi, Studio'da olmayan 2 Ocak Short çıkarıldı.",
   "yayinlar": [
     {
       "zaman": "2026-12-16T19:00",
@@ -59,6 +59,10 @@
       "tur": "Short"
     },
     {
+      "zaman": "2026-12-28T07:30",
+      "tur": "Short"
+    },
+    {
       "zaman": "2026-12-28T16:00",
       "tur": "Uzun video"
     },
@@ -67,11 +71,7 @@
       "tur": "Short"
     },
     {
-      "zaman": "2026-12-30T07:30",
-      "tur": "Short"
-    },
-    {
-      "zaman": "2027-01-02T19:00",
+      "zaman": "2026-12-30T19:00",
       "tur": "Short"
     },
     {
