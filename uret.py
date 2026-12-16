@@ -134,7 +134,7 @@ class Site:
 <a class="sosyal" href="{a['instagram']}" aria-label="Instagram">{IG_LOGO}</a>
 <a class="dugme abone" href="{a['youtube']}?sub_confirmation=1" aria-label="YouTube'da abone ol">{YT_LOGO}Abone ol</a></header>
 <main id="icerik">{govde}</main>
-<footer class="alt"><p>Gerçek Gibi 404</p><nav aria-label="Alt menü"><a href="{a['youtube']}">{YT_LOGO}YouTube</a><a href="{a['instagram']}">{IG_LOGO}Instagram</a><a href="/gizlilik/">Gizlilik</a></nav></footer>
+<footer class="alt"><p>Gerçek Gibi 404</p><nav aria-label="Alt menü"><a href="{a['youtube']}">{YT_LOGO}YouTube</a><a href="{a['instagram']}">{IG_LOGO}Instagram</a>{f'<a href="mailto:{a["eposta"]}">{a["eposta"]}</a>' if a.get("eposta") else ""}<a href="/gizlilik/">Gizlilik</a></nav></footer>
 </body></html>"""
 
     def kart(self, d, sira=None, etiket="h3"):
