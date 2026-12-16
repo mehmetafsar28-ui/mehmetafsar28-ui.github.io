@@ -134,7 +134,7 @@ class Site:
 <a class="sosyal" href="{a['instagram']}" aria-label="Instagram">{IG_LOGO}</a>
 <a class="dugme abone" href="{a['youtube']}?sub_confirmation=1" aria-label="YouTube'da abone ol">{YT_LOGO}Abone ol</a></header>
 <main id="icerik">{govde}</main>
-<footer class="alt"><p>Gerçek Gibi 404</p><nav aria-label="Alt menü"><a href="{a['youtube']}">{YT_LOGO}YouTube</a><a href="{a['instagram']}">{IG_LOGO}Instagram</a>{f'<a href="mailto:{a["eposta"]}">{a["eposta"]}</a>' if a.get("eposta") else ""}<a href="/iletisim/">Bize ulaşın</a><a href="/is-birligi/">İş birliği</a><a href="/nasil-hazirliyoruz/">Nasıl hazırlıyoruz?</a><a href="/gizlilik/">Gizlilik</a></nav></footer>
+<footer class="alt"><p>Gerçek Gibi 404</p><nav aria-label="Alt menü"><a href="{a['youtube']}">{YT_LOGO}YouTube</a><a href="{a['instagram']}">{IG_LOGO}Instagram</a>{f'<a href="mailto:{a["eposta"]}">{a["eposta"]}</a>' if a.get("eposta") else ""}<a href="/iletisim/">Bize ulaşın</a>{'<a href="/rehberler/">Rehberler</a>' if a.get("rehberler") else ""}<a href="/is-birligi/">İş birliği</a><a href="/nasil-hazirliyoruz/">Nasıl hazırlıyoruz?</a><a href="/gizlilik/">Gizlilik</a></nav></footer>
 </body></html>"""
 
     def kart(self, d, sira=None, etiket="h3"):
@@ -270,6 +270,15 @@ class Site:
 <h2>Bir hata mı gördün?</h2><p>Bir videoda yanlış bilgi fark ettiysen videonun adını ve hatayı e-postayla gönder. Kontrol edip gerekirse düzeltiyoruz.</p></section>"""
         return self.sayfa("/iletisim/", "Bize ulaşın", "Gerçek Gibi 404 ile iletişim: e-posta, YouTube ve Instagram.", govde)
 
+    def rehberler(self):
+        liste = "".join(f'<h2>{escape(r["ad"])}</h2><p>{escape(r["aciklama"])}</p>'
+                        f'<p><a class="dugme" href="/dosya/rehber/{r["dosya"]}" download aria-label="{escape(r["ad"])} rehberini indir">Rehberi indir</a> {escape(r["bilgi"])}</p>'
+                        for r in self.ayar.get("rehberler", []))
+        govde = f"""<section class="bolum ilk duz"><h1>Ücretsiz rehberler</h1>
+<p>Videolarda sözünü ettiğimiz rehberler burada. Üyelik ve e-posta gerekmez.</p>
+{liste}</section>"""
+        return self.sayfa("/rehberler/", "Ücretsiz rehberler", "Gerçek Gibi 404 videolarında anlatılan ücretsiz rehberleri PDF olarak indir.", govde)
+
     def nasil(self):
         govde = """<section class="bolum ilk duz"><h1>Videolarımızı nasıl hazırlıyoruz?</h1>
 <p>Gerçek Gibi 404'te yapay zekâ araçlarını açıkça kullanıyoruz. Bu sayfa neyin gerçek, neyin temsilî olduğunu anlatır.</p>
@@ -314,6 +323,8 @@ class Site:
         yield "tarih/index.html", self.tarih()
         yield "gizlilik/index.html", self.gizlilik()
         yield "iletisim/index.html", self.iletisim()
+        if self.ayar.get("rehberler"):
+            yield "rehberler/index.html", self.rehberler()
         yield "nasil-hazirliyoruz/index.html", self.nasil()
         yield "is-birligi/index.html", self.is_birligi()
         yield "404.html", self.yok()

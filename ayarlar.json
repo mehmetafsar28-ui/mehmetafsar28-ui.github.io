@@ -4,6 +4,10 @@
   "youtube": "https://www.youtube.com/@gercekgibi404",
   "instagram": "https://www.instagram.com/gercekgibi404/",
   "eposta": "info@gercekgibi404.com",
+  "rehberler": [
+    {"dosya": "claude-ile-video-otomasyonu.pdf", "ad": "Video çekmeden video: Claude ile otomasyon", "aciklama": "Kamera ve kurgu programı olmadan kısa video üretmenin 6 adımı ve kopyalayıp yapıştıracağın hazır komutlar.", "bilgi": "PDF, 2 sayfa"},
+    {"dosya": "instagram-asistani-kurulum-rehberi.pdf", "ad": "Claude'a Instagram asistanı kurma", "aciklama": "Claude'a Instagram için 13 komut ekleyen ücretsiz paketin kurulumu ve komutların ne işe yaradığı.", "bilgi": "PDF, 2 sayfa"}
+  ],
   "gruplar": [
     {"ad": "Türk ve Osmanlı tarihi", "seriler": [
       {"liste": "PLAYb_i6NpQNk", "slug": "selcuklular", "ad": "Selçuklular", "aciklama": "Oğuz bozkırından başlayan belgesel dizisi.", "sirali": false},

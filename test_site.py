@@ -165,6 +165,16 @@ class Uret(unittest.TestCase):
                     hedef = h / bag.lstrip("/")
                     self.assertTrue((hedef / "index.html").exists() if bag.endswith("/") else hedef.exists(), f"{f}: {bag}")
 
+    def test_rehber_dosyalari_siteye_konur(self):
+        ayar = uret.oku("ayarlar.json")
+        with tempfile.TemporaryDirectory() as t:
+            h = Path(t) / "yayin"
+            uret.yaz(uret.Site(ayar, uret.oku("veri.json"), uret.oku("takvim.json")), h)
+            sayfa = (h / "rehberler/index.html").read_text("utf-8")
+            for r in ayar["rehberler"]:
+                self.assertIn("/dosya/rehber/" + r["dosya"], sayfa)
+                self.assertTrue((h / "dosya/rehber" / r["dosya"]).read_bytes().startswith(b"%PDF"))
+
 
 if __name__ == "__main__":
     unittest.main()
