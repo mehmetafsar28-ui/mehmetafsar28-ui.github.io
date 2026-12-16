@@ -83,10 +83,7 @@ def gorunen_bilgi(kimlik, sayfa, simdi=None):
     if not (baslik and kanal and gun):
         return None
     tarih = datetime(int(gun[3]), AYLAR.index(gun[2]) + 1, int(gun[1]), 12, tzinfo=timezone.utc)
-    once = re.search(r"(\d+) (saniye|dakika|saat) önce", json.dumps(ust.get("relativeDateText", {}), ensure_ascii=False))
-    if once:
-        birim = {"saniye": "seconds", "dakika": "minutes", "saat": "hours"}[once[2]]
-        tarih = (simdi or datetime.now(timezone.utc)).replace(microsecond=0) - timedelta(**{birim: int(once[1])})
+    tarih = once_kac(json.dumps(ust.get("relativeDateText", {}), ensure_ascii=False), simdi) or tarih
     # Uzun adresler "..." ile kısaltılmış görünür; tam adres bağlantının içindedir. Konumlar UTF-16 sayılır.
     metin = alt.get("attributedDescription", {})
     ham = metin.get("content", "").encode("utf-16-le")
@@ -97,7 +94,44 @@ def gorunen_bilgi(kimlik, sayfa, simdi=None):
             bas = r.get("startIndex", 0) * 2
             ham = ham[:bas] + hedef.encode("utf-16-le") + ham[bas + r["length"] * 2:]
     return {"id": kimlik, "kanal": kanal, "baslik": baslik, "tarih": tarih.isoformat(),
-            "aciklama": ham.decode("utf-16-le"), "short": "/shorts/" in adres[1], "yaklasik": True}
+            "aciklama": ham.decode("utf-16-le"), "short": "/shorts/" in adres[1]}
+
+
+def once_kac(metin, simdi=None):
+    """"15 saat önce" yazısını tarihe çevirir. Saat düzeyinde yazı yoksa None."""
+    once = re.search(r"(\d+) (saniye|dakika|saat) önce", metin)
+    if not once:
+        return None
+    birim = {"saniye": "seconds", "dakika": "minutes", "saat": "hours"}[once[2]]
+    return (simdi or datetime.now(timezone.utc)).replace(microsecond=0) - timedelta(**{birim: int(once[1])})
+
+
+def listedeki_basliklar(sayfa, simdi=None):
+    """Oynatma listesi sayfasındaki video kartları. Açıklama bu sayfada yoktur; kayıt "eksik" işaretlenir."""
+    m = re.search(r"ytInitialData\s*=\s*(?={)", sayfa)
+    sonuc = {}
+
+    def gez(o):
+        if isinstance(o, list):
+            for v in o:
+                gez(v)
+        elif isinstance(o, dict):
+            ust = ara(o.get("metadata", {}), "title") if o.get("contentId") else None
+            if not (isinstance(ust, dict) and ust.get("content")):
+                for v in o.values():
+                    gez(v)
+                return
+            sure = re.search(r'"text": "((?:\d+:)?\d+:\d\d)"', json.dumps(o.get("contentImage", {})))
+            saniye = 0
+            for parca in (sure[1].split(":") if sure else []):
+                saniye = saniye * 60 + int(parca)
+            tarih = once_kac(json.dumps(o["metadata"], ensure_ascii=False), simdi) or (simdi or datetime.now(timezone.utc)).replace(microsecond=0)
+            sonuc[o["contentId"]] = {"baslik": ust["content"], "tarih": tarih.isoformat(), "aciklama": "",
+                                     "short": 0 < saniye <= 180, "eksik": True}
+
+    if m:
+        gez(json.JSONDecoder().raw_decode(sayfa[m.end():])[0])
+    return sonuc
 
 
 def videoyu_oku(kimlik, getir=indir):
@@ -139,10 +173,7 @@ def guncelle(ayar, eski, getir=indir):
         for v in kayitlar:
             if v["kanal"] != ayar["kanal_kimligi"]:
                 continue
-            if v.get("yaklasik") and v["id"] in videolar:
-                videolar[v["id"]]["baslik"] = v["baslik"]  # kesin tarih ve metin korunur
-            else:
-                videolar[v["id"]] = {k: v[k] for k in ("baslik", "tarih", "aciklama", "short")}
+            videolar[v["id"]] = {k: v[k] for k in ("baslik", "tarih", "aciklama", "short")}
             gorulen.add(v["id"])
 
     kanal_okundu = False
@@ -153,23 +184,29 @@ def guncelle(ayar, eski, getir=indir):
         uyari.append(f"Kanal akışı okunamadı, sayfalardan okunuyor: {hata}")
         # Yedek yol: "UU" listesi kanalın bütün yüklemeleridir, en yenisi başta.
         try:
-            yuklemeler = sayfadan_sira(getir("https://www.youtube.com/playlist?list=UU" + ayar["kanal_kimligi"][2:]))
-        except OSError as hata2:
-            yuklemeler = []
+            sayfa = getir("https://www.youtube.com/playlist?list=UU" + ayar["kanal_kimligi"][2:])
+            yuklemeler, kartlar = sayfadan_sira(sayfa), listedeki_basliklar(sayfa)
+        except (OSError, ValueError) as hata2:
+            yuklemeler, kartlar = [], {}
             uyari.append(f"Yükleme listesi okunamadı: {hata2}")
         gorulen.update(v for v in yuklemeler if v in videolar)
         kanal_okundu = bool(yuklemeler)
-        for i, kimlik in enumerate(yuklemeler):
-            if i >= AKIS_SINIRI and kimlik in videolar:
-                continue
+        for kimlik in yuklemeler:
+            if kimlik in videolar and kimlik in kartlar:
+                videolar[kimlik]["baslik"] = kartlar[kimlik]["baslik"]
+        # YouTube sık isteği reddeder: yalnız yeni ya da eksik videoların sayfası, turda en çok 3 tane açılır.
+        yeniler = [k for k in yuklemeler if k not in videolar or videolar[k].get("eksik")]
+        for i, kimlik in enumerate(yeniler):
             try:
-                kayit = videoyu_oku(kimlik, getir)
+                kayit = videoyu_oku(kimlik, getir) if i < 3 else None
             except (OSError, ValueError):
                 kayit = None
             if kayit:
                 isle([kayit])
             else:
-                uyari.append(f"Video sayfası okunamadı: {kimlik}")
+                uyari.append(f"Açıklaması sonra tamamlanacak: {kimlik}")
+                if kimlik in kartlar:
+                    videolar.setdefault(kimlik, kartlar[kimlik])
 
     for seri in (s for g in ayar["gruplar"] for s in g["seriler"]):
         kimlik = seri["liste"]

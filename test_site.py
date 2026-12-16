@@ -85,6 +85,20 @@ class Guncelle(unittest.TestCase):
         s, _ = guncelle.guncelle(AYAR, s, getir({**tablo, "playlist?list": ""}))
         self.assertEqual(s["listeler"]["PL1"], ["bbbbbbbbbbb", "aaaaaaaaaaa"])
 
+    def test_video_sayfasi_reddedilirse_listeden_eklenir_sonra_tamamlanir(self):
+        kart = lambda i, b, s: {"lockupViewModel": {"contentId": i, "contentImage": {"o": {"text": s}}, "metadata": {"m": {"title": {"content": b}}}}}
+        a, b = "aaaaaaaaaaa", "bbbbbbbbbbb"
+        liste = "ytInitialData = " + json.dumps({"c": [kart(b, "Yeni", "1:02"), kart(a, "Yeni ad", "6:35")]}).replace('": ', '":') + ";"
+        tablo = {"feeds": http(503), "list=UU1": liste, "list=PL1": "", "watch?v=": http(429)}
+        s, _ = guncelle.guncelle(AYAR, {"videolar": {a: self.ESKI["videolar"]["v1"]}}, getir(tablo))
+        self.assertEqual((s["videolar"][b]["baslik"], s["videolar"][b]["short"], s["videolar"][b]["eksik"]), ("Yeni", True, True))
+        self.assertEqual((s["videolar"][a]["baslik"], s["videolar"][a]["tarih"]), ("Yeni ad", "2026-01-01T00:00:00+00:00"))
+        ilk = s["videolar"][b]["tarih"]
+        s, _ = guncelle.guncelle(AYAR, s, getir(tablo))
+        self.assertEqual(s["videolar"][b]["tarih"], ilk)
+        s, _ = guncelle.guncelle(AYAR, s, getir({"channel_id": akis((b, "Yeni", True)), "playlist_id": akis(), "oembed": "{}"}))
+        self.assertNotIn("eksik", s["videolar"][b])
+
     def test_oynatici_bilgisi_yoksa_gorunen_yazidan_okunur(self):
         veri = {"contents": [{"videoPrimaryInfoRenderer": {"title": {"runs": [{"text": "Yeni"}]}, "dateText": {"simpleText": "15 Ara 2026"}}},
                              {"videoSecondaryInfoRenderer": {"owner": {"browseId": KANAL}, "attributedDescription": {
@@ -93,7 +107,7 @@ class Guncelle(unittest.TestCase):
         sayfa = f'<link rel="canonical" href="https://www.youtube.com/shorts/v9"> var ytInitialData = {json.dumps(veri)};'
         self.assertEqual(guncelle.videoyu_oku("v9", getir({"watch": sayfa})), {
             "id": "v9", "kanal": KANAL, "baslik": "Yeni", "tarih": "2026-12-15T12:00:00+00:00",
-            "aciklama": "😀 bak https://a.org/uzun son", "short": True, "yaklasik": True})
+            "aciklama": "😀 bak https://a.org/uzun son", "short": True})
 
     def test_sayaclar(self):
         yt, ig = '"accessibilityLabel":"1,2 bin abone, 51 video"', '<meta content="12,3 B Takip&#xe7;i, 12 Takip"'
