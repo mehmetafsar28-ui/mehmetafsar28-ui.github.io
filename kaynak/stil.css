@@ -156,6 +156,8 @@ main>.bolum:last-of-type{padding-bottom:4rem}
 .duz{max-width:50rem}
 .duz h2{font-size:1.4rem;margin:2rem 0 .5rem}
 .duz p{margin-bottom:.8rem}
+.duz ul{list-style:disc;padding-left:1.4rem;margin-bottom:.8rem}
+.duz li{margin-bottom:.25rem}
 .yok{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3rem;min-height:70vh;padding:3rem var(--kenar)}
 .yok .maskot{width:min(20rem,60vw)}
 .yok div{max-width:30rem}

@@ -134,7 +134,7 @@ class Site:
 <a class="sosyal" href="{a['instagram']}" aria-label="Instagram">{IG_LOGO}</a>
 <a class="dugme abone" href="{a['youtube']}?sub_confirmation=1" aria-label="YouTube'da abone ol">{YT_LOGO}Abone ol</a></header>
 <main id="icerik">{govde}</main>
-<footer class="alt"><p>Gerçek Gibi 404</p><nav aria-label="Alt menü"><a href="{a['youtube']}">{YT_LOGO}YouTube</a><a href="{a['instagram']}">{IG_LOGO}Instagram</a>{f'<a href="mailto:{a["eposta"]}">{a["eposta"]}</a>' if a.get("eposta") else ""}<a href="/iletisim/">Bize ulaşın</a><a href="/gizlilik/">Gizlilik</a></nav></footer>
+<footer class="alt"><p>Gerçek Gibi 404</p><nav aria-label="Alt menü"><a href="{a['youtube']}">{YT_LOGO}YouTube</a><a href="{a['instagram']}">{IG_LOGO}Instagram</a>{f'<a href="mailto:{a["eposta"]}">{a["eposta"]}</a>' if a.get("eposta") else ""}<a href="/iletisim/">Bize ulaşın</a><a href="/is-birligi/">İş birliği</a><a href="/nasil-hazirliyoruz/">Nasıl hazırlıyoruz?</a><a href="/gizlilik/">Gizlilik</a></nav></footer>
 </body></html>"""
 
     def kart(self, d, sira=None, etiket="h3"):
@@ -172,7 +172,7 @@ class Site:
 {self.tarih_seridi()}<section class="bolum" id="seriler"><h2>Seriler</h2>{gruplar}</section>
 <section class="hakkinda" id="hakkinda"><div><h2>Hakkında</h2>
 <p>Gerçek Gibi 404 iki tür hikâye anlatır: tarihte yaşanmış olaylar ve bilgisayarda çalıştırılan deneyler.</p>
-<p>Tarih videolarındaki çizimler temsilîdir. Deney videoları bir bilgisayar modelidir; sonuçları gerçek hayat için tavsiye değildir.</p>
+<p>Tarih videolarındaki çizimler temsilîdir. Deney videoları bir bilgisayar modelidir; sonuçları gerçek hayat için tavsiye değildir. Yapay zekâyı nerede kullandığımızı <a href="/nasil-hazirliyoruz/">Nasıl hazırlıyoruz?</a> sayfasında anlattık.</p>
 <p>Bir konu önermek ya da bize ulaşmak istersen <a href="/iletisim/">Bize ulaşın</a> sayfasına bak.</p>
 <a class="dugme" href="{a['youtube']}?sub_confirmation=1">{YT_LOGO}YouTube'da abone ol</a> <a class="dugme ikinci" href="{a['instagram']}">{IG_LOGO}Instagram'da takip et</a></div></section>
 <script type="application/json" id="takvim">{json_gom(takvim)}</script>
@@ -263,11 +263,45 @@ class Site:
         posta = a.get("eposta")
         govde = f"""<section class="bolum ilk duz"><h1>Bize ulaşın</h1>
 <p>Soru, konu önerisi, düzeltme ya da iş birliği teklifi için bize yazabilirsin.</p>
-{f'<h2>E-posta</h2><p><a class="dugme" href="mailto:{posta}">{posta}</a></p><p>İş birliği ve sponsorluk tekliflerinde kendini ve teklifini kısaca anlat. Gelen her mesajı okuyoruz.</p>' if posta else ""}
+{f'<h2>E-posta</h2><p><a class="dugme" href="mailto:{posta}">{posta}</a></p><p>İş birliği ve sponsorluk tekliflerinde kendini ve teklifini kısaca anlat. Kanal bilgileri <a href="/is-birligi/">İş birliği</a> sayfasında. Gelen her mesajı okuyoruz.</p>' if posta else ""}
 <h2>Sosyal medya</h2><p>Video konusu önermek için bir videonun <a href="{a['youtube']}">YouTube</a> yorumlarına yazabilir ya da <a href="{a['instagram']}">Instagram</a>'dan mesaj gönderebilirsin.</p>
 <p><a class="dugme ikinci" href="{a['youtube']}">{YT_LOGO}YouTube</a> <a class="dugme ikinci" href="{a['instagram']}">{IG_LOGO}Instagram</a></p>
 <h2>Bir hata mı gördün?</h2><p>Bir videoda yanlış bilgi fark ettiysen videonun adını ve hatayı e-postayla gönder. Kontrol edip gerekirse düzeltiyoruz.</p></section>"""
         return self.sayfa("/iletisim/", "Bize ulaşın", "Gerçek Gibi 404 ile iletişim: e-posta, YouTube ve Instagram.", govde)
+
+    def nasil(self):
+        govde = """<section class="bolum ilk duz"><h1>Videolarımızı nasıl hazırlıyoruz?</h1>
+<p>Gerçek Gibi 404'te yapay zekâ araçlarını açıkça kullanıyoruz. Bu sayfa neyin gerçek, neyin temsilî olduğunu anlatır.</p>
+<h2>Araştırma ve senaryo</h2><p>Her video bir konu ve araştırma aşamasıyla başlar. Senaryo taslakları yapay zekâ araçlarıyla hazırlanır; iki ayrı yapay zekâ birbirinin metnini kontrol eder. Konuyu, senaryoyu ve yayını kanalın sahibi onaylar.</p>
+<p>Yapay zekâ da insan da hata yapabilir. Bu yüzden düzeltme bildirimlerini önemsiyoruz.</p>
+<h2>Anlatım sesi</h2><p>Videolardaki Türkçe anlatım, yapay zekâyla üretilmiş bir sestir. Gerçek bir kişinin sesi taklit edilmez.</p>
+<h2>Görseller ve animasyon</h2><p>Tarih videolarındaki çizimler ve canlandırmalar temsilîdir. Bunlar o döneme ait fotoğraf ya da belge değildir; kişilerin yüzleri, kıyafetleri ve mekânlar hayal gücüyle çizilmiştir.</p>
+<p>Bazı animasyonlar ve deney videoları bilgisayar koduyla hazırlanır.</p>
+<h2>Deneyler</h2><p>"100 kişilik deney" gibi videolar bilgisayarda çalıştırılan modellerdir. Sonuçlar modelin kurallarına göre çıkar; gerçek hayat için tavsiye ya da kanıt değildir.</p>
+<h2>Alternatif tarih</h2><p>"Ya şöyle olsaydı?" videoları kurgudur. Bu videolarda gerçekte yaşananla hayal edilen kısım açıkça ayrılır.</p>
+<h2>YouTube etiketi</h2><p>Yapay zekâyla üretilmiş gerçekçi görüntü ya da ses içeren videolarda YouTube'un "değiştirilmiş veya yapay içerik" bildirimini kullanırız.</p>
+<h2>Hata bildirimi</h2><p>Bir videoda yanlış bilgi gördüysen <a href="/iletisim/">Bize ulaşın</a> sayfasındaki e-posta adresine videonun adını ve hatayı yaz. Kontrol edip gerekirse düzeltme notu ekliyoruz.</p></section>"""
+        return self.sayfa("/nasil-hazirliyoruz/", "Videolarımızı nasıl hazırlıyoruz?",
+                          "Gerçek Gibi 404 videolarında yapay zekâ nerede kullanılır, neler temsilîdir ve hatalar nasıl düzeltilir.", govde)
+
+    def is_birligi(self):
+        a = self.ayar
+        posta = a.get("eposta")
+        sayilar = [(self.sayac[ad], birim, a[ad]) for ad, birim in (("youtube", "YouTube abonesi"), ("instagram", "Instagram takipçisi")) if self.sayac.get(ad)]
+        sayilar.append((f"{len(self.v)}+", "video", "/videolar/"))
+        sayac = "".join(f'<a href="{adres}"><b>{escape(s)}</b> {birim}</a>' for s, birim, adres in sayilar)
+        seriler = "".join(f"<li><b>{escape(s['ad'])}:</b> {escape(s['aciklama'])}</li>" for s in self.seriler if s["slug"] != "kanal-hakkinda")
+        govde = f"""<section class="bolum ilk duz"><h1>İş birliği</h1>
+<p>Gerçek Gibi 404, Türk ve Osmanlı tarihini, bilgisayar deneylerini ve şaşırtıcı gerçek hikâyeleri anlatan Türkçe bir YouTube ve Instagram kanalıdır.</p>
+<p class="sayac">{sayac}</p>
+<h2>Ne yayınlıyoruz?</h2><p>Her gün bir kısa video (YouTube Shorts ve Instagram Reels) ve her hafta bir uzun belgesel.</p><ul>{seriler}</ul>
+<h2>Neler yapabiliriz?</h2><ul><li>Bir videoda kısa sponsor bölümü</li><li>Konusu kanala uyan bir ürün ya da hizmetin tanıtımı</li><li>Müze, yayınevi, kurum ya da şehir için tarih anlatısı</li></ul>
+<p>Sponsorlu videolar YouTube'da "ücretli tanıtım" olarak işaretlenir ve videoda açıkça söylenir.</p>
+<h2>Neleri kabul etmiyoruz?</h2><p>Bahis ve kumar, yatırım tavsiyesi, kanıtlanmamış sağlık iddiaları ve siyasi propaganda içeren teklifler.</p>
+<h2>İzleyici bilgisi</h2><p>Yaş, ülke ve izlenme gibi ayrıntılı veriler, teklif aşamasında YouTube Studio'dan güncel olarak paylaşılır.</p>
+{f'<h2>Teklif gönder</h2><p>Kendini, markanı ve düşündüğün iş birliğini kısaca anlat.</p><p><a class="dugme" href="mailto:{posta}?subject=İş birliği">{posta}</a></p>' if posta else ""}
+<p>Kanalın nasıl hazırlandığını <a href="/nasil-hazirliyoruz/">Videolarımızı nasıl hazırlıyoruz?</a> sayfasında okuyabilirsin.</p></section>"""
+        return self.sayfa("/is-birligi/", "İş birliği", "Gerçek Gibi 404 ile sponsorluk ve iş birliği: kanal bilgileri, rakamlar ve iletişim.", govde)
 
     def yok(self):
         govde = f"""<section class="yok">{MASKOT.format(yuk=850)}<div><h1>Bu sayfa gerçek gibi ama yok</h1><p>Adres yanlış yazılmış ya da video yayından kalkmış olabilir.</p><a class="dugme" href="/videolar/">Videolara dön</a></div></section>"""
@@ -279,6 +313,8 @@ class Site:
         yield "tarih/index.html", self.tarih()
         yield "gizlilik/index.html", self.gizlilik()
         yield "iletisim/index.html", self.iletisim()
+        yield "nasil-hazirliyoruz/index.html", self.nasil()
+        yield "is-birligi/index.html", self.is_birligi()
         yield "404.html", self.yok()
         for s in self.seriler:
             yield f"seri/{s['slug']}/index.html", self.seri(s)
