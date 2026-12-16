@@ -7,6 +7,7 @@ import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
 from html import unescape
 from pathlib import Path
 
@@ -53,6 +54,25 @@ def sayfadan_sira(sayfa):
     return list(dict.fromkeys(re.findall(r'"(?:contentId":"|entityId":"shorts-shelf-item-)([\w-]{11})"', sayfa)))
 
 
+def videoyu_oku(kimlik, getir=indir):
+    """Akış bozukken tek videonun bilgisini kendi sayfasından okur. Okunamazsa None."""
+    sayfa = getir("https://www.youtube.com/watch?v=" + kimlik)
+
+    def bul(desen):
+        m = re.search(desen, sayfa)
+        return m and m[1]
+
+    metin = r'("(?:[^"\\]|\\.)*")'
+    baslik = bul(rf'"videoDetails":\{{"videoId":"{re.escape(kimlik)}","title":{metin}')
+    kanal, tarih = bul(r'"externalChannelId":"([^"]+)"'), bul(r'"publishDate":"([^"]+)"')
+    if not (baslik and kanal and tarih):
+        return None
+    return {"id": kimlik, "kanal": kanal, "baslik": json.loads(baslik),
+            "tarih": datetime.fromisoformat(tarih).astimezone(timezone.utc).isoformat(),
+            "aciklama": json.loads(bul(rf'"shortDescription":{metin}') or '""'),
+            "short": f'<link rel="canonical" href="https://www.youtube.com/shorts/{kimlik}"' in sayfa}
+
+
 def yayinda_mi(kimlik, getir=indir):
     """Video silinmiş ya da gizlenmişse False. Emin olunamazsa True."""
     try:
@@ -81,14 +101,40 @@ def guncelle(ayar, eski, getir=indir):
         isle(akisi_coz(getir(AKIS + "channel_id=" + ayar["kanal_kimligi"])))
         kanal_okundu = True
     except (OSError, ET.ParseError) as hata:
-        uyari.append(f"Kanal akışı okunamadı: {hata}")
+        uyari.append(f"Kanal akışı okunamadı, sayfalardan okunuyor: {hata}")
+        # Yedek yol: "UU" listesi kanalın bütün yüklemeleridir, en yenisi başta.
+        try:
+            yuklemeler = sayfadan_sira(getir("https://www.youtube.com/playlist?list=UU" + ayar["kanal_kimligi"][2:]))
+        except OSError as hata2:
+            yuklemeler = []
+            uyari.append(f"Yükleme listesi okunamadı: {hata2}")
+        gorulen.update(v for v in yuklemeler if v in videolar)
+        kanal_okundu = bool(yuklemeler)
+        for i, kimlik in enumerate(yuklemeler):
+            if i >= AKIS_SINIRI and kimlik in videolar:
+                continue
+            try:
+                kayit = videoyu_oku(kimlik, getir)
+            except OSError:
+                kayit = None
+            if kayit:
+                isle([kayit])
+            else:
+                uyari.append(f"Video sayfası okunamadı: {kimlik}")
 
     for seri in (s for g in ayar["gruplar"] for s in g["seriler"]):
         kimlik = seri["liste"]
         try:
             kayitlar = akisi_coz(getir(AKIS + "playlist_id=" + kimlik))
         except (OSError, ET.ParseError) as hata:
-            uyari.append(f"{seri['ad']} okunamadı: {hata}")
+            uyari.append(f"{seri['ad']} akışı okunamadı, sayfadan okunuyor: {hata}")
+            try:
+                tam = sayfadan_sira(getir("https://www.youtube.com/playlist?list=" + kimlik))
+            except OSError as hata2:
+                tam = []
+                uyari.append(f"{seri['ad']} sayfası okunamadı: {hata2}")
+            if tam:
+                listeler[kimlik] = tam
             continue
         isle(kayitlar)
         sira = [v["id"] for v in kayitlar]
@@ -143,7 +189,7 @@ def main():
     yeni["sayac"], ek = sayaclar(ayar, eski.get("sayac", {}))
     uyari += ek
     for u in uyari:
-        print("UYARI:", u)
+        print("::warning::" + u.replace("\n", " "))  # GitHub'ın çalışma sayfasında görünür
     if not yeni["videolar"]:
         sys.exit("Hiç video okunamadı, veri.json değiştirilmedi.")
     yol.write_text(json.dumps(yeni, ensure_ascii=False, indent=1, sort_keys=True), "utf-8")

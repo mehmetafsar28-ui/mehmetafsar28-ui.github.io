@@ -46,9 +46,20 @@ class Guncelle(unittest.TestCase):
         self.assertEqual((s["listeler"]["PL1"], u), (["v1"], []))
 
     def test_okunamayan_akis_eski_veriyi_silmez(self):
-        s, u = guncelle.guncelle(AYAR, self.ESKI, getir({"feeds": http(500)}))
+        s, u = guncelle.guncelle(AYAR, self.ESKI, getir({"youtube.com": http(500)}))
         self.assertEqual(s, self.ESKI)
-        self.assertEqual(len(u), 2)
+        self.assertEqual(len(u), 4)
+
+    def test_akis_bozukken_sayfalardan_okunur(self):
+        def sayfa(i, kanal=KANAL):
+            return (f'<link rel="canonical" href="https://www.youtube.com/shorts/{i}">"videoDetails":{{"videoId":"{i}","title":"Yeni \\"1\\""}}'
+                    f'"shortDescription":"a\\nb" "publishDate":"2026-12-15T09:00:05-08:00" "externalChannelId":"{kanal}"')
+        a, b, c = "aaaaaaaaaaa", "bbbbbbbbbbb", "ccccccccccc"
+        s, _ = guncelle.guncelle(AYAR, {"videolar": {a: self.ESKI["videolar"]["v1"]}, "listeler": {"PL1": [a]}}, getir({
+            "feeds": http(503), "list=UU1": "".join(f'"contentId":"{i}"' for i in (b, c, a)), "list=PL1": f'"contentId":"{b}" "contentId":"{a}"',
+            "watch?v=" + b: sayfa(b), "watch?v=" + c: sayfa(c, "UC2"), "watch?v=" + a: "robot musun?"}))
+        self.assertEqual(s["videolar"][b], {"baslik": 'Yeni "1"', "tarih": "2026-12-15T17:00:05+00:00", "aciklama": "a\nb", "short": True})
+        self.assertEqual((s["videolar"][a]["baslik"], c in s["videolar"], s["listeler"]["PL1"]), ("Eski", False, [b, a]))
 
     def test_silinen_video_kalkar_belirsiz_kalir(self):
         for kod, kalir in ((404, False), (403, False), (500, True)):
@@ -111,6 +122,11 @@ class Uret(unittest.TestCase):
         self.assertNotIn("<script>", h)
         self.assertNotIn("#etiket", h)
         self.assertIn('href="https://a.com/b?x=1&amp;y=2"', h)
+
+    def test_adresteki_parantez_korunur(self):
+        h = uret.aciklama_html("https://a.org/x_(y) (bak https://a.org/z).")
+        self.assertIn('href="https://a.org/x_(y)"', h)
+        self.assertIn('href="https://a.org/z"', h)
 
     def test_site_yazilir_bos_seri_gizlenir_baglantilar_saglam(self):
         ayar = json.loads(json.dumps(AYAR))

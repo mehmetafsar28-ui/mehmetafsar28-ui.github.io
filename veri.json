@@ -239,6 +239,12 @@
    "short": false,
    "tarih": "2026-11-30T15:00:07+00:00"
   },
+  "QkG_T-cs1UE": {
+   "aciklama": "100 uykucu, 100 erkenci balıkçı. Erkenciler şafakta denizde ama az uyuyan daha çok hastalanıyor. Bir yılda kim daha çok balık tuttu? Tahminini yorumlara yaz.\n\nBu bir bilgisayar modeli. Sonuçları kuralları önceden belirlenmiş bir simülasyon üretti; gerçek hayat için tavsiye değil.\n\nSıradaki deneyde kimleri karşı karşıya koyalım? Yorumlara yaz. Böyle deneylerin devamı için abone ol, beğen ve bildirimleri aç.\n\n#deney #simülasyon #shorts",
+   "baslik": "100 Uykucu ve 100 Erkenci Balıkçı Denize Açıldı",
+   "short": true,
+   "tarih": "2026-12-14T17:30:38+00:00"
+  },
   "SAnZFc820ZA": {
    "aciklama": "10 kapı deneyi: Meraklılar ve temkinliler hazine arıyor. Yeni bir seçenek denemek mi daha iyi, bildiğin kapıda kalmak mı?\nSimülasyonu bilgisayarda 20, 200 ve 1.000 turla ayrı ayrı denedik, kazanan değişti. Bu bir model.\n\nHer grupta 100 kişi vardı, herkes ayrı oynadı. 10 kapının her birinin hazine verme ihtimali farklıydı ve oyun boyunca değişmedi. Herkes ilk turda rastgele bir kapı açtı. Sonra meraklılar %30, temkinliler %5 ihtimalle rastgele kapı seçti. Diğer turlarda, denedikleri kapılar arasından o ana kadar en çok işe yarayanı açtılar. Ana deney 200 turdu, toplamda daha çok hazine bulan grup kazandı. Kuralları simülasyonu çalıştırmadan önce belirledik, sonuca göre değiştirmedik.\n\nSonuçlar (her ayarda 1.000 deneme):\n• Seçtiğimiz ayar, 200 tur: meraklılar 741, temkinliler 259.\n• 20 tur: meraklılar 986, temkinliler 14.\n• 1.000 tur: meraklılar 1, temkinliler 999.\n• 200 turda meraklıların rastgele kapı seçme ihtimali %36 olunca: meraklılar 475, temkinliler 525.\n\n20 ve 1.000 tur, çalıştırmadan önce belirlediğimiz ayrı kontrollerdi. Kapı sayısını, tur sayısını ve iki grubun rastgele seçme ihtimalini de tek tek %20 azaltıp artırdık. Bu 8 ayarın 7'sinde meraklılar önde kaldı (546 ile 934 arasında), %36 ayarında kazanan değişti. Bu yüzden net kazanan yok. Başka kurallar farklı sonuç verebilir.\n\n200 turluk grafik ve kapıların önündeki çubuklar 743. denemenin gerçek kaydıdır. 20 ve 1.000 tur sonuçları o denemenin devamı değildir. Bu denemeyi, en sık çıkan sonucu veren denemeler arasından, önceden belirlediğimiz yöntemle ortanca sonuçlara yakınlığına göre seçtik.\nKapılardan çıkan sürprizler, karakterler ve diğer sahneler temsilîdir. Bu bir modeldir, gerçek insanlar hakkında bir şey kanıtlamaz. Kumar, yatırım ya da risk alma tavsiyesi değildir.\n\n#Simülasyon #Deney #Shorts",
    "baslik": "10 Kapı Deneyi: Meraklılar mı, Temkinliler mi?",
@@ -247,7 +253,7 @@
   },
   "SkfP6_iGUss": {
    "aciklama": "1 milyon izlenen bir Shorts kaç para kazandırır? Bizim kanalda cevap bugün yine 0 TL. 1.000 aboneyi geçtik ama izlenme şartı henüz tamam değil.\n\nReklam geliri için 1.000 abonenin yanında son 12 ayda 4.000 saat geçerli izlenme ya da son 90 günde 10 milyon geçerli Shorts izlenmesi gerekiyor. Bizde geçerli izlenme 12 saat (YouTube Studio, 9 Aralık 2026 verisi).\n\n1 Şubat 2027'den itibaren yeni başvurularda bu sınırlar 8.000 saat ve 20 milyon Shorts oluyor. Programdaki kanalların Shorts reklam payı için son 90 günde 10 milyon Shorts izlenmesi gerekecek.\n\nVideodaki dolar rakamları tahmindir, YouTube ülke bazında resmî rakam yayınlamıyor. Türkiye için kullandığımız tahminler: Shorts'ta 1.000 izlenme başına yaklaşık 0,024 dolar (AIR Media-Tech), uzun videoda 0,18-0,80 dolar (Dynamoi, Karekod).\n\nSence ilk paramızı kaçıncı ayda kazanırız? Tahminini yorumlara yaz. Abone ol, beğen ve bildirimleri aç.\n\n#YouTube #ParaKazanmak #Shorts",
-   "baslik": "Bu Kanal 1 Milyon İzlense Kaç Para Kazanır?",
+   "baslik": "1.000 Aboneyi Geçtik Ama Para Kazanmıyoruz",
    "short": true,
    "tarih": "2026-12-14T17:00:37+00:00"
   },
@@ -263,11 +269,23 @@
    "short": true,
    "tarih": "2026-12-02T04:30:05+00:00"
   },
+  "bgDtfRdLcX0": {
+   "aciklama": "Üç Paşa kimdir? Enver, Talat ve Cemal Paşa, İttihat ve Terakki'nin en güçlü üç ismiydi. Ama Osmanlı'yı gerçekten birlikte mi yönettiler?\n\nEnver Paşa 1914'te Harbiye Nazırı oldu ve savaşta askerî harekâtın yönetimini üstlendi. Talat Paşa Dahiliye Nazırıydı; 3 Şubat 1917'de sadrazam oldu. Cemal Paşa 1914'te Bahriye Nazırı oldu, savaşta bu görevine ek olarak Suriye'deki Dördüncü Ordu'nun komutasını aldı ve uzun süre Şam'da kaldı. Güç eşit dağılmamıştı: karar merkezinde özellikle Enver ve Talat öne çıktı.\n\nİttihat ve Terakki serisinin 3. bölümü. Sıradaki son bölüm: İttihat ve Terakki'nin Sonu, Üç Paşanın Kaçışı ve Akıbeti.\n\nSence üç paşadan en etkilisi hangisiydi? Yorumlara yaz. Son bölümü kaçırmamak için abone ol, videoyu beğen ve bildirimleri aç.\n\nKAYNAKLAR\nTDV İslâm Ansiklopedisi, \"Enver Paşa\" (M. Şükrü Hanioğlu): https://islamansiklopedisi.org.tr/enver-pasa\nTDV İslâm Ansiklopedisi, \"Talat Paşa\" (M. Şükrü Hanioğlu): https://islamansiklopedisi.org.tr/talat-pasa\nTDV İslâm Ansiklopedisi, \"Cemal Paşa\" (M. Şükrü Hanioğlu): https://islamansiklopedisi.org.tr/cemal-pasa\n\nNOT\nGörev ve tarihleri TDV İslâm Ansiklopedisi'ndeki maddelerden aldık. \"Üç Paşa\" yaygın bir adlandırmadır; maddelerde bu adla geçmez. İstanbul-Şam haritasındaki rota temsilîdir. Metni bir tarihçi kontrol etmedi. Bir hata görürsen kaynağıyla birlikte yorumlara yazabilirsin.\n\nYAPAY ZEKÂ KULLANIMI\nBazı görüntüler yapay zekâyla üretilmiş temsilî canlandırmalardır; kişilerin gerçek görünüşünü göstermez. Anlatımda yapay zekâ sesi kullanıldı. Araştırma, senaryo ve kurguda da yapay zekâ asistanı kullanıldı.\n\n#İttihatVeTerakki #OsmanlıTarihi #Shorts",
+   "baslik": "Enver, Talat ve Cemal Paşa: Gerçekten Birlikte miydiler?",
+   "short": true,
+   "tarih": "2026-12-15T17:00:05+00:00"
+  },
   "bqd8D2funqg": {
    "aciklama": "Matematik bilen at olarak ünlenen Zeki Hans, soruları nasıl yanıtlıyordu?\nCevap, bugün \"Zeki Hans etkisi\" denen olayın da temelinde yatıyor.\n\nHans, cevapları toynağını yere vurarak veriyordu. 1904'te uzmanlardan oluşan bir komisyon hile bulamadı. Oskar Pfungst'un 1907 tarihli araştırması ise Hans'ın, insanların farkında olmadan verdiği küçük işaretlere tepki verdiği sonucuna vardı. Bu işaretler kişiden kişiye değişebiliyordu.\n\nBu video bir canlandırmadır. Kişiler, mekânlar ve sorular temsilîdir. Baş hareketi kolay anlaşılması için abartılmıştır.\n\n#ZekiHans #İlginçBilgiler #Shorts",
    "baslik": "Matematik Dehası mı, Hile mi? #ilginçbilgiler #shorts",
    "short": true,
    "tarih": "2026-11-29T22:37:03+00:00"
+  },
+  "btQsqw8h2SY": {
+   "aciklama": "100 inatçı, 100 uysal madenci, 300 gün. İnatçı kuyuyu bırakmıyor, uysal komşusunu dinliyor. Kim daha çok altın buldu? Tahminini yorumlara yaz.\n\nBu bir bilgisayar modeli. Sonuçları kuralları önceden belirlenmiş bir simülasyon üretti; gerçek hayat için tavsiye değil.\n\nSıradaki deneyde kimleri karşı karşıya koyalım? Yorumlara yaz. Böyle deneylerin devamı için abone ol, beğen ve bildirimleri aç.\n\n#deney #simülasyon #shorts",
+   "baslik": "100 İnatçı ve 100 Uysal Madenci Altın Aradı",
+   "short": true,
+   "tarih": "2026-12-15T04:30:09+00:00"
   },
   "dA2aJogZ-Ak": {
    "aciklama": "Firavunun işçileri neden grev yaptı? 3.100 yıldan uzun süre önce, kral mezarlarında çalışan işçiler erzakları verilmeyince işi bıraktı.\nMüzenin belgelenmiş ilk grev olarak tanıttığı olayı, Torino'daki papirüsten sade bir dille anlatıyoruz.\n\nBÖLÜMLER\n00:00 İşçiler işi bıraktı\n00:13 Bunu nereden biliyoruz?\n00:39 Bu işçiler kimdi?\n01:02 İlk protesto\n01:27 İşçiler ne istedi?\n01:53 Yeniden iş bıraktılar\n02:22 Ambarlarda bir şey yok\n02:53 Neleri bilmiyoruz?\n03:05 Neden grev yaptılar?\n\nÖNEMLİ NOT\nOlayın MÖ 1157'ye tarihlenmesi yaklaşıktır. Papirüste boşluklar vardır, bazı sözcükler ve tarihler tartışmalıdır. Çevirilerde ay ve mevsim adları farklı olduğu için bunları kullanmadık. On sekiz gün, ödemenin tam on sekiz gün geciktiği anlamına gelmez. Hırsızlık ve mezar soygunu suçlamaları birer iddiadır. Okuduğumuz kaynaklar olayın nasıl sonuçlandığını kesin olarak söylemiyor. Çizimler temsilidir. Videoya bir Mısır bilimci bakmadı.\n\nKAYNAKLAR\nMuseo Egizio (Mısır Müzesi), Torino, Grev Papirüsü:\nhttps://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/\nMuseo Egizio koleksiyon kaydı, Cat. 1880:\nhttps://collezioni.museoegizio.it/en-GB/material/Cat_1880\nPaul J. Frandsen'in 1990'da yayımlanan çevirisinin libcom.org'daki kopyası:\nhttps://libcom.org/article/records-strike-egypt-under-ramses-iii-c1157bce\nÇevirinin basılı asıl kaynağına ulaşamadık. Metni aynen kullanmadık, bilgileri kendi cümlelerimizle özetledik.\nGuinness World Records, kayıtlara geçmiş ilk grev:\nhttps://guinnessworldrecords.com/world-records/first-recorded-strike",

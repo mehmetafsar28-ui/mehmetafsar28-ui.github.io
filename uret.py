@@ -42,8 +42,11 @@ def aciklama_html(metin):
     cikti = []
     for i, p in enumerate(parcalar):
         if i % 2:
-            son = re.search(r"[.,;:!?)]*$", p).group()
-            url = p[:len(p) - len(son)] if son else p
+            url = p
+            # Adresin kendi parantezi kalsın: wiki/Seljuk_(warlord)
+            while url[-1] in ".,;:!?" or (url[-1] == ")" and url.count(")") > url.count("(")):
+                url = url[:-1]
+            son = p[len(url):]
             cikti.append(f'<a href="{escape(url)}" rel="noopener nofollow">{escape(url)}</a>{escape(son)}')
         else:
             cikti.append(escape(p))
