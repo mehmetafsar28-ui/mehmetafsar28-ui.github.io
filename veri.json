@@ -1,0 +1,399 @@
+{
+ "listeler": {
+  "PLAYb_i6NpQNk": [
+   "v1nuaZmNNos",
+   "ELmMwl_XUgE",
+   "nr7oO0Kj_Mo",
+   "LsK90ggn3zU"
+  ],
+  "PLBqVC8a_v1Dw": [
+   "BtK7uGcS-M8",
+   "ELmMwl_XUgE",
+   "nr7oO0Kj_Mo"
+  ],
+  "PLH3w7dTzrdpc": [
+   "WnVZ69iePEo",
+   "7igADrMFMZc",
+   "r3BHI_VNv4A"
+  ],
+  "PLJKFyS0qtskY": [
+   "Pw7Zf56Th48",
+   "dA2aJogZ-Ak",
+   "oI5BPe1EIzI",
+   "pmowlQVpUS4",
+   "-32WWYXpe_o",
+   "5N79GOTFOyU",
+   "M3hC721Hdtc"
+  ],
+  "PLJU6dXVmshNc": [
+   "hatYBbcEEwY",
+   "hYhzZtmJQBU"
+  ],
+  "PLOWlVhIEOW0M": [],
+  "PLTJllyss5KvE": [
+   "vW0RuhrvOF0",
+   "uRnLuFLzUWg",
+   "DBDdUtHYa98",
+   "-c58O7qGbUs",
+   "vSncYB6OU1k",
+   "SAnZFc820ZA",
+   "Xurfc4zPkls",
+   "3aet-H__g1o"
+  ],
+  "PLUK2j2km8SRA": [
+   "ouZAUsO-Svk",
+   "BydCB7aQyQQ",
+   "1jX5NA2UKvk",
+   "SkfP6_iGUss"
+  ],
+  "PLZGGN3mLDWyM": [
+   "PrAoyruQB2E",
+   "FgSo2p9xghY"
+  ],
+  "PLZdRdYcYtrBs": [
+   "2HeBqCfVPAs",
+   "2CkrczG8Aa4",
+   "FrZFjQUf6vk"
+  ],
+  "PLaoX0AvK9V-c": [
+   "ofPnzL1QSrA",
+   "0JMoOK8ACEw",
+   "6Xvx4bnN_4g"
+  ],
+  "PLbcgdpGF2g_E": [
+   "xfiqzG8rRTs",
+   "njZhJUqqn2o",
+   "pwxv2tPUPdg",
+   "6KSYmOxzJPc",
+   "s6tLxglPZXQ",
+   "IxRRhWidqPs",
+   "z7pRUiSs4cQ",
+   "7DXlnhkh9tg",
+   "1iqbqtBVCyQ",
+   "bqd8D2funqg",
+   "kNhdMCLzCWk",
+   "hYHNzkOTXz0",
+   "BdhPBeet3ZU",
+   "9d1md-UISJs",
+   "rHvyra8BLAE"
+  ]
+ },
+ "sayac": {
+  "instagram": "494",
+  "youtube": "1,07 bin"
+ },
+ "videolar": {
+  "-32WWYXpe_o": {
+   "aciklama": "Estonya, kişi başına gayrisafi yurt içi hasılada 2021'de Letonya'nın yüzde 20, 2025'te yüzde 7 önündeydi. Bu süredeki değişime üretim ve nüfus açısından bakıyoruz.\n\nKaynak: Dünya Bankası, 11 Kasım 2026 güncellemesi. Satın alma gücü paritesi (SGP) ile, sabit 2021 uluslararası doları. Nüfus verileri de Dünya Bankası'ndan. Yüzdeler kendi hesabımız.\nYüzde 59 ve yüzde 41, farktaki daralmanın logaritmik ayrıştırmasıdır. Neden-sonuç kanıtı değildir. Kişi başına gayrisafi yurt içi hasıla, maaş demek değildir. Veriler sonradan güncellenebilir.\nhttps://api.worldbank.org/v2/country/EST;LVA/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=200&date=2000:2025\nhttps://api.worldbank.org/v2/country/EST;LVA/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2025\n\nAnlatıcı sesi yapay zekâyla üretildi. Araştırma, metin ve grafiklerin hazırlanmasında da yapay zekâdan yararlanıldı.\nSes modeli: yazgı-tts-1, Erkam Kavak (Apache 2.0)\nhttps://huggingface.co/erkamk/yazgi-tts-1",
+   "baslik": "Estonya–Letonya Farkı Nasıl Azaldı?",
+   "short": true,
+   "tarih": "2026-11-29T22:50:12+00:00"
+  },
+  "-c58O7qGbUs": {
+   "aciklama": "Affetmek mi, kin tutmak mı daha çok puan kazandırır? Oyun teorisi deneyi: Affedenler ve kin tutanlar.\nİki köylük simülasyonu bilgisayarda 1.000 kez çalıştırdık. Bu bir model, gerçek ilişkiler için tavsiye değil.\n\nHer köyde 80 köylü ve 20 fırsatçı vardı. 1.000 tur boyunca herkes rastgele eşleşti. Fırsatçılar iş birliğini hep bozdu. Diğerlerinin kararı her turda %5 ihtimalle yanlışlıkla tersine döndü. Videodaki \"hata\" bu.\nTek fark: Kin tutan, kendisine karşı iş birliğini bir kez bozan kişiyle artık hep bozmayı seçti. Affeden yalnızca o kişiyle son buluşmasına baktı. Karşısındaki bozduysa %50 ihtimalle yeniden iş birliği yapmayı seçti.\nPuanlar: İkisi de iş birliği yaparsa 3-3, ikisi de bozarsa 1-1. Biri bozarsa bozan 5, diğeri 0. Fırsatçılar dışındaki köylülerin ortalama puanı yüksek olan köy kazandı. Kuralları simülasyonu çalıştırmadan önce belirledik, sonuca göre değiştirmedik.\n\nSonuçlar (her ayarda 1.000 deneme):\n• 20 fırsatçı: affedenler 1.000, kin tutanlar 0. Kişi başına ortanca puan 2.413 ve 2.065.\n• 50 fırsatçı: affedenler 1.000, kin tutanlar 0. Fark küçüldü: 1.670 ve 1.608.\n• Hiç fırsatçı yokken de affedenler 1.000, kin tutanlar 0.\n\nFırsatçı sayısını, hata ihtimalini, affetme ihtimalini ve tur sayısını tek tek %20 azaltıp artırdık. Toplam 11 ayarın hepsinde denemelerin tamamını affedenler kazandı. Çok fırsatçı olunca kin tutanların önde olabileceğini düşünüyorduk, ama denediğimiz 50 fırsatçıda öyle olmadı. Daha çok fırsatçıyla ya da başka puanlarla sonuç değişebilir.\n\nGrafikte 527. denemenin gerçek kaydı var. O denemede 50. ve 100. turda kin tutanlar çok az öndeydi. Bu denemeyi, en sık çıkan sonucu veren denemeler arasından, önceden belirlediğimiz yöntemle ortanca sonuçlara yakınlığına göre seçtik.\nKöyler, karakterler ve diğer sahneler temsilîdir. Bu bir modeldir, gerçek insanlar hakkında bir şey kanıtlamaz.\n\n#Simülasyon #OyunTeorisi #Shorts",
+   "baslik": "Affedenler ve Kin Tutanlar: 2 Köy, 1.000 Deneme",
+   "short": true,
+   "tarih": "2026-12-03T06:30:33+00:00"
+  },
+  "0JMoOK8ACEw": {
+   "aciklama": "Kapı kilitli, oda boş. Ama yerde yeni bir iz var ve kil hâlâ ıslak. Kilitli odaya nasıl girildi?\nParmak İzi: Kil Kasabası, Dedektif Boncuk'un gizemini anlatan bir mini dizi. Kil animasyonu tarzında, yapay zekâ ile üretildi.\n\n2. Bölüm: Islak Kil\nSence bu izi kim bıraktı? Tahminini yorumlara yaz. Hikâye 3. bölümde devam ediyor.\n\nHikâye, karakterler ve kasaba kurgudur.\n\n#Parmakİzi #MiniDizi #Shorts",
+   "baslik": "Kilitli Odaya Nasıl Girildi? | Parmak İzi 2. Bölüm",
+   "short": true,
+   "tarih": "2026-12-08T13:30:24+00:00"
+  },
+  "1iqbqtBVCyQ": {
+   "aciklama": "Japonya'da istasyon şefi olan kedi Tama'nın hikâyesi: Görevi yolcuları karşılamaktı.\nİstasyon şefi kedi Tama, maaş yerine ne aldı?\n\nMasrafları azaltmak için istasyonlar 2006'da personelsiz kaldı. Tama, 5 Ocak 2007'de Kishi İstasyonu'nun şefi oldu. Wikipedia'ya göre maaş yerine bir yıllık mama ve altın bir isim kartı aldı. Yine Wikipedia'ya göre Ocak 2013'te şirketin onursal başkanı oldu. İstasyonun 2010'da açılan yeni binası kedi yüzüne benzetilerek tasarlandı. Tama, 22 Haziran 2015'te öldü.\n\nBu video bir canlandırmadır. Tama'nın çizimi, kişiler, tren, istasyon, yeni bina, madalya ve başkanlık odası temsilîdir.\n\n#Kedi #İlginçBilgiler #Shorts",
+   "baslik": "Bu Kedi 2007'de İstasyon Şefi Oldu",
+   "short": true,
+   "tarih": "2026-12-01T18:00:18+00:00"
+  },
+  "1jX5NA2UKvk": {
+   "aciklama": "Bu kanaldaki videolar kamera, yüz ve kurgu programı olmadan çıkıyor. Yapay zekâ ile video üretiyorum: konuyu ben veriyorum; senaryoyu, sesi ve çizimi Claude yapıyor. Son onay yine bende.\n\nAdım adım rehber sabit yorumda. Ücretsiz.\n\nRakam YouTube Studio'dan: son 28 günde 40 binin üzerinde görüntüleme.\nBu videonun sesi yapay zekâ ile üretildi.\n\n#yapayzeka #shorts #içeriküretimi",
+   "baslik": "Tek Bir Video Çekmeden 40 Bin İzlenme Aldım",
+   "short": true,
+   "tarih": "2026-12-04T11:32:16+00:00"
+  },
+  "2CkrczG8Aa4": {
+   "aciklama": "Kar fırtınası yolu kapattı, otelin 100 yıllık Gümüş Kar Tanesi kayboldu. 20 şüpheli, 5 ipucu: hırsızı kaçıncı ipucunda bulacaksın?\nSuçluyu bir bilgisayar seçti ve cevabı video başlamadan mühürledi. Her ipucundan sonra videoyu durdur ve tahmin et.\n\nNasıl çalışıyor?\nBilgisayar, 20 misafirin bir gece boyunca her 5 dakikada otelde nerede olduğunu kendi alışkanlıklarına göre kaydetti. Kurallar önceden yazıldı: her ipucu en az bir kişiyi elemeli, cevap 4. ipucundan önce belli olmamalı, sonda tek kişi kalmalı. Bu şartları sağlayan ilk gece seçildi. Videodaki her ipucu bu kayıttan geliyor.\n\nMühür (sonuç dosyasının SHA-256 kodu):\n672ca57370196667dba6e33edab6633a06e874a872af29e01f1ef7d316dd0654\n\nSen kaçıncı ipucunda buldun? Yorumlara yaz.\nBu tür videolar hoşuna gittiyse abone ol, beğen ve bildirimleri aç.\n\n0:00 Otelde gizemli hırsızlık vakası\n1:49 Kapı kayıtları ve ilk eleme\n3:03 Tanık ifadesi ve kahverengi kıyafet\n4:08 Son ipucu ve hırsızın kimliği\n\n#dedektif #bulmaca #hırsızıbul",
+   "baslik": "5 İpucu, 1 Hırsız: Oteldeki Suçluyu Sen Yakala",
+   "short": false,
+   "tarih": "2026-12-14T12:00:14+00:00"
+  },
+  "2HeBqCfVPAs": {
+   "aciklama": "Yürümeyi hiç bilmeyen 100 yaratığı bilgisayarda 300 nesil boyunca yarıştırdım. Kimse onlara yürümeyi öğretmedi: yalnızca en uzağa gidenler çoğaldı.\nÇayır, yokuş, sel ve buz... Sonunda 20 ayrı dünyanın şampiyonları büyük finalde karşılaştı.\n\nSen hangi aileyi tuttun? Kıpırgiller, Sürüngiller, Tırtılgiller? Yorumlara yaz.\n\nBölümler\n0:00 Giriş\n0:30 Kurallar\n1:07 1. tur: çayır\n1:35 Aileler yok oluyor\n2:06 2. tur: yokuş\n2:24 Sel\n2:35 3. tur: buz\n3:05 20 dünya ve büyük final\n3:57 20 dünyanın sonucu\n4:13 Tahminim tuttu mu?\n4:26 Cevap\n\nBu bir bilgisayar modeli, gerçek hayvanlar değil. Paytaklar eklemlerden ve kaslardan oluşan basit 2 boyutlu şekiller. Her nesilde 100 Paytak 15 saniye hareket ediyor; en uzağa gidenler hayatta kalıp, küçük farklarla yavru yapıyor. Deney 20 ayrı dünyada, aynı kurallarla çalıştırıldı. Sonuçlar ikinci bir programla yeniden hesaplandı: kazanan ve ilk 5 birebir tuttu, son sıralar kesin değil.\n\nBöyle deneylerin devamı için abone ol, beğen ve bildirimleri aç.\n\n#deney #simülasyon #bilim",
+   "baslik": "Yürümeyi Bilmeyen 100 Yaratık: 300 Nesillik Büyük Final",
+   "short": false,
+   "tarih": "2026-12-08T12:00:04+00:00"
+  },
+  "3aet-H__g1o": {
+   "aciklama": "100 tembel ve 100 çalışkan iki ayrı adada yaşarsa ne olur? Tembel ve çalışkan simülasyonunu bilgisayarda 1.000 kez denedik.\nHangi ada dayanır, kim daha çok aç kalır? Bu bir toplum simülasyonu, gerçek insanlarla yapılmış bir deney değil.\n\nHer ada 100 kişi, 2.000 yiyecek ve boş bir ambarla başladı. Tek fark: Tembeller yılda en fazla 2, çalışkanlar 4 kez yiyecek aradı. Yiyecek azaldıkça bulmak zorlaştı, sonra yeniden büyüdü. Her denemede iki ada 200 yıl boyunca aynı havayı yaşadı. Kuralları simülasyonu çalıştırmadan önce belirledik ve sonuca göre değiştirmedik.\n\nSonuçlar (1.000 deneme):\n• İki adada da bütün denemelerde insanlar hayatta kaldı.\n• 200. yılda nüfusu fazla olan: tembeller 573, çalışkanlar 418, eşit 9.\n• 200 yılda açlıktan ölenlerin ortancası: tembeller 0, çalışkanlar 446. Bebekler doğduğu için bu sayı 100'ü geçebiliyor.\n• Açlıktan ölenler 1.000 denemenin hepsinde çalışkanlarda daha fazlaydı.\n\nSayıları tek tek %20 azaltıp artırarak 12 ayar daha denedik. Bozulma %60 olunca kazanan değişti: tembeller 261, çalışkanlar 723, eşit 16. Bu yüzden \"tembeller kazanır\" diyemeyiz. Açlık farkı 12 ayarda da görüldü, ama bu farkı sonuçları gördükten sonra inceledik. Başka kurallar farklı sonuç verebilir.\n\nVideodaki nüfus grafiği tek bir örnek denemeyi gösterir. Bu denemeyi, en sık çıkan sonucu veren denemeler arasından, önceden belirlediğimiz yöntemle nüfus çizgilerine göre seçtik. Bu bir modeldir; gerçek insanların tembel ya da çalışkan olması hakkında bir şey kanıtlamaz. Karakterler ve adalar temsilîdir.\n\n\n#Simülasyon #Deney #Shorts",
+   "baslik": "100 Tembel ve 100 Çalışkanı Adaya Koydum",
+   "short": true,
+   "tarih": "2026-11-30T09:48:19+00:00"
+  },
+  "5N79GOTFOyU": {
+   "aciklama": "Kişi başına gayrisafi yurt içi hasıla, toplam üretim değerinin nüfusa bölünmesiyle bulunur. Maaş demek değildir ve paranın insanlar arasında nasıl paylaşıldığını göstermez. Videodaki 100 lira, ortalamayı anlatan basit bir örnektir. Gerçek gelir verisi değildir.\n\nAnlatıcı sesi yapay zekâyla üretildi. Metin ve görsellerin hazırlanmasında da yapay zekâdan yararlanıldı.\nSes modeli: yazgı-tts-1, Erkam Kavak (Apache 2.0)\nhttps://huggingface.co/erkamk/yazgi-tts-1",
+   "baslik": "Kişi Başına Rakam Neden Maaşın Değil?",
+   "short": true,
+   "tarih": "2026-11-29T22:50:16+00:00"
+  },
+  "6KSYmOxzJPc": {
+   "aciklama": "İsveç neden sağdan gitmeye başladı? 3 Eylül 1967 sabahı sürücüler soldan sağa geçti.\nBu değişim Dagen H adıyla biliniyor. Peki trenler ne yaptı?\n\nKomşu ülkelerde trafik sağdan akıyordu. 1955'teki halk oylamasında oy verenlerin yüzde 83'ü değişime karşı çıktı. Meclis ise 1963'te sağdan trafiğe geçme kararı aldı. Değişimin simgesi iç çamaşırlarına bile basıldı.\n\n3 Eylül 1967'de araçlar 04.50'de durdu, yolun diğer tarafına geçip bekledi ve 05.00'te sağdan yola çıktı. Wikipedia'ya göre demir yolları o dönemde soldan işlemeye devam etti. Video o günü anlatıyor, bugünkü tren düzenini anlatmıyor.\n\nBu video bir canlandırmadır. Kişiler, araçlar ve videodaki ok simgesi temsilîdir. Ok, kampanyanın özgün simgesi değildir.\n\n#İsveç #İlginçBilgiler #Shorts",
+   "baslik": "1967'de İsveç Yolun Diğer Tarafına Geçti",
+   "short": true,
+   "tarih": "2026-11-30T05:30:34+00:00"
+  },
+  "6Xvx4bnN_4g": {
+   "aciklama": "Çatıdan bir şey geçti ama tek bir ayak izi yok. Hilalli izlerin arası hep aynı: tam üç kalem. Çatıdan ne geçti?\nParmak İzi: Kil Kasabası, Dedektif Boncuk'un gizemini anlatan bir mini dizi. Kil animasyonu tarzında, yapay zekâ ile üretildi.\n\n3. Bölüm: Çatılar\nSence gecenin bu saatinde fırında kim var? Tahminini yorumlara yaz.\n\nHikâye, karakterler ve kasaba kurgudur.\n\n#Parmakİzi #MiniDizi #Shorts",
+   "baslik": "Çatıdan Ne Geçti? | Parmak İzi 3. Bölüm",
+   "short": true,
+   "tarih": "2026-12-11T13:30:25+00:00"
+  },
+  "7DXlnhkh9tg": {
+   "aciklama": "Cardiff Devi, 1869'da topraktan çıkan ünlü bir sahte devdi.\nP. T. Barnum onun kopyasını yaptırdı, sonra iş mahkemeye taşındı.\n\nTütüncü George Hull'ın yaptırdığı alçı taşı dev, ABD'de bir çiftliğe gömüldü. Yaklaşık bir yıl sonra kuyu kazan işçiler tarafından bulundu. Barnum devi alamayınca bir kopyasını sergiledi ve ilk devin sahte olduğunu söyledi. Devin sahipleri dava açınca hâkim, önce kendi devlerinin gerçek olduğunu kanıtlamalarını istedi.\n\nDavanın sonu kaynaklara göre değişiyor. Bir anlatıma göre hâkim, sahte bir devi sahte diye nitelediği için Barnum'un dava edilemeyeceğine karar verdi. Başka bir kaynak, sahiplerin davadan vazgeçtiğini yazıyor. Videonun finali ilk anlatımın esprili özetidir, genel bir hukuk kuralı değildir.\n\nBu video bir canlandırmadır. Kişiler, mekânlar, tabelalar ve devlerin mahkemeye gelmesi temsilîdir.\n\n#CardiffDevi #İlginçBilgiler #Shorts",
+   "baslik": "1869: Sahte Devin de Sahtesi Yapıldı",
+   "short": true,
+   "tarih": "2026-11-29T23:06:05+00:00"
+  },
+  "7igADrMFMZc": {
+   "aciklama": "Dedektif bulmacası: Değirmendeki sessiz çan kayboldu. 12 şüpheli ve 3 ipucu var, suçluyu bul!\nPalamutköy Dosyaları'nın 2. bölümü: Tahtayı incele, videoyu durdur ve tahminini yorumlara yaz.\n\nKurallar: Köyün 12 sakini aynı gece 8 yer arasında dolaştı. Kimin nerede olduğunu, çanı kimin ve saat kaçta aldığını, tanığı ve ipuçlarını bilgisayar simülasyonu belirledi. Çanla tek başına kalan herkesin onu alma ihtimali eşitti (%25). Suçluyu biz seçmedik. Çanın neden alındığını ise hikâye için biz yazdık.\n\nÜç ipucu:\n• Ayak izi: 12 kişiden 4'ünün ayakkabı tabanı aynı desende.\n• Son izli durak: Fırın un, atölye boya, bahçe çamur izi bırakıyor. Yeni iz eskisini siliyor. Kapı defteri, kişinin bunlardan en son hangisine uğradığını gösteriyor.\n• Tanık: Karanlıkta yalnızca boyu gördü ve doğruyu söylüyor. Tanığın kendisi de şüphelilerden biri, ama suçlu değil.\n\nKuralları simülasyondan önce sabitledik. 1. bölümün gecesinden sonraki geceleri sırayla denedik ve şartları sağlayan ilk geceyi, yani 30. geceyi kullandık. Başlıca şartlar: Üç ipucu birlikte tek kişiyi göstermeli, hangi iki ipucunu kullanırsak kullanalım en az iki şüpheli kalmalı. Bazı ipuçları 1. bölümdekilerle aynı çıktı, ama bu yüzden geceyi değiştirmedik. Ayrı yazılmış ikinci bir program da sonucu kontrol etti.\n\nGölge kim? Altın mührün hikâyesi, kayıp çan gecesinden ayrı gecelerde geçiyor. Gölge'yi ilk bölüm yayınlanmadan önce simülasyondaki kurayla seçtik. Her bölümde listeden bir kişi, 10. bölümde iki kişi elenecek. Yorumlar sonucu değiştirmeyecek. Seri 10. bölümden önce biterse cevabı kısa bir final videosunda açıklayacağız.\nKilitli sonuç dosyasının mühür kodu (SHA-256, 1. bölümdekiyle aynı):\na6245c9b443b4d7468af5cd09942ff362437399a56b62d1e61c77966043d5f65\nDosyayı final bölümünden sonra paylaştığımızda, bu kodla cevabın sonradan değiştirilmediğini kontrol edebilirsin.\n\nBu bir kurgu. Karakterler, köy, sahneler ve olaylar gerçek kişileri ya da gerçek suçları anlatmıyor. Çanın alınma nedeni, yüz ifadeleri ve sahneler canlandırmadır.\n\n#Bulmaca #Dedektif #Shorts",
+   "baslik": "Çan Çalındı, Kimse Duymadı! | Palamutköy 2. Bölüm",
+   "short": true,
+   "tarih": "2026-12-01T17:01:05+00:00"
+  },
+  "9d1md-UISJs": {
+   "aciklama": "Haritada olan ada neden bulunamadı? Araştırmacılar 2012'de haritadaki adaya gitti, ama orada ada yoktu.\nSandy Adası nerede görünüyordu? Haritada olmayan ada, Avustralya ile Yeni Kaledonya arasında gösteriliyordu.\n\nGemideki ekip, haritaların birbirini tutmadığını fark etti. Bölgeye gidince en az 1.300 metre derinlik ölçtü. Ada, Kasım 2012'de bazı dijital haritalardan silindi. Oysa Fransız haritalarından çok daha önce çıkarılmıştı; bunun ve öncesindeki incelemelerin tarihi kaynaklara göre değişiyor. 2000'de de adanın varlığından şüphelenenler vardı. Haritaya nasıl girdiği kesin olarak bilinmiyor.\n\nBu video bir canlandırmadır. Kişiler, gemi, haritalar ve adanın görünüşü temsilîdir; haritalar ölçekli değildir.\n\n#Coğrafya #İlginçBilgiler #Shorts",
+   "baslik": "Haritada Olan Ada 2012'de Bulunamadı",
+   "short": true,
+   "tarih": "2026-12-06T15:00:16+00:00"
+  },
+  "BdhPBeet3ZU": {
+   "aciklama": "Tümgeneral penguen Nils Olav kimdir? Norveç Kraliyet Muhafızları'nın, İskoçya'daki Edinburgh Hayvanat Bahçesi'nde yaşayan maskotudur.\nPenguen Nils Olav nasıl tümgeneral oldu? Bu rütbeyi 2023'te aldı.\n\nMuhafızlar 1972'de bir pengueni maskot seçti. O günden beri Nils Olav adını farklı penguenler taşıdı. Maskota 1987'de çavuş, 2016'da tuğgeneral rütbesi, 2008'de de şövalyelik verildi. Videoda adı geçenler dışında başka rütbeler de var. Bir kaynak, 2016'daki rütbeyi \"onursal\" diye anlatıyor. Hayvanat bahçesinin Ağustos 2026 tarihli yazısına göre bugünkü penguen hâlâ orada yaşıyor.\n\nBu video bir canlandırmadır. Penguenler, kişiler, üniformalar, nişanlar, tören ve mekânlar temsilîdir.\n\n#Hayvanlar #İlginçBilgiler #Shorts",
+   "baslik": "Bu Penguen Norveç'in Maskot Tümgenerali",
+   "short": true,
+   "tarih": "2026-12-07T15:00:08+00:00"
+  },
+  "BtK7uGcS-M8": {
+   "aciklama": "1617'den sonra Osmanlı tahtı babadan oğula yalnızca iki kez geçti. Osman Gazi'den Vahdeddin'e 36 padişahı, hanedanın soy ağacıyla gösteriyoruz.\n\nAnkara Savaşı'ndan (1402) sonra Yıldırım Bayezid'in oğulları on bir yıl taht için birbiriyle mücadele etti. Fetret Devri'ni Çelebi Mehmed bitirdi ve soy kopmadı. 1617'de I. Ahmed ölünce taht ilk kez oğula değil, kardeşi I. Mustafa'ya geçti. Zamanla hanedanın en yaşlı erkeğinin tahta çıkması usulü yerleşti. 1617'den sonraki 23 taht değişiminden yalnızca ikisi babadan oğula oldu: 1648'de İbrahim'den IV. Mehmed'e, 1839'da II. Mahmud'dan Abdülmecid'e. Meclis 1 Kasım 1922'de saltanatı kaldırdı. Son padişah VI. Mehmed Vahdeddin, Osman Gazi'den sonraki yirminci kuşaktı.\n\nSence hangi padişah bu ağacın en kritik dalıydı? Yorumlara yaz.\n\nKAYNAKLAR\nTDV İslâm Ansiklopedisi maddeleri:\nOsmanlılar: https://islamansiklopedisi.org.tr/osmanlilar\nOsman I (Halil İnalcık): https://islamansiklopedisi.org.tr/osman-i\nKayı: https://islamansiklopedisi.org.tr/kayi\nBayezid I: https://islamansiklopedisi.org.tr/bayezid-i\nFetret Devri: https://islamansiklopedisi.org.tr/fetret-devri\nMehmed I: https://islamansiklopedisi.org.tr/mehmed-i\nAhmed I: https://islamansiklopedisi.org.tr/ahmed-i\nVeliaht: https://islamansiklopedisi.org.tr/veliaht\nMehmed VI: https://islamansiklopedisi.org.tr/mehmed-vi\n\nNOT\nPadişah sayısını, saltanat yıllarını ve babaları her padişahın TDV İslâm Ansiklopedisi maddesinden kontrol ettik. \"1617'den sonra yalnızca 2 kez\" ve \"yirminci kuşak\" sayılarını bu maddelerdeki baba bilgisinden biz hesapladık; kaynaklarda hazır bir sayı olarak geçmiyor. Kuşakları Osman Gazi 1. kuşak olacak şekilde saydık. Ağaçtaki çizgiler biyolojik baba-oğul bağını, numaralar tahta çıkış sırasını gösterir. Fetret Devri'nde yalnızca TDV maddelerinde doğrulanan kardeşler gösterildi. Ailenin Kayı boyundan geldiği tarihî geleneğe dayanır ve ilk kez 15. yüzyılda yazıya geçmiştir, kesin bilgi değildir. Halife Abdülmecid Efendi padişah olmadığı için 36 sayısına girmez. Metni bir tarihçi kontrol etmedi. Bir hata görürsen kaynağıyla birlikte yorumlara yazabilirsin.\n\nYAPAY ZEKÂ KULLANIMI\nAnlatımda yapay zekâ sesi kullanıldı. Araştırma, senaryo ve kurguda da yapay zekâ asistanı kullanıldı. Videoda gerçek bir yüz ya da portre yoktur.\n\n#OsmanlıHanedanı #Osmanlı #TürkTarihi #Shorts",
+   "baslik": "Osmanlı Hanedanı: 6 Asır, 36 Padişah",
+   "short": true,
+   "tarih": "2026-12-10T12:00:00+00:00"
+  },
+  "BydCB7aQyQQ": {
+   "aciklama": "500 bin izlenen bir Shorts kaç para kazandırır? Bizim kanal için cevap bugün 0 TL, çünkü kanal henüz YouTube İş Ortağı Programı'nda değil.\n\nReklam geliri için şu an istenen: 1.000 abone ve son 12 ayda 4.000 saat uzun video izlenmesi ya da son 90 günde 10 milyon Shorts izlenmesi. 1 Şubat 2027'den sonra yeni başvurularda izlenme şartı 8.000 saate, Shorts şartı 20 milyona çıkıyor.\n\nVideodaki kazanç rakamları tahmindir. YouTube ülke bazında resmî rakam yayınlamıyor. Türkiye için kullandığımız tahminler: Shorts'ta 1.000 izlenme başına yaklaşık 0,024 dolar (AIR Media-Tech), uzun videoda yaklaşık 0,18-0,80 dolar (Dynamoi, Karekod). Gerçek gelir konuya, izleyicinin ülkesine ve izlenme süresine göre çok değişir.\n\nSence 500 bin izlenme kaç lira etmeli? Tahminini yorumlara yaz.\n\nBu video bir canlandırmadır. Maskot ve sahneler temsilîdir.\n\n#YouTube #ParaKazanmak #Shorts",
+   "baslik": "Bu Kanal 500 Bin İzlense Kaç Para Kazanır?",
+   "short": true,
+   "tarih": "2026-12-02T18:15:19+00:00"
+  },
+  "DBDdUtHYa98": {
+   "aciklama": "Dar kapı simülasyonu: 100 aceleci ve 100 sabırlı kişiden hangi grup odayı daha hızlı boşaltır?\nAceleci sabırlı deneyi, kapıda sıkışma ihtimali değişince ne oluyor sorusuna bakıyor. Bu bir bilgisayar modeli.\n\nİki grup aynı karelerden başladı: 20 × 20 karelik bir oda ve tek karelik bir çıkış. Tek fark: Aceleciler her turda %90, sabırlılar %50 ihtimalle kapıya yaklaşmayı denedi. Aynı kareyi birden fazla kişi seçince, belli bir ihtimalle hiçbiri geçemedi. Biz buna \"sıkışma\" dedik. Odası daha az turda boşalan grup kazandı. Kuralları simülasyonu çalıştırmadan önce belirledik, sonuca göre değiştirmedik.\n\nSonuçlar (her ayarda 1.000 deneme):\n• Seçtiğimiz ayar, sıkışma %50: aceleciler 1.000, sabırlılar 0. Ortanca süre 288 ve 391 tur.\n• Sıkışma %90: aceleciler 14, sabırlılar 986. Ortanca süre 578 ve 442 tur.\n• Sıkışma %0: aceleciler 1.000, sabırlılar 0.\n\nKişi sayısını, odanın kenarını ve sıkışma ihtimalini tek tek %20 azaltıp artırdık. Bu 6 ayarda hep aceleciler önde kaldı (998 ile 1.000 arasında). Sıkışma %90 olunca kazanan değişti. Bu yüzden net kazanan yok. Başka kurallar farklı sonuç verebilir.\n\nKuş bakışı oda sahnesinde 21. denemenin gerçek kaydı var, içerideki ve çıkan kişi sayıları kayıttan. Çıkanların dışarıdaki dizilişi, diğer sahneler ve karakterler temsilîdir. Bu denemeyi, en sık çıkan sonucu veren denemeler arasından, önceden belirlediğimiz yöntemle ortanca sonuçlara yakınlığına göre seçtik.\nBu bir modeldir, gerçek insanlar hakkında bir şey kanıtlamaz. Güvenlik ya da tahliye tavsiyesi değildir.\n\n#Simülasyon #Deney #Shorts",
+   "baslik": "100 Aceleci ve 100 Sabırlı Dar Kapıda Yarıştı",
+   "short": true,
+   "tarih": "2026-12-03T12:30:28+00:00"
+  },
+  "ELmMwl_XUgE": {
+   "aciklama": "Kayı, Avşar, Çepni, Kınık... Oğuzların geleneksel 24 boy listesini Bozok ve Üçok olarak, destandaki soy ağacıyla gösteriyoruz.\n\nKâşgarlı Mahmud 11. yüzyılda 24 boydan söz eder ama 22'sinin adını verir. Listenin tamamı Reşîdüddin'in 14. yüzyıldaki eseri Câmiu't-tevârîh'tedir. Oğuz Kağan'ın altı oğlundan Bozok ve Üçok kollarına uzanan aile ağacı destan geleneğinden gelir. Selçuklu hanedanı Oğuzların Kınık boyundandır, hanedanın atası Selçuk Bey'dir. Osmanlıların Kayı boyundan geldiği ise gelenekte anlatılan bir bağdır, kesin bilgi değildir.\n\nSelçukluların nasıl doğduğunu uzun bölümlerle Selçuklular dizimizde anlatıyoruz. Selçuklular dizimizin diğer bölümlerini kanalımızda izleyebilirsin.\n\nSenin bölgende bu adlardan hangisi geçiyor? Yorumlara yaz.\n\nKAYNAKLAR\nTDV İslâm Ansiklopedisi maddeleri:\nOğuzlar: https://islamansiklopedisi.org.tr/oguzlar\nBozoklar: https://islamansiklopedisi.org.tr/bozoklar\nÜçoklar: https://islamansiklopedisi.org.tr/ucoklar\nKınık: https://islamansiklopedisi.org.tr/kinik\nKayı: https://islamansiklopedisi.org.tr/kayi\n\nNOT\nBoy listesi, sıralaması ve Bozok/Üçok ayrımı TDV İslâm Ansiklopedisi'nin Oğuzlar maddesindeki \"Oğuz Boyları\" tablosundan. Adların yazımı kaynaklarda değişir (Avşar/Afşar, Beçene/Peçenek, Salgur/Salur, Üregir/Yüreğir, İgdir/İğdir). Altı oğuldan boylara inen soy ağacı destana dayanır. Boyları tek tek oğullara bağlamadık, çünkü kullandığımız kaynaklar bu eşleşmeyi vermiyor. Boy damgalarını da aynı nedenle çizmedik. Bir yerin adında boy adı geçmesi, oranın o boydan geldiğini kesin göstermez. Haritadaki \"Oğuzların tarihî yurt alanı\" temsilîdir: Seyhun ırmağı ve Karaçuk dağları çevresi yaklaşık gösterilmiş, kesin sınır çizilmemiştir. Çift başlı kartal, Selçuklu kalelerinde kullanılmış bir işaretten esinlenen kendi çizimimizdir. Metni bir tarihçi kontrol etmedi. Bir hata görürsen kaynağıyla birlikte yorumlara yazabilirsin.\n\nYAPAY ZEKÂ KULLANIMI\nOğuz Kağan figürü temsilîdir, gerçek bir görünüşü göstermez. Anlatımda yapay zekâ sesi kullanıldı. Araştırma, senaryo ve kurguda da yapay zekâ asistanı kullanıldı.\n\n#OğuzBoyları #Oğuzlar #TürkTarihi #Shorts",
+   "baslik": "Oğuzların 24 Boyu: Destana Göre Tek Bir Soy Ağacı",
+   "short": true,
+   "tarih": "2026-12-09T07:15:29+00:00"
+  },
+  "FgSo2p9xghY": {
+   "aciklama": "1453 baharında Bizans, Haliç'in ağzına dev bir zincir gerdi. Fatih Sultan Mehmed'in çözümü: gemileri karadan, tepelerin üstünden yürütmek. Kaynaklara göre 70 ile 80 arasında gemi bir gecede Haliç'e indi.\n\nPeki sonra ne oldu? Cevap uzun videoda: İstanbul'un 7 Gizemi: Hangisi Efsane, Hangisi Gerçek?\nhttps://youtu.be/PrAoyruQB2E\n\nHer hafta yeni bir şehir için abone ol, beğen ve bildirimleri aç.\n\n#İstanbul #Tarih #ŞehrinSırrı #shorts",
+   "baslik": "70 Gemi Bir Gecede Tepeyi Aştı",
+   "short": true,
+   "tarih": "2026-12-11T15:00:19+00:00"
+  },
+  "FrZFjQUf6vk": {
+   "aciklama": "100 Paytak, 300 nesil. İlk başta hiçbiri yürümeyi bilmiyordu. Sence sona kim kaldı: sürünenler mi, zıplayanlar mı? Tahminini yorumlara yaz.\n\nCevap uzun videoda: Yürümeyi Bilmeyen 100 Yaratık: 300 Nesillik Büyük Final\nhttps://youtu.be/2HeBqCfVPAs\n\nBu bir bilgisayar modeli, gerçek hayvanlar değil. Sonuçları kuralları önceden belirlenmiş bir simülasyon üretti.\n\nBöyle deneylerin devamı için abone ol, beğen ve bildirimleri aç.\n\n#deney #simülasyon #bilim #shorts",
+   "baslik": "Zıplayanlar vs Sürünenler: Hangisi Daha Güçlü?",
+   "short": true,
+   "tarih": "2026-12-09T11:00:03+00:00"
+  },
+  "IxRRhWidqPs": {
+   "aciklama": "Plüton adını nasıl aldı? Öneri, 1930'da 11 yaşındaki Venetia Burney'den geldi.\nPlüton neden artık gezegen değil? Cevabı videonun sonunda.\n\nDedesi yeni gezegenin keşfedildiğini gazetede okudu, Venetia da Plüton adını önerdi. Öneri bir gökbilimciye ulaştı, o da bunu telgrafla Amerika'daki Lowell Gözlemevi'ne iletti. Plüton'un ilk iki harfi, gözlemevinin kurucusu Percival Lowell'ın baş harfleriydi.\n\nUluslararası Astronomi Birliği, 24 Ağustos 2006'da Plüton'u cüce gezegen olarak sınıflandırdı. Plüton adını korudu.\n\nBu video bir canlandırmadır. Kişiler, mekânlar, dünya haritası ve konuşmalar temsilîdir.\n\n#Plüton #İlginçBilgiler #Shorts",
+   "baslik": "Plüton'un Adını 11 Yaşında Bir Kız Önerdi",
+   "short": true,
+   "tarih": "2026-11-30T15:00:12+00:00"
+  },
+  "LsK90ggn3zU": {
+   "aciklama": "1025'te Gazneli Sultan Mahmud, Arslan Yabgu'yu bir ziyafete çağırdı. Sonrası Selçukluların yolunu değiştirdi.\n\nUzun hâlini izle: Selçuk Bey Kimdi? Selçukluların Doğuşu (1. Bölüm)\nhttps://youtu.be/v1nuaZmNNos\nKaynaklar o videonun açıklamasında.\n\nGörseller Google Flow'da yapay zekâyla üretilmiş temsilî çizimlerdir. Anlatımda yapay zekâ sesi kullanıldı. Araştırma, senaryo ve kurguda da yapay zekâ asistanı kullanıldı. Harita yaklaşıktır.\n\n#Selçuklular #TürkTarihi #Shorts",
+   "baslik": "Arslan Yabgu'yu ziyafette ne bekliyordu?",
+   "short": true,
+   "tarih": "2026-12-04T04:45:17+00:00"
+  },
+  "M3hC721Hdtc": {
+   "aciklama": "Kişi başına rakam, toplam üretim artmasa bile yükselebilir. Bu pasta yalnızca bir hesap örneğidir. Gerçek hayatta insanlar üretime de katılır, bu yüzden nüfus değişince üretim de değişebilir.\n\nAnlatıcı sesi yapay zekâyla üretildi. Metin ve görsellerin hazırlanmasında da yapay zekâdan yararlanıldı.\nSes modeli: yazgı-tts-1, Erkam Kavak (Apache 2.0)\nhttps://huggingface.co/erkamk/yazgi-tts-1",
+   "baslik": "Pasta Büyümeden Payın Nasıl Artar?",
+   "short": true,
+   "tarih": "2026-11-29T22:50:08+00:00"
+  },
+  "PrAoyruQB2E": {
+   "aciklama": "1453'te bir gece onlarca gemi tepeleri aşıp karadan yürüdü. Peki bu nasıl mümkün oldu?\n\nŞehrin Sırrı'nın ilk durağı İstanbul. Kız Kulesi'nden Ayasofya'ya yedi simge, yedi sır: bazıları efsane, bazıları tarihin ta kendisi. Sen de her durakta tahmin et: gerçek mi, efsane mi?\n\nSenin en sevdiğin sır hangisiydi? Yorumlara yaz.\nHer hafta yeni bir şehir geliyor. Kaçırmamak için abone ol, beğen ve bildirimleri aç.\nSıradaki durak: Pakistan, Karaçi.\n\nBölümler\n0:00 Gemiler karadan nasıl yürüdü?\n0:30 Kız Kulesi: efsane ve gerçek tarih\n1:16 Galata Kulesi: Hezarfen'in uçuşu\n1:54 Yerebatan Sarnıcı: ters Medusa başları\n2:36 Sultanahmet Camii: altı minarenin hikâyesi\n3:14 İstanbul Boğazı ve Rumeli Hisarı\n4:05 Haliç: zincir ve karadan yürüyen gemiler\n4:44 Ayasofya ve 29 Mayıs 1453\n5:39 Ayasofya'daki Viking yazısı\n6:08 Sıradaki durak: Karaçi\n\nNot: Fatih Sultan Mehmed'in Ayasofya'ya gelişi temsilî çizimdir. Hezarfen Ahmed Çelebi'nin uçuşunu anlatan tek kaynak Evliya Çelebi'nin Seyahatname'sidir.\n\n#İstanbul #Tarih #ŞehrinSırrı",
+   "baslik": "1453: Gemiler Tepeyi Nasıl Aştı? İstanbul'un 7 Sırrı",
+   "short": false,
+   "tarih": "2026-12-11T12:00:04+00:00"
+  },
+  "Pw7Zf56Th48": {
+   "aciklama": "Asansörün halatı koparsa ne olur, kabin hemen düşer mi? Halatlardan biri koptuğunda neler olabileceğini, modern ve halatlı bir asansör örneğiyle sade bir dille anlatıyoruz.\nKabini kaç halat taşır, regülatör nedir, raylara kilitlenen fren nasıl çalışır? Hepsi bu videoda.\n\nBÖLÜMLER\n00:00 Kabin hemen düşer mi?\n00:27 Hangi asansörü anlatıyoruz?\n00:42 Kabini kaç halat taşır?\n01:36 1854: Halat kesiliyor\n02:05 Kabini taşımayan halat\n03:19 Raylara kilitlenen fren\n04:25 Kuyunun dibinde ne var?\n04:44 1945 kazası\n05:34 Sonuç\n\nÖNEMLİ NOT\nBu video genel bilgi içindir. Güvenlik talimatı veya teknik rehber değildir. Eski, hidrolik ve özel tasarımlı asansörler farklı çalışabilir. Kalan halatların veya güvenlik sistemlerinin her durumda yeteceği söylenemez. Çizimler temsilidir, ölçekli değildir. Videoya bir asansör mühendisi bakmadı.\n\nKAYNAKLAR\nAB Asansör Direktifi 2014/33/EU, Ek I:\nhttps://legislation.gov.uk/eudr/2014/33/annex/I/adopted\nAsansör Yönetmeliği (2014/33/AB), Resmî Gazete, 29 Haziran 2016:\nhttps://www.resmigazete.gov.tr/eskiler/2016/06/20160629-21.htm\nİTÜ ders notları, Asansör Mekanik Dizaynı:\nhttps://transport.itu.edu.tr/docs/librariesprovider99/dersnotlari/dersnotlarimak540/mak540-3.pdf?sfvrsn=6\nSaid Bedir, İTÜ yüksek lisans tezi, 2007:\nhttps://polen.itu.edu.tr/server/api/core/bitstreams/b36c8ea0-ca93-4599-81a7-2139eaffbd44/content\nOtis, asansör güvenlik sistemleri:\nhttps://www.otis.com/tools-resources/high-rise-safety-systems\nGuinness World Records, ilk güvenli asansör:\nhttps://www.guinnessworldrecords.com/world-records/72451-first-safety-elevator-lift\nGuinness World Records, Betty Lou Oliver:\nhttps://www.guinnessworldrecords.com/news/2023/10/how-an-elevator-attendant-survived-a-1-000-ft-fall-down-the-empire-state-building-759670\n1945 kazasında karşılaştırdığımız diğer kaynaklar:\nhttps://99percentinvisible.org/episode/the-view-from-the-79th-floor/transcript/\nhttps://www.baruch.cuny.edu/nycdata/disasters/aircrafts-empire_state_bldg.html\n\nKAYNAK NOTLARI\nTek halatın kopmasıyla ilgili sonucu, en az iki halat kuralından biz çıkardık. Direktifte aynen yazmaz. İTÜ tezi eski EN 81-1 standardına dayanır. Tezde ve ders notlarında ortak cümleler vardır, tamamen bağımsız kaynaklar değildir. Baruch sayfasındaki kaza tarihi hatalı olduğu için tarihi Guinness'ten aldık.\n\nYAPAY ZEKÂ BİLGİSİ\nBu videodaki anlatıcı sesi yapay zekâyla üretildi. Araştırma, senaryo ve çizimlerin hazırlanmasında da yapay zekâdan yararlanıldı.",
+   "baslik": "Asansörün Halatı Koparsa Ne Olur?",
+   "short": false,
+   "tarih": "2026-11-30T15:00:07+00:00"
+  },
+  "SAnZFc820ZA": {
+   "aciklama": "10 kapı deneyi: Meraklılar ve temkinliler hazine arıyor. Yeni bir seçenek denemek mi daha iyi, bildiğin kapıda kalmak mı?\nSimülasyonu bilgisayarda 20, 200 ve 1.000 turla ayrı ayrı denedik, kazanan değişti. Bu bir model.\n\nHer grupta 100 kişi vardı, herkes ayrı oynadı. 10 kapının her birinin hazine verme ihtimali farklıydı ve oyun boyunca değişmedi. Herkes ilk turda rastgele bir kapı açtı. Sonra meraklılar %30, temkinliler %5 ihtimalle rastgele kapı seçti. Diğer turlarda, denedikleri kapılar arasından o ana kadar en çok işe yarayanı açtılar. Ana deney 200 turdu, toplamda daha çok hazine bulan grup kazandı. Kuralları simülasyonu çalıştırmadan önce belirledik, sonuca göre değiştirmedik.\n\nSonuçlar (her ayarda 1.000 deneme):\n• Seçtiğimiz ayar, 200 tur: meraklılar 741, temkinliler 259.\n• 20 tur: meraklılar 986, temkinliler 14.\n• 1.000 tur: meraklılar 1, temkinliler 999.\n• 200 turda meraklıların rastgele kapı seçme ihtimali %36 olunca: meraklılar 475, temkinliler 525.\n\n20 ve 1.000 tur, çalıştırmadan önce belirlediğimiz ayrı kontrollerdi. Kapı sayısını, tur sayısını ve iki grubun rastgele seçme ihtimalini de tek tek %20 azaltıp artırdık. Bu 8 ayarın 7'sinde meraklılar önde kaldı (546 ile 934 arasında), %36 ayarında kazanan değişti. Bu yüzden net kazanan yok. Başka kurallar farklı sonuç verebilir.\n\n200 turluk grafik ve kapıların önündeki çubuklar 743. denemenin gerçek kaydıdır. 20 ve 1.000 tur sonuçları o denemenin devamı değildir. Bu denemeyi, en sık çıkan sonucu veren denemeler arasından, önceden belirlediğimiz yöntemle ortanca sonuçlara yakınlığına göre seçtik.\nKapılardan çıkan sürprizler, karakterler ve diğer sahneler temsilîdir. Bu bir modeldir, gerçek insanlar hakkında bir şey kanıtlamaz. Kumar, yatırım ya da risk alma tavsiyesi değildir.\n\n#Simülasyon #Deney #Shorts",
+   "baslik": "10 Kapı Deneyi: Meraklılar mı, Temkinliler mi?",
+   "short": true,
+   "tarih": "2026-12-02T06:30:20+00:00"
+  },
+  "SkfP6_iGUss": {
+   "aciklama": "1 milyon izlenen bir Shorts kaç para kazandırır? Bizim kanalda cevap bugün yine 0 TL. 1.000 aboneyi geçtik ama izlenme şartı henüz tamam değil.\n\nReklam geliri için 1.000 abonenin yanında son 12 ayda 4.000 saat geçerli izlenme ya da son 90 günde 10 milyon geçerli Shorts izlenmesi gerekiyor. Bizde geçerli izlenme 12 saat (YouTube Studio, 9 Aralık 2026 verisi).\n\n1 Şubat 2027'den itibaren yeni başvurularda bu sınırlar 8.000 saat ve 20 milyon Shorts oluyor. Programdaki kanalların Shorts reklam payı için son 90 günde 10 milyon Shorts izlenmesi gerekecek.\n\nVideodaki dolar rakamları tahmindir, YouTube ülke bazında resmî rakam yayınlamıyor. Türkiye için kullandığımız tahminler: Shorts'ta 1.000 izlenme başına yaklaşık 0,024 dolar (AIR Media-Tech), uzun videoda 0,18-0,80 dolar (Dynamoi, Karekod).\n\nSence ilk paramızı kaçıncı ayda kazanırız? Tahminini yorumlara yaz. Abone ol, beğen ve bildirimleri aç.\n\n#YouTube #ParaKazanmak #Shorts",
+   "baslik": "Bu Kanal 1 Milyon İzlense Kaç Para Kazanır?",
+   "short": true,
+   "tarih": "2026-12-14T17:00:37+00:00"
+  },
+  "WnVZ69iePEo": {
+   "aciklama": "Bu dedektif bulmacası 12 şüpheliyle başlıyor. 3 ipucu ile suçluyu bul: Altın fındığı kim aldı?\nPalamutköy Dosyaları'nın 1. bölümü: İpuçlarını takip et, videoyu durdur ve tahminini yorumlara yaz.\n\nKurallar: Köyün 12 sakini aynı gece 8 yer arasında dolaştı. Kimin nerede olduğunu, fındığı kimin ve saat kaçta aldığını, tanığı ve ipuçlarını bilgisayar simülasyonu belirledi. Fındıkla tek başına kalan herkesin onu alma ihtimali eşitti (%25). Suçluyu biz seçmedik. Fındığın neden alındığını ise hikâye için biz yazdık.\n\nÜç ipucu:\n• Ayak izi: 12 kişiden 4'ünün ayakkabı tabanı aynı desende.\n• Son izli durak: Fırın un, atölye boya, bahçe çamur izi bırakıyor. Yeni iz eskisini siliyor. Kapı defteri, kişinin bunlardan en son hangisine uğradığını gösteriyor.\n• Tanık: Karanlıkta yalnızca boyu gördü ve doğruyu söylüyor. Tanığın kendisi de şüphelilerden biri, ama bu ipucuyla eleniyor.\n\nKuralları simülasyondan önce sabitledik. Geceleri sırayla denedik ve şartları sağlayan ilk geceyi, yani 12. geceyi kullandık. Başlıca şartlar: Üç ipucu birlikte tek kişiyi göstermeli, hangi iki ipucunu kullanırsak kullanalım en az iki şüpheli kalmalı. Ayrı yazılmış ikinci bir program da sonucu kontrol etti.\n\nGölge kim? Altın mührün hikâyesi, kayıp fındık gecesinden ayrı gecelerde geçiyor. Gölge'yi yayından önce simülasyondaki kurayla seçtik. Her bölümde listeden bir kişi, 10. bölümde iki kişi elenecek. Yorumlar sonucu değiştirmeyecek. Seri 10. bölümden önce biterse cevabı kısa bir final videosunda açıklayacağız.\nKilitli sonuç dosyasının mühür kodu (SHA-256):\na6245c9b443b4d7468af5cd09942ff362437399a56b62d1e61c77966043d5f65\nDosyayı final bölümünden sonra paylaştığımızda, bu kodla cevabın sonradan değiştirilmediğini kontrol edebilirsin.\n\nBu bir kurgu. Karakterler, köy, sahneler ve olaylar gerçek kişileri ya da gerçek suçları anlatmıyor. Fındığın alınma nedeni, yüz ifadeleri ve sahneler canlandırmadır.\n\n#Bulmaca #Dedektif #Shorts",
+   "baslik": "Altın Fındığı Kim Aldı? 12 Şüpheli, 3 İpucu",
+   "short": true,
+   "tarih": "2026-11-30T20:09:22+00:00"
+  },
+  "Xurfc4zPkls": {
+   "aciklama": "Gece nöbeti deneyi: Bir köy aynı anda uyuyor, diğeri sırayla nöbet tutuyor. 100 gün sonra hangisinin deposunda daha çok fındık kalır?\nNöbet mi, uyku mu? Bu simülasyonu 1.000 kez çalıştırdık. Uyku bölünmesi büyüyünce sonuç değişti.\n\nHer köyde 100 kişi vardı ve herkes 8 saat uyudu. Nöbet tutan köyde uykusu ikiye bölünen 33 kişinin günde fındık bulma ihtimali %80'den %72'ye indi, yani %10 azaldı. Her gece hırsız bir sincap geldi. Uyanık olan her kişi onu %2 ihtimalle fark etti. Kimse fark etmezse sincap en fazla 20 fındık aldı. 100. gecenin sonunda deposunda daha çok fındık kalan köy kazandı. Kuralları simülasyonu çalıştırmadan önce belirledik, sonuca göre değiştirmedik.\n\nSonuçlar (her ayarda 1.000 deneme):\n• Seçtiğimiz ayar, kayıp %10: nöbet tutanlar 851, aynı anda uyuyanlar 148, eşit 1. Depoda kalan ortanca: 6.718 ve 6.572 fındık.\n• Kayıp %30: nöbet tutanlar 1, aynı anda uyuyanlar 999.\n• Kayıp yokken: nöbet tutanlar 999, aynı anda uyuyanlar 1.\n• İkinci ölçü, seçtiğimiz ayarda çalınan fındıkların ortancası: nöbet tutanlarda 1.020, aynı anda uyuyanlarda 1.420.\n\nBeş sayıyı tek tek %20 azaltıp artırdık. Bu 10 ayarda nöbet tutanlar önde kaldı (611 ile 969 arasında). Kayıp %30 olunca kazanan değişti. Bu yüzden net kazanan yok. Çalıştırmadan önceki basit hesabımız da seçtiğimiz ayarda nöbet tutan köyü önde gösteriyordu. Sayıları biz seçtik, bir araştırmadan almadık. Başka kurallar farklı sonuç verebilir.\n\nDepolar ve çalınan fındık grafiği 890. denemenin gerçek kaydıdır. Bu denemeyi, en sık çıkan sonucu veren denemeler arasından, önceden belirlediğimiz yöntemle ortanca sonuçlara yakınlığına göre seçtik.\nKarakterler ve diğer sahneler temsilîdir. Bu bir modeldir. Gerçek insanların uykusu ya da güvenliği için tavsiye değildir.\n\n#Simülasyon #Deney #Shorts",
+   "baslik": "Herkes Aynı Anda Uyursa Depoyu Kim Korur?",
+   "short": true,
+   "tarih": "2026-12-02T04:30:05+00:00"
+  },
+  "bqd8D2funqg": {
+   "aciklama": "Matematik bilen at olarak ünlenen Zeki Hans, soruları nasıl yanıtlıyordu?\nCevap, bugün \"Zeki Hans etkisi\" denen olayın da temelinde yatıyor.\n\nHans, cevapları toynağını yere vurarak veriyordu. 1904'te uzmanlardan oluşan bir komisyon hile bulamadı. Oskar Pfungst'un 1907 tarihli araştırması ise Hans'ın, insanların farkında olmadan verdiği küçük işaretlere tepki verdiği sonucuna vardı. Bu işaretler kişiden kişiye değişebiliyordu.\n\nBu video bir canlandırmadır. Kişiler, mekânlar ve sorular temsilîdir. Baş hareketi kolay anlaşılması için abartılmıştır.\n\n#ZekiHans #İlginçBilgiler #Shorts",
+   "baslik": "Matematik Dehası mı, Hile mi? #ilginçbilgiler #shorts",
+   "short": true,
+   "tarih": "2026-11-29T22:37:03+00:00"
+  },
+  "dA2aJogZ-Ak": {
+   "aciklama": "Firavunun işçileri neden grev yaptı? 3.100 yıldan uzun süre önce, kral mezarlarında çalışan işçiler erzakları verilmeyince işi bıraktı.\nMüzenin belgelenmiş ilk grev olarak tanıttığı olayı, Torino'daki papirüsten sade bir dille anlatıyoruz.\n\nBÖLÜMLER\n00:00 İşçiler işi bıraktı\n00:13 Bunu nereden biliyoruz?\n00:39 Bu işçiler kimdi?\n01:02 İlk protesto\n01:27 İşçiler ne istedi?\n01:53 Yeniden iş bıraktılar\n02:22 Ambarlarda bir şey yok\n02:53 Neleri bilmiyoruz?\n03:05 Neden grev yaptılar?\n\nÖNEMLİ NOT\nOlayın MÖ 1157'ye tarihlenmesi yaklaşıktır. Papirüste boşluklar vardır, bazı sözcükler ve tarihler tartışmalıdır. Çevirilerde ay ve mevsim adları farklı olduğu için bunları kullanmadık. On sekiz gün, ödemenin tam on sekiz gün geciktiği anlamına gelmez. Hırsızlık ve mezar soygunu suçlamaları birer iddiadır. Okuduğumuz kaynaklar olayın nasıl sonuçlandığını kesin olarak söylemiyor. Çizimler temsilidir. Videoya bir Mısır bilimci bakmadı.\n\nKAYNAKLAR\nMuseo Egizio (Mısır Müzesi), Torino, Grev Papirüsü:\nhttps://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/\nMuseo Egizio koleksiyon kaydı, Cat. 1880:\nhttps://collezioni.museoegizio.it/en-GB/material/Cat_1880\nPaul J. Frandsen'in 1990'da yayımlanan çevirisinin libcom.org'daki kopyası:\nhttps://libcom.org/article/records-strike-egypt-under-ramses-iii-c1157bce\nÇevirinin basılı asıl kaynağına ulaşamadık. Metni aynen kullanmadık, bilgileri kendi cümlelerimizle özetledik.\nGuinness World Records, kayıtlara geçmiş ilk grev:\nhttps://guinnessworldrecords.com/world-records/first-recorded-strike",
+   "baslik": "Firavunun İşçileri Neden Grev Yaptı?",
+   "short": false,
+   "tarih": "2026-12-02T15:00:13+00:00"
+  },
+  "hYHNzkOTXz0": {
+   "aciklama": "Kahve makinesini izleyen kamera neden kuruldu? Cambridge'deki araştırmacılar kahve almaya gidip boş makine buluyordu.\nKahve makinesi kamerası 1993'te internete açıldı. Eski kahve makinesi kaça satıldı?\n\n1991'de kurulan kamera önce yalnızca yerel ağda çalışıyordu. Araştırmacılar kahve olup olmadığını bilgisayardan görebiliyordu. Görüntü, Kasım 1993'te web'e taşındı ve 2 milyondan fazla kez açıldı. Bu sayı, izleyen kişi sayısı değil, görüntünün açılma sayısıdır.\n\nYıllar içinde birkaç makine kullanıldı. Bunların en uzun süre görev yapanı artık çalışmıyordu. Ağustos 2001'de, kamera kapanmadan önce, internetteki bir açık artırmada 3.350 sterline satıldı. Kamera 22 Ağustos 2001'de kapatıldı.\n\nBu video bir canlandırmadır. Kişiler, mekânlar, kahve makinesi, kırmızı halı ve açık artırma salonu temsilîdir. Gerçek satış internet üzerinden yapıldı.\n\n#Teknoloji #İlginçBilgiler #Shorts",
+   "baslik": "1991'de Kahve Makinesini İzleyen Kamera",
+   "short": true,
+   "tarih": "2026-12-01T20:00:15+00:00"
+  },
+  "hYhzZtmJQBU": {
+   "aciklama": "Babıâli Baskını nedir? 23 Ocak 1913'te İttihatçılar Osmanlı hükûmetinin kapısını zorla açtı: bir nazır öldürüldü, sadrazam istifaya zorlandı. Bir dakikada.\n\nBalkan Savaşı sürüyordu ve Edirne kuşatma altındaydı. İttihat ve Terakki, Kâmil Paşa hükûmetini Edirne'yi Bulgarlara bırakmakla suçladı; oysa Londra'daki barış görüşmeleri henüz sonuçlanmamıştı. Enver Bey ve beraberindekiler Bâbıâli'ye girdi. Çıkan çatışmada Harbiye Nazırı Nâzım Paşa, Yakub Cemil tarafından vuruldu. Kâmil Paşa istifa etti, yerine Mahmud Şevket Paşa sadrazam oldu. İttihat ve Terakki artık iktidarın merkezindeydi.\n\nİttihat ve Terakki serisinin 2. bölümü. 3. bölüm: Üç Paşa: Enver, Talat ve Cemal – İmparatorluğun Kaderini Kimler Belirledi?\n\nSence bu baskın olmasaydı Osmanlı'nın yolu değişir miydi? Yorumlara yaz. Seriyi kaçırmamak için abone ol ve bildirimleri aç.\n\nKAYNAK\nTDV İslâm Ansiklopedisi, \"Bâbıâli Baskını\" (Cevdet Küçük): https://islamansiklopedisi.org.tr/babiali-baskini\n\nNOT\nOlayları TDV İslâm Ansiklopedisi'ndeki maddeden aldık. Haritadaki oklar temsilîdir. Metni bir tarihçi kontrol etmedi. Bir hata görürsen kaynağıyla birlikte yorumlara yazabilirsin.\n\nYAPAY ZEKÂ KULLANIMI\nBazı görüntüler yapay zekâyla üretilmiş temsilî canlandırmalardır; kişilerin gerçek görünüşünü göstermez. Anlatımda yapay zekâ sesi kullanıldı. Araştırma, senaryo ve kurguda da yapay zekâ asistanı kullanıldı.",
+   "baslik": "Enver Bey Babıâli'yi Bastı: 23 Ocak 1913",
+   "short": true,
+   "tarih": "2026-12-13T17:00:36+00:00"
+  },
+  "hatYBbcEEwY": {
+   "aciklama": "İttihat ve Terakki nasıl kuruldu? 1889'da Askerî Tıbbiye'de dört öğrencinin kurduğu gizli cemiyetin 1908'de İkinci Meşrutiyet'e uzanan hikâyesi, bir dakikada.\n\nİbrahim Temo, İshak Sükûtî, Abdullah Cevdet ve Mehmed Reşid'in kurduğu İttihad-ı Osmanî hücreler halinde örgütlendi. 1894'te dokuz üye okuldan uzaklaştırıldı, cezaları affedildi. 1895'te Ahmed Rıza'nın etkisiyle adı İttihat ve Terakki oldu, Paris'te Meşveret gazetesi çıktı. 1902 Paris Kongresi'nde muhalefet yabancı müdahale tartışmasıyla bölündü. 1907'de Paris'teki cemiyet Selanik'teki Osmanlı Hürriyet Cemiyeti'yle birleşti. 23 Temmuz 1908'de İkinci Meşrutiyet ilan edildi.\n\nİttihat ve Terakki serisinin 1. bölümü. 2. bölüm: Babıâli Baskını (23 Ocak 1913).\n\nSence cemiyetin en kritik anı hangisiydi? Yorumlara yaz.\n\nKAYNAK\nTDV İslâm Ansiklopedisi, \"İttihat ve Terakkî Cemiyeti\" (M. Şükrü Hanioğlu): https://islamansiklopedisi.org.tr/ittihat-ve-terakki-cemiyeti\n\nNOT\nTarihleri ve olayları TDV İslâm Ansiklopedisi'ndeki maddeden aldık. Bazı kaynaklar kurucular arasında başka isimler de sayar ve bazı tarihlerde ayrılabilir. Metni bir tarihçi kontrol etmedi. Bir hata görürsen kaynağıyla birlikte yorumlara yazabilirsin.\n\nYAPAY ZEKÂ KULLANIMI\nGörüntüler yapay zekâyla üretilmiş temsilî canlandırmalardır; kişilerin gerçek görünüşünü göstermez. Anlatımda yapay zekâ sesi kullanıldı. Araştırma, senaryo ve kurguda da yapay zekâ asistanı kullanıldı.\n\n#İttihatVeTerakki #OsmanlıTarihi #Shorts",
+   "baslik": "İttihat ve Terakki'yi Kuran 4 Tıp Öğrencisi",
+   "short": true,
+   "tarih": "2026-12-12T14:00:30+00:00"
+  },
+  "kNhdMCLzCWk": {
+   "aciklama": "1904 olimpiyat maratonunda arabaya binen koşucu kimdi? Fred Lorz yorulunca koşmayı bırakmış, yolun bir kısmını arabayla gitmişti.\nFred Lorz maraton cezası neden kısaltıldı? Ertesi yıl Boston Maratonu'nu nasıl kazandı?\n\nAraba bozulunca Lorz stadyuma koşarak girdi ve önce yarışı kazandığı sanıldı. Gerçek ortaya çıkınca şaka yaptığını söyledi. Ömür boyu men edildi; Wikipedia'daki bilgiye göre özür diledikten ve dolandırma niyeti bulunmadığına karar verildikten sonra cezası altı aya indirildi. 1905'te Boston Maratonu'nu kazandı. Arabayla ne kadar yol aldığı kaynaklara göre değişiyor.\n\nBu video bir canlandırmadır. Kişiler, kıyafetler, araba, stadyum ve konuşmalar temsilîdir.\n\n#SporTarihi #İlginçBilgiler #Shorts",
+   "baslik": "1904 Maratonunda Arabaya Binen Fred Lorz",
+   "short": true,
+   "tarih": "2026-12-03T18:45:14+00:00"
+  },
+  "njZhJUqqn2o": {
+   "aciklama": "Oyun hamuru nasıl ortaya çıktı? Ünlü bir oyun hamurunun öyküsü duvar temizliğiyle başladı.\nTemizlik hamurunun oyuncağa dönüşmesinde bir anaokulu öğretmeninin büyük payı vardı.\n\nAnlatılan hamur, kömürle ısınan evlerde duvar kâğıtlarındaki isi temizlemek için yapılmıştı. Kömür kullanımı azalınca ona duyulan ihtiyaç da azaldı. Bunda silinebilir duvar kâğıtları gibi başka etkenler de vardı. Anaokulu öğretmeni Kay Zufall hamuru öğrencilerine verdi ve üreticileri onu oyuncak yapmaya ikna etti.\n\nHamurun içeriği yıllar içinde değişti. Bugünkü oyun hamurlarını duvar temizlemek için kullanmayın.\n\nBu video bir canlandırmadır. Kişiler, mekânlar, renkler ve konuşan hamurlar temsilîdir. Hiçbir markayla bağlantısı yoktur.\n\n#OyunHamuru #İlginçBilgiler #Shorts",
+   "baslik": "Bu Oyun Hamuru Önce Duvar Temizliyordu",
+   "short": true,
+   "tarih": "2026-11-30T06:30:32+00:00"
+  },
+  "nr7oO0Kj_Mo": {
+   "aciklama": "Büyük Selçuklu ve Türkiye Selçukluları: iki devlet, 25 sultan, hepsi Selçuk Bey'in soyundan. Tuğrul Bey'den II. Mesud'a bütün Selçuklu sultanlarını sırayla, haritayla ve soy ağacıyla gösteriyoruz.\n\n1040 Dandanakan'dan 1308'e kadar: Bağdat, Malazgirt, Katvan, Miryokefalon, Antalya, Sinop ve Kösedağ. Her sultanın kimin oğlu olduğunu ve ne zaman tahta çıktığını kartlarda görebilirsin.\n\nSelçukluların nasıl doğduğunu uzun bölümlerle Selçuklular dizimizde anlatıyoruz. Kanalda bul.\n\nSence Selçuklu sultanlarının en önemlisi hangisiydi? Yorumlara yaz.\n\nKAYNAKLAR\nTDV İslâm Ansiklopedisi maddeleri:\nSelçuklular (hükümdar listeleri ve tarihler): https://islamansiklopedisi.org.tr/selcuklular\nArslan b. Selçuk (Abdülkerim Özaydın): https://islamansiklopedisi.org.tr/arslan-b-selcuk\nKutalmış (Faruk Sümer): https://islamansiklopedisi.org.tr/kutalmis\nÇağrı Bey (Ali Sevim): https://islamansiklopedisi.org.tr/cagri-bey\nTuğrul Bey (Faruk Sümer): https://islamansiklopedisi.org.tr/tugrul-bey\n\nNOT\nSultan sayısını ve tarihleri TDV İslâm Ansiklopedisi'nin \"Selçuklular\" maddesindeki hükümdar listelerinden aldık. Başka kaynaklar bazı tarihlerde ve sayılarda ayrılabilir. Haritalar yaklaşıktır, sınırlar kabaca gösterilmiştir. Osman Gazi'ye sancak gönderilmesi bir rivayettir. Çift başlı kartal, Selçuklu kalelerinde kullanılmış bir işaretten esinlenen kendi çizimimizdir. Resmî bir Selçuklu devlet arması bilinmiyor, mavi zemin günümüzün yorumudur. Metni bir tarihçi kontrol etmedi. Bir hata görürsen kaynağıyla birlikte yorumlara yazabilirsin.\n\nYAPAY ZEKÂ KULLANIMI\nSultan yüzleri temsilîdir, kişilerin gerçek görünüşünü göstermez. Anlatımda yapay zekâ sesi kullanıldı. Araştırma, senaryo ve kurguda da yapay zekâ asistanı kullanıldı.\n\n#Selçuklular #TürkTarihi #Shorts",
+   "baslik": "Selçuklu İmparatorluğu: 1040-1308 Tam Liste",
+   "short": true,
+   "tarih": "2026-12-07T04:30:19+00:00"
+  },
+  "oI5BPe1EIzI": {
+   "aciklama": "Yaklaşık 1.900 yıl önce mektuplarda ne yazıyordu? Bir doğum günü daveti, çoraplar ve bira isteğiyle Roma kalesi Vindolanda'daki günlük hayata bakıyoruz.\nVindolanda tabletleri nasıl korundu, bugün nasıl okunuyor ve bize neler anlatıyor?\n\nBÖLÜMLER\n00:00 İnsanlar neler yazıyordu?\n00:16 Vindolanda nerede?\n00:36 Ahşap nasıl korundu?\n01:05 Doğum günü daveti\n01:38 Çoraplı mektup\n02:03 Askerlerin bira isteği\n02:29 Askerler neredeydi?\n03:03 Yardım isteyen biri\n03:41 Bize ne anlatıyorlar?\n\nÖNEMLİ NOT\nTabletlerin bazı yerleri eksik, bazı okumalar tartışmalıdır. Tarihler yaklaşıktır. Çoraplardan söz eden mektubu kimin, kime yazdığı ve kaç çift çorap olduğu bilinmiyor. Asker kaydındaki bazı sayılar kesin değildir. Son metin büyük olasılıkla gönderilmemiş bir taslaktır. Çizimler temsilidir. Kale çizimi Vindolanda'nın gerçek planı değildir. Videoya bir tarihçi bakmadı.\n\nKAYNAKLAR\nRoman Inscriptions of Britain (RIB Online), Vindolanda tabletleri:\nhttps://romaninscriptionsofbritain.org/tabvindol\nDoğum günü daveti (291):\nhttps://romaninscriptionsofbritain.org/inscriptions/TabVindol291\nÇoraplar ve sandaletler (346):\nhttps://romaninscriptionsofbritain.org/inscriptions/TabVindol346\nBira isteği (628):\nhttps://romaninscriptionsofbritain.org/inscriptions/TabVindol628\nAsker sayısı kaydı (154):\nhttps://romaninscriptionsofbritain.org/inscriptions/TabVindol154\nYardım isteği taslağı (344):\nhttps://romaninscriptionsofbritain.org/inscriptions/TabVindol344\nTabletlerin bulunması ve okunması:\nhttps://romaninscriptionsofbritain.org/tabvindol/vol-II/introduction\nhttps://romaninscriptionsofbritain.org/tabvindol/vol-IV/tablets-context\n\nLİSANS\nRIB Online metinleri CC BY 4.0 lisanslıdır:\nhttps://creativecommons.org/licenses/by/4.0/\nMetinleri Türkçe özetledik ve sadeleştirdik. RIB Online bu videoyu onaylamış veya desteklemiş değildir. RIB Online'daki fotoğrafları kullanmadık.",
+   "baslik": "Askerlerin Birası Bitmiş: 1.900 Yıllık Roma Mektupları",
+   "short": false,
+   "tarih": "2026-12-01T15:00:19+00:00"
+  },
+  "ofPnzL1QSrA": {
+   "aciklama": "Parmak İzi: Kil Kasabası, Dedektif Boncuk'un gizemini anlatan bir mini dizi. Kil animasyonu tarzında, yapay zekâ ile üretildi.\nBir gece tek bir ses duyuldu: Tık. Sabah meydanda dev bir çukur vardı. Boncuk ona yukarıdan bakınca ne gördü?\n\n1. Bölüm: Yukarıdan\nSence bunu kim yaptı? Tahminini yorumlara yaz. Hikâye 2. bölümde devam ediyor.\n\nHikâye, karakterler ve kasaba kurgudur.\n\n#Parmakİzi #MiniDizi #Shorts",
+   "baslik": "Herkes Ona Çukur Diyordu | Parmak İzi 1. Bölüm",
+   "short": true,
+   "tarih": "2026-12-05T05:45:23+00:00"
+  },
+  "ouZAUsO-Svk": {
+   "aciklama": "Bir astronot, Ay'daki kapının ardında piramitleri görüyor. Gerçek Gibi 404'te yapay zekâ ile hazırlanan görsel hikâyeler var.\nSence kapı bir sonraki hikâyede nereye açılsın? Yorumlara yaz.\n\nVideoyu beğendiysen kanala abone ol.\n\nBu sahne kurgudur.\nGörüntüler: Google Flow ile üretildi, sonra düzenlendi.\nAnlatımda yapay zekâ sesi kullanıldı.\n\n#GerçekGibi404 #YapayZeka #Shorts",
+   "baslik": "Astronotun Açtığı Kapıdaki Şok Edici Gerçek 😳🌙 #YapayZeka #Shorts",
+   "short": true,
+   "tarih": "2026-11-30T11:43:44+00:00"
+  },
+  "pmowlQVpUS4": {
+   "aciklama": "#letonya #estonya #baltık #ekonomi #veri\n\n2021'de Estonya, kişi başına gayrisafi yurt içi hasılada Letonya'nın yüzde 20 önündeydi. 2025'te fark yüzde 7'ye indi.\nLetonya mı hızlandı, Estonya mı yavaşladı, yoksa gözden kaçan başka bir şey mi var? Cevabı verilerle arıyoruz.\n\nBÖLÜMLER\n00:00 Ne değişti?\n00:20 Neyi ölçüyoruz?\n00:48 2000'den 2007'ye\n01:07 Küresel kriz\n01:31 2021'e kadar\n01:54 2021'den sonra\n02:19 Nüfus neden önemli?\n03:22 Yüzde 59 ve yüzde 41\n03:46 Estonya'da ne oldu?\n04:27 Letonya'da ne oldu?\n04:54 Ölçü değişince\n05:14 Sonuç\n\nKAYNAKLAR\nDünya Bankası verileri (11 Kasım 2026 güncellemesi):\nKişi başına gayrisafi yurt içi hasıla, satın alma gücü paritesi (SGP) ile:\nhttps://api.worldbank.org/v2/country/EST;LVA/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=200&date=2000:2025\n\nKişi başına gayrisafi yurt içi hasıla, sabit 2015 ABD doları ile:\nhttps://api.worldbank.org/v2/country/EST;LVA/indicator/NY.GDP.PCAP.KD?format=json&per_page=200&date=2000:2025\nNüfus:\nhttps://api.worldbank.org/v2/country/EST;LVA/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2025\nOSW, Ocak 2026:\nhttps://www.osw.waw.pl/en/publikacje/osw-commentary/2026-01-07/economies-baltic-states-recession-stagnation-and-acceleration\nEstonya Merkez Bankası, 2023:\nhttps://www.eestipank.ee/en/press/fall-exports-hurting-gdp-01032023\nIMF, 2024:\nhttps://www.imf.org/-/media/files/publications/cr/2024/english/1estea2024002.pdf.md\n\nHESAPLAMA NOTU\nYüzde farkları ve toplam gayrisafi yurt içi hasıladaki değişimi, Dünya Bankası verileriyle biz hesapladık. Yüzde 59 ve yüzde 41, farktaki daralmanın logaritmik ayrıştırmasıdır. Hangi parçalardan oluştuğunu gösterir, neden-sonuç kanıtı değildir. Kişi başına gayrisafi yurt içi hasıla, maaş veya kişisel gelir demek değildir. Veriler sonradan güncellenebilir. Bu video yatırım tavsiyesi değildir.\n\nYAPAY ZEKÂ BİLGİSİ\nBu videodaki anlatıcı sesi yapay zekâyla üretildi. Araştırma, senaryo ve grafiklerin hazırlanmasında da yapay zekâdan yararlanıldı.\nSes modeli: yazgı-tts-1, Erkam Kavak (Apache 2.0)\nhttps://huggingface.co/erkamk/yazgi-tts-1\nModelin eğitim verileri ve kaynak bilgileri:\nhttps://huggingface.co/erkamk/yazgi-tts-1/blob/main/NOTICE\nhttps://huggingface.co/erkamk/yazgi-tts-1/blob/main/ATTRIBUTION.md",
+   "baslik": "Letonya, Estonya'ya Nasıl Yaklaştı?",
+   "short": false,
+   "tarih": "2026-11-29T21:32:15+00:00"
+  },
+  "pwxv2tPUPdg": {
+   "aciklama": "Denize düşen oyuncak ördekler nereye gitti? 1992'de 28.800 banyo oyuncağı Pasifik Okyanusu'na döküldü.\nAylar sonra bazıları Alaska kıyılarında bulundu ve okyanus akıntıları araştırmasında kullanıldı.\n\nKonteyner, 10 Ocak 1992'de fırtınada gemiden düştü. İçindeki oyuncakların hepsi ördek değildi. Kaplumbağa, kurbağa ve kunduz da vardı. Wikipedia'ya göre ilk bulunan oyuncaklar 16 Kasım 1992'de Alaska'da, Sitka yakınlarında kıyıya vurdu. Okyanus bilimciler Curtis Ebbesmeyer ve James Ingraham, buluntuları akıntı modellerini sınamak için kullandı.\n\nBu video bir canlandırmadır. Kişiler, gemi, kutular, oyuncakların tasarımı, harita ve haritadaki rota temsilîdir.\n\n#Okyanus #İlginçBilgiler #Shorts",
+   "baslik": "Denize Düşen 28.800 Oyuncak Ne İşe Yaradı?",
+   "short": true,
+   "tarih": "2026-12-01T15:00:13+00:00"
+  },
+  "r3BHI_VNv4A": {
+   "aciklama": "Dedektif bulmacası: Kütüphanedeki kayıp kitap kimde? 12 şüpheli ve 3 ipucu var, suçluyu bul!\nPalamutköy Dosyaları'nın 3. bölümü: Tahtayı incele, videoyu durdur ve tahminini yorumlara yaz.\n\nDevamını kaçırmamak için abone ol, videoyu beğen ve bildirimleri aç!\nGölge'nin hikâyesi bölümden bölüme devam ediyor. Baştan izlemek için 1. bölümden başla.\n\nKurallar: Köyün 12 sakini aynı gece 8 yer arasında dolaştı. Kimin nerede olduğunu, kitabı kimin ve saat kaçta aldığını, tanığı ve ipuçlarını bilgisayar simülasyonu belirledi. Kitapla tek başına kalan herkesin onu alma ihtimali eşitti (%25). Suçluyu biz seçmedik. Kitabın neden alındığını ise hikâye için biz yazdık.\n\nÜç ipucu:\n• Ayak izi: 12 kişiden 4'ünün ayakkabı tabanı aynı desende.\n• Son izli durak: Fırın un, atölye boya, bahçe çamur izi bırakıyor. Yeni iz eskisini siliyor. Kapı defteri, kişinin bunlardan en son hangisine uğradığını gösteriyor.\n• Tanık: Karanlıkta yalnızca boyu gördü ve doğruyu söylüyor. Tanığın kendisi de şüphelilerden biri, ama suçlu değil.\nKarakterlerin işi ve alışkanlıkları ipucu değildir.\n\nKuralları simülasyondan önce sabitledik. 2. bölümün gecesinden sonraki geceleri sırayla denedik ve şartları sağlayan ilk geceyi, yani 32. geceyi kullandık. Başlıca şartlar: Üç ipucu birlikte tek kişiyi göstermeli, hangi iki ipucunu kullanırsak kullanalım en az iki şüpheli kalmalı. Ayrı yazılmış ikinci bir program da sonucu kontrol etti.\n\nGölge kim? Altın mührün hikâyesi, kayıp kitap gecesinden ayrı gecelerde geçiyor. Bu mühür de 2. bölümdeki gibi kütüphaneye bırakıldı. Yerini simülasyon belirledi, biz değiştirmedik. Gölge'yi ilk bölüm yayınlanmadan önce simülasyondaki kurayla seçtik. Her bölümde listeden bir kişi, 10. bölümde iki kişi elenecek. Yorumlar sonucu değiştirmeyecek. Seri 10. bölümden önce biterse cevabı kısa bir final videosunda açıklayacağız.\nKilitli sonuç dosyasının mühür kodu (SHA-256, önceki bölümlerdekiyle aynı):\na6245c9b443b4d7468af5cd09942ff362437399a56b62d1e61c77966043d5f65\nDosyayı final bölümünden sonra paylaştığımızda, bu kodla cevabın sonradan değiştirilmediğini kontrol edebilirsin.\n\nBu bir kurgu. Karakterler, köy, sahneler ve olaylar gerçek kişileri ya da gerçek suçları anlatmıyor. Kitabın alınma nedeni, yüz ifadeleri ve sahneler canlandırmadır.\n\n#Bulmaca #Dedektif #Shorts",
+   "baslik": "Son Sayfası Boş Kitabı Kim Aldı? | Palamutköy 3. Bölüm",
+   "short": true,
+   "tarih": "2026-12-04T05:30:14+00:00"
+  },
+  "rHvyra8BLAE": {
+   "aciklama": "Rusya'da sakal vergisi neden vardı? Çar Birinci Petro, ülkesini Avrupa'ya benzetmek istiyordu.\nSakal vergisi jetonu ne işe yarıyordu? Vergiyi ödeyenler bu jetonu yanlarında taşıyordu.\n\nVerginin miktarı kişiye göre değişiyordu. 1705 tarihli jetonda burun, bıyık ve sakal resmiyle Rusça \"para alındı\" anlamına gelen bir yazı vardı. Verginin başlangıcı için kaynaklarda 1698 ve 1705 yılları geçiyor; din görevlilerine muafiyet tanıyan bir düzenleme de vardı. Vergi 1772'de resmen kaldırıldı.\n\nBu video bir canlandırmadır. Kişiler, kıyafetler, dev makas, mekânlar ve jeton çizimi temsilîdir.\n#Tarih #İlginçBilgiler #Shorts",
+   "baslik": "Çar Petro'nun Sakal Vergisi: Gerçek mi?",
+   "short": true,
+   "tarih": "2026-12-05T16:30:13+00:00"
+  },
+  "s6tLxglPZXQ": {
+   "aciklama": "Paris'e yürüyen zürafa kimdi? 1827'de Marsilya'dan Paris'e yürüyen zürafa, Fransa kralına hediyeydi.\nPeki zürafa modası nasıl başladı ve \"zürafa karnı\" neden bir renk adı oldu?\n\nZürafayı, Mısır valisi Mehmed Ali Paşa Fransa Kralı X. Charles'a gönderdi. Hayvan 1826'da gemiyle Marsilya'ya ulaştı. 20 Mayıs 1827'de yola çıktı ve yaklaşık 900 kilometreyi yürüyerek Paris'e vardı. Bugün \"Zarafa\" adıyla biliniyor, bu ad ona sonradan verildi.\n\nGüvertedeki delik, sarı palto ve ayakkabı ayrıntıları Wikipedia'daki anlatıma dayanıyor.\n\nBu video bir canlandırmadır. Kişiler, mekânlar, kıyafetler, \"gözde renk\" sahnesi ve rengin tonu temsilîdir.\n\n#Zürafa #İlginçBilgiler #Shorts",
+   "baslik": "1827'de Paris'e Yürüyen Zürafa, Nasıl mı?",
+   "short": true,
+   "tarih": "2026-11-30T15:00:09+00:00"
+  },
+  "uRnLuFLzUWg": {
+   "aciklama": "100 cimri, 100 savurgan, 30 yıl ve 4 kriz. Biri çok kazandı, öteki çok sakladı. Sence hangi kasaba kazandı? Tahminini yorumlara yaz.\n\nBu bir bilgisayar modeli. Sonuçları kuralları önceden belirlenmiş bir simülasyon üretti; gerçek hayat için tavsiye değil.\n\nSıradaki deneyde kimleri karşı karşıya koyalım? Yorumlara yaz. Böyle deneylerin devamı için abone ol, beğen ve bildirimleri aç.\n\n#deney #simülasyon #shorts",
+   "baslik": "100 Cimri ve 100 Savurganı Bir Kasabaya Koydum",
+   "short": true,
+   "tarih": "2026-12-12T04:30:05+00:00"
+  },
+  "v1nuaZmNNos": {
+   "aciklama": "Selçuk Bey kimdi, Selçukluların kökeni neydi? Selçukluların doğuşunu Oğuz bozkırından 1025'teki ziyafet tuzağına kadar anlatıyoruz.\nSelçuk Bey neden Cend'e gitti, ailesi nasıl güçlendi? Kesin bilmediğimiz yerleri de açıkça söylüyoruz.\n\nBu video, Selçuklular dizisinin 1. bölümü. Oğuzların yaşamını, Dukak Bey'i, Cend'e göçü, Selçuk Bey'in Müslüman oluşunu, Sâmânîler ile Karahanlılar arasındaki mücadeleyi, Çağrı Bey'in batı seferini ve Arslan Yabgu'nun tutuklanmasını anlatıyor.\n\nSence Selçuk Bey, yabgunun yanından en çok hangi nedenle ayrıldı? Yorumlara yaz.\n\nBÖLÜMLER\n00:00 Cend'deki mezar\n00:39 Bu hikâyeyi nereden biliyoruz?\n01:33 Oğuzların ülkesi\n03:36 Çadırlarda hayat\n04:36 Yabgu ve Kınık boyu\n06:01 Dukak Bey ve Hazar sorusu\n07:59 Selçuk Bey neden ayrıldı?\n09:05 Cend'e göç\n10:19 Selçuk Bey Müslüman oluyor\n11:54 Haraç ve sınır savaşları\n13:08 Çağrı Bey ve Tuğrul Bey\n13:52 Sâmânîler ve Karahanlılar\n16:30 Selçuk Bey'in ölümü\n17:27 Arslan Yabgu güçleniyor\n18:24 Çağrı Bey'in batı seferi\n19:49 1025: Ziyafet tuzağı\n20:51 Selçuk Bey'in mirası\n\nKAYNAKLAR\nTDV İslâm Ansiklopedisi maddeleri:\nSelçuk Bey (Abdülkerim Özaydın): https://islamansiklopedisi.org.tr/selcuk-bey\nSelçuklular (Faruk Sümer, 1040'a kadar olan kısım): https://islamansiklopedisi.org.tr/selcuklular\nOğuzlar (Faruk Sümer): https://islamansiklopedisi.org.tr/oguzlar\nKınık (Faruk Sümer): https://islamansiklopedisi.org.tr/kinik\nCend (Abdülkerim Özaydın): https://islamansiklopedisi.org.tr/cend\nİbn Fadlân (Saleh Muhammedoğlu Aliev): https://islamansiklopedisi.org.tr/ibn-fadlan\nArslan b. Selçuk (Abdülkerim Özaydın): https://islamansiklopedisi.org.tr/arslan-b-selcuk\nTuğrul Bey (Faruk Sümer): https://islamansiklopedisi.org.tr/tugrul-bey\nÇağrı Bey (Ali Sevim): https://islamansiklopedisi.org.tr/cagri-bey\nKutalmış (Faruk Sümer): https://islamansiklopedisi.org.tr/kutalmis\nSüleyman Şah I (Ali Sevim): https://islamansiklopedisi.org.tr/suleyman-sah-i\n\nDiğer kaynaklar:\nGülay Öğün Bezer, Harput'ta Bir Türkmen Beyliği Çubukoğulları, Belleten 61/230, 1997: https://belleten.gov.tr/tam-metin/2413/tur\nVikipedi (İngilizce), Seljuk: https://en.wikipedia.org/wiki/Seljuk_(warlord)\nVikipedi (İngilizce), Tuqaq: https://en.wikipedia.org/wiki/Tuqaq\n\nNOT\nKaynaklar bazı tarihlerde ve olaylarda birbirinden ayrılıyor. Orta Çağ'da yazılan eserleri doğrudan okumadık, onlardan gelen bilgileri yukarıdaki kaynaklardan aldık. Metni bir tarihçi kontrol etmedi. Bir hata görürsen kaynağıyla birlikte yorumlara yazabilirsin.\n\n#Selçuklular #SelçukBey #TürkTarihi",
+   "baslik": "Selçuk Bey Kimdi? Selçukluların Doğuşu (1. Bölüm)",
+   "short": false,
+   "tarih": "2026-12-03T17:00:15+00:00"
+  },
+  "vSncYB6OU1k": {
+   "aciklama": "Kalabalığı izlemek doğru yolu buldurur mu, yoksa kalabalık yanılır mı? Deneyi bilgisayarda 1.000 kez yaptık.\nSürü psikolojisi simülasyonu: Takipçiler mi daha başarılı, kendi ipucuna uyanlar mı?\n\nHer grupta 100 kişi sırayla iki yoldan birini seçti. Herkesin ipucu %60 ihtimalle doğruydu. Aynı sıradaki kişiler iki grupta aynı ipucunu aldı. Takipçiler, bir yol 2 kişi öne geçince o yolu seçti, geçmediyse kendi ipuçlarına uydu. Diğer gruptakiler hep kendi ipuçlarına uydu. Kimse yolunu sonradan değiştiremedi. Doğru yolu daha çok kişiye bulduran grup kazandı. Kuralları simülasyonu çalıştırmadan önce belirledik, sonuca göre değiştirmedik.\n\nSonuçlar (1.000 deneme):\n• Takipçiler 688, kendi ipucuna uyanlar 312 deneme kazandı. Doğru yolu bulanların ortancası 99 ve 60 kişi.\n• Önceden belirlediğimiz ikinci ölçü: Grubun çoğu takipçilerde 312, diğer grupta 24 denemede yanlış yola gitti.\n\nKişi sayısını ve ipucunun %50'lik rastgele tahmine göre avantajını %20 azaltıp artırdık (ipucu doğruluğu %58 ve %62). Takip etmek için gereken farkı 1 ve 3 kişi yaparak da denedik. Bu 6 ayarda da en çok denemeyi takipçiler kazandı (613 ile 765 arasında). Sonuç büyük ölçüde baştan hesaplanabiliyordu: Basit hesabımız yaklaşık %69'a %31 gösteriyordu. Başka kurallar farklı sonuç verebilir.\n\n\"Neredeyse herkes yanıldı\" sözünü sonuçları gördükten sonra ve yalnızca seçtiğimiz ayarda inceledik. Takipçilerin çoğunun yanıldığı denemelerde doğru yolu seçenlerin ortancası 1 kişiydi. Ayrı yazılmış ikinci programda bu sayı 0 çıktı.\n\nGrafikte ve kuş bakışı sahnede kullandığımız 74. denemenin gerçek kaydında kalabalık haklıydı. Bu denemeyi, en sık çıkan sonucu veren denemeler arasından, önceden belirlediğimiz yöntemle ortanca sonuçlara yakınlığına göre seçtik. Kalabalığın yanıldığı köprü sahneleri, karakterler ve diğer sahneler temsilîdir. Bu bir modeldir, gerçek insanlar hakkında bir şey kanıtlamaz.\n\n#Simülasyon #SürüPsikolojisi #Shorts",
+   "baslik": "Kalabalığı mı İzlersin, Kendi İpucunu mu? #ilginçbilgiler #bulmaca #deney",
+   "short": true,
+   "tarih": "2026-12-03T04:30:22+00:00"
+  },
+  "vW0RuhrvOF0": {
+   "aciklama": "100 yalancı, 100 dürüst satıcı, aynı pazar ve 1.000 müşteri. Kandırılan müşteri bir daha gelmiyor. Bir yıl sonra kim daha çok kazandı? Tahminini yorumlara yaz.\n\nBu bir bilgisayar modeli. Sonuçları kuralları önceden belirlenmiş bir simülasyon üretti; gerçek hayat için tavsiye değil.\n\nSıradaki deneyde kimleri karşı karşıya koyalım? Yorumlara yaz. Böyle deneylerin devamı için abone ol, beğen ve bildirimleri aç.\n\n#deney #simülasyon #shorts",
+   "baslik": "100 Yalancı ve 100 Dürüst Satıcıyı Aynı Pazara Koydum",
+   "short": true,
+   "tarih": "2026-12-13T04:30:26+00:00"
+  },
+  "xfiqzG8rRTs": {
+   "aciklama": "Balonlu naylon nasıl bulundu? 1957'de iki mühendis, iki duş perdesini birleştirince arada hava kabarcıkları kaldı.\nBalonlu naylon neden icat edildi? İlk amaç, dokulu bir duvar kâğıdı yapmaktı.\n\nDuvar kâğıdı fikri tutmadı. Malzeme daha sonra seralarda yalıtım için denendi, ama bu da pek başarılı olmadı. Sonunda kırılacak eşyaları korumakta işe yaradı ve bilgisayarların paketlenmesinde kullanıldı. Ambalaj olarak kullanılmaya başladığı yıl ve bu fikrin nasıl çıktığı kaynaklara göre değişiyor.\n\nBu video bir canlandırmadır. Kişiler, makine, sera, bilgisayar ve diğer eşyalar temsilîdir.\n\n#İcatlar #İlginçBilgiler #Shorts",
+   "baslik": "Balonlu Naylon Duvar Kâğıdı Olacaktı",
+   "short": true,
+   "tarih": "2026-12-04T15:00:07+00:00"
+  },
+  "z7pRUiSs4cQ": {
+   "aciklama": "Osmanlı'da lale fiyatları neden sınırlandı? Soğanlar pahalanınca devlet en yüksek satış fiyatını belirledi.\nOsmanlı'da lale satıcısına sürgün cezası hangi durumda öngörülüyordu?\n\nTDV İslâm Ansiklopedisi'ne göre lale fiyatlarını sınırlayan narh fermanı Ekim 1722'de çıktı. 28 Haziran 1726 tarihli ayrı bir kayıtta ise 239 lale adı var. Bu kayıtta fiyatlar 6 akçe ile 50 kuruş arasında değişiyor. Daha pahalıya satanların çiçeklerine el konması ve sürgüne gönderilmesi de bu kayıtta geçiyor.\n\nVideodaki el koyma ve sürgün sahneleri, öngörülen cezayı anlatıyor. Belgelenmiş tek bir satıcının hikâyesi değil. Listedeki lale çizimleri gerçek türleri göstermiyor.\n\nBu video bir canlandırmadır. Kişiler, kıyafetler, mekânlar, liste ve lalenin eve yerleştiği sahne temsilîdir.\n\n#OsmanlıTarihi #İlginçBilgiler #Shorts",
+   "baslik": "Osmanlı'da 239 Laleye Fiyat Sınırı Kondu",
+   "short": true,
+   "tarih": "2026-12-02T15:00:33+00:00"
+  }
+ }
+}

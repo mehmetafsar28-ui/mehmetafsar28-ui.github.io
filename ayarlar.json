@@ -1,0 +1,26 @@
+{
+  "adres": "https://gercekgibi404.com",
+  "kanal_kimligi": "UCqssPjYxK9J4kR8H3oR-Fag",
+  "youtube": "https://www.youtube.com/@gercekgibi404",
+  "instagram": "https://www.instagram.com/gercekgibi404/",
+  "gruplar": [
+    {"ad": "Türk ve Osmanlı tarihi", "seriler": [
+      {"liste": "PLAYb_i6NpQNk", "slug": "selcuklular", "ad": "Selçuklular", "aciklama": "Oğuz bozkırından başlayan belgesel dizisi.", "sirali": false},
+      {"liste": "PLBqVC8a_v1Dw", "slug": "hanedan-soy-agaclari", "ad": "Hanedan Soy Ağaçları", "aciklama": "Büyük hanedanlar, birer soy ağacında.", "sirali": false},
+      {"liste": "PLJU6dXVmshNc", "slug": "ittihat-ve-terakki", "ad": "İttihat ve Terakki", "aciklama": "Dört tıp öğrencisiyle başlayan hikâye.", "sirali": true},
+      {"liste": "PLOWlVhIEOW0M", "slug": "osmanli-askeri-tarihi", "ad": "Osmanlı Askerî Tarihi", "aciklama": "Ordunun silahları ve seferleri.", "sirali": true},
+      {"liste": "PLZGGN3mLDWyM", "slug": "sehrin-sirri", "ad": "Şehrin Sırrı", "aciklama": "Her bölümde bir şehir ve az bilinen hikâyeleri.", "sirali": false}
+    ]},
+    {"ad": "Deneyler ve bulmacalar", "seriler": [
+      {"liste": "PLTJllyss5KvE", "slug": "iki-toplum-tek-fark", "ad": "İki Toplum, Tek Fark", "aciklama": "İki grup, tek bir fark. Sonucu bilgisayar modeli söylüyor.", "sirali": false},
+      {"liste": "PLZdRdYcYtrBs", "slug": "uzun-deneyler", "ad": "Uzun Deneyler ve Bulmacalar", "aciklama": "Daha uzun simülasyonlar ve çözmen gereken bir olay.", "sirali": false},
+      {"liste": "PLaoX0AvK9V-c", "slug": "parmak-izi", "ad": "Parmak İzi: Kil Kasabası", "aciklama": "Kil bir kasabada geçen mini polisiye.", "sirali": false},
+      {"liste": "PLH3w7dTzrdpc", "slug": "palamutkoy-dosyalari", "ad": "Palamutköy Dosyaları", "aciklama": "Küçük bir köy, şüpheliler ve ipuçları.", "sirali": false}
+    ]},
+    {"ad": "Şaşırtıcı gerçekler", "seriler": [
+      {"liste": "PLbcgdpGF2g_E", "slug": "sasirtici-gercek-hikayeler", "ad": "Şaşırtıcı Gerçek Hikâyeler", "aciklama": "Uydurma gibi duran, gerçekten yaşanmış olaylar.", "sirali": false},
+      {"liste": "PLJKFyS0qtskY", "slug": "sasirtici-sorular", "ad": "Şaşırtıcı Sorular, Sade Cevaplar", "aciklama": "Merak edilen sorulara anlaşılır cevaplar.", "sirali": false},
+      {"liste": "PLUK2j2km8SRA", "slug": "kanal-hakkinda", "ad": "Kanal Hakkında", "aciklama": "Kanalın kendi hikâyesi ve rakamları.", "sirali": false}
+    ]}
+  ]
+}

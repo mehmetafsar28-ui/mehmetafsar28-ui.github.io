@@ -1,0 +1,28 @@
+name: Siteyi güncelle ve yayınla
+on:
+  push: {branches: [main]}
+  schedule: [{cron: "7,37 * * * *"}]
+  workflow_dispatch:
+permissions: {contents: write, pages: write, id-token: write}
+concurrency: {group: site}
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    environment: {name: github-pages, url: "${{ steps.yayin.outputs.page_url }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m unittest
+      - run: python guncelle.py
+      - run: python uret.py
+      - name: Yeni video verisini sakla
+        run: |
+          git config user.name "site-guncelleyici"
+          git config user.email "actions@users.noreply.github.com"
+          git add veri.json
+          git diff --cached --quiet || (git commit -m "Video listesi güncellendi" && git push)
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: yayin}
+      - id: yayin
+        uses: actions/deploy-pages@v4
