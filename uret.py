@@ -130,11 +130,11 @@ class Site:
 <link rel="stylesheet" href="/dosya/stil.css"><script src="/dosya/site.js" defer></script></head>
 <body class="{sinif}"><a class="atla" href="#icerik">İçeriğe geç</a>
 <header class="ust"><a class="marka" href="/"><img src="/dosya/simge.png" alt="" width="40" height="40">Gerçek Gibi 404</a>
-<nav aria-label="Ana menü"><a href="/#seriler">Seriler</a><a href="/tarih/">Tarih çizgisi</a><a href="/videolar/">Videolar</a><a href="/#hakkinda">Hakkında</a></nav>
+<nav aria-label="Ana menü"><a href="/#seriler">Seriler</a><a href="/tarih/">Tarih çizgisi</a><a href="/videolar/">Videolar</a><a href="/#hakkinda">Hakkında</a><a href="/iletisim/">Bize ulaşın</a></nav>
 <a class="sosyal" href="{a['instagram']}" aria-label="Instagram">{IG_LOGO}</a>
 <a class="dugme abone" href="{a['youtube']}?sub_confirmation=1" aria-label="YouTube'da abone ol">{YT_LOGO}Abone ol</a></header>
 <main id="icerik">{govde}</main>
-<footer class="alt"><p>Gerçek Gibi 404</p><nav aria-label="Alt menü"><a href="{a['youtube']}">{YT_LOGO}YouTube</a><a href="{a['instagram']}">{IG_LOGO}Instagram</a>{f'<a href="mailto:{a["eposta"]}">{a["eposta"]}</a>' if a.get("eposta") else ""}<a href="/gizlilik/">Gizlilik</a></nav></footer>
+<footer class="alt"><p>Gerçek Gibi 404</p><nav aria-label="Alt menü"><a href="{a['youtube']}">{YT_LOGO}YouTube</a><a href="{a['instagram']}">{IG_LOGO}Instagram</a>{f'<a href="mailto:{a["eposta"]}">{a["eposta"]}</a>' if a.get("eposta") else ""}<a href="/iletisim/">Bize ulaşın</a><a href="/gizlilik/">Gizlilik</a></nav></footer>
 </body></html>"""
 
     def kart(self, d, sira=None, etiket="h3"):
@@ -173,7 +173,7 @@ class Site:
 <section class="hakkinda" id="hakkinda"><div><h2>Hakkında</h2>
 <p>Gerçek Gibi 404 iki tür hikâye anlatır: tarihte yaşanmış olaylar ve bilgisayarda çalıştırılan deneyler.</p>
 <p>Tarih videolarındaki çizimler temsilîdir. Deney videoları bir bilgisayar modelidir; sonuçları gerçek hayat için tavsiye değildir.</p>
-<p>Bir konu önermek istersen <a href="{a['instagram']}">Instagram'dan</a> ya da bir videonun yorumlarından yazabilirsin.</p>
+<p>Bir konu önermek ya da bize ulaşmak istersen <a href="/iletisim/">Bize ulaşın</a> sayfasına bak.</p>
 <a class="dugme" href="{a['youtube']}?sub_confirmation=1">{YT_LOGO}YouTube'da abone ol</a> <a class="dugme ikinci" href="{a['instagram']}">{IG_LOGO}Instagram'da takip et</a></div></section>
 <script type="application/json" id="takvim">{json_gom(takvim)}</script>
 <script type="application/json" id="kimlikler">{json_gom([d["id"] for d in self.yeni])}</script>"""
@@ -258,6 +258,17 @@ class Site:
 <h2>Barındırma</h2><p>Siteyi barındıran şirket, güvenlik için IP adresi gibi bağlantı kayıtları tutabilir.</p></section>"""
         return self.sayfa("/gizlilik/", "Gizlilik", "Gerçek Gibi 404 sitesinin gizlilik bilgileri.", govde)
 
+    def iletisim(self):
+        a = self.ayar
+        posta = a.get("eposta")
+        govde = f"""<section class="bolum ilk duz"><h1>Bize ulaşın</h1>
+<p>Soru, konu önerisi, düzeltme ya da iş birliği teklifi için bize yazabilirsin.</p>
+{f'<h2>E-posta</h2><p><a class="dugme" href="mailto:{posta}">{posta}</a></p><p>İş birliği ve sponsorluk tekliflerinde kendini ve teklifini kısaca anlat. Gelen her mesajı okuyoruz.</p>' if posta else ""}
+<h2>Sosyal medya</h2><p>Video konusu önermek için bir videonun <a href="{a['youtube']}">YouTube</a> yorumlarına yazabilir ya da <a href="{a['instagram']}">Instagram</a>'dan mesaj gönderebilirsin.</p>
+<p><a class="dugme ikinci" href="{a['youtube']}">{YT_LOGO}YouTube</a> <a class="dugme ikinci" href="{a['instagram']}">{IG_LOGO}Instagram</a></p>
+<h2>Bir hata mı gördün?</h2><p>Bir videoda yanlış bilgi fark ettiysen videonun adını ve hatayı e-postayla gönder. Kontrol edip gerekirse düzeltiyoruz.</p></section>"""
+        return self.sayfa("/iletisim/", "Bize ulaşın", "Gerçek Gibi 404 ile iletişim: e-posta, YouTube ve Instagram.", govde)
+
     def yok(self):
         govde = f"""<section class="yok">{MASKOT.format(yuk=850)}<div><h1>Bu sayfa gerçek gibi ama yok</h1><p>Adres yanlış yazılmış ya da video yayından kalkmış olabilir.</p><a class="dugme" href="/videolar/">Videolara dön</a></div></section>"""
         return self.sayfa("/404.html", "Sayfa bulunamadı", "Aradığın sayfa bulunamadı.", govde)
@@ -267,6 +278,7 @@ class Site:
         yield "videolar/index.html", self.videolar()
         yield "tarih/index.html", self.tarih()
         yield "gizlilik/index.html", self.gizlilik()
+        yield "iletisim/index.html", self.iletisim()
         yield "404.html", self.yok()
         for s in self.seriler:
             yield f"seri/{s['slug']}/index.html", self.seri(s)
