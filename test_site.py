@@ -85,6 +85,16 @@ class Guncelle(unittest.TestCase):
         s, _ = guncelle.guncelle(AYAR, s, getir({**tablo, "playlist?list": ""}))
         self.assertEqual(s["listeler"]["PL1"], ["bbbbbbbbbbb", "aaaaaaaaaaa"])
 
+    def test_oynatici_bilgisi_yoksa_gorunen_yazidan_okunur(self):
+        veri = {"contents": [{"videoPrimaryInfoRenderer": {"title": {"runs": [{"text": "Yeni"}]}, "dateText": {"simpleText": "15 Ara 2026"}}},
+                             {"videoSecondaryInfoRenderer": {"owner": {"browseId": KANAL}, "attributedDescription": {
+                                 "content": "😀 bak https://a.org/uz... son", "commandRuns": [{"startIndex": 7, "length": 19, "onTap": {
+                                     "urlEndpoint": {"url": "https://www.youtube.com/redirect?q=https%3A%2F%2Fa.org%2Fuzun&v=1"}}}]}}}]}
+        sayfa = f'<link rel="canonical" href="https://www.youtube.com/shorts/v9"> var ytInitialData = {json.dumps(veri)};'
+        self.assertEqual(guncelle.videoyu_oku("v9", getir({"watch": sayfa})), {
+            "id": "v9", "kanal": KANAL, "baslik": "Yeni", "tarih": "2026-12-15T12:00:00+00:00",
+            "aciklama": "😀 bak https://a.org/uzun son", "short": True, "yaklasik": True})
+
     def test_sayaclar(self):
         yt, ig = '"accessibilityLabel":"1,2 bin abone, 51 video"', '<meta content="12,3 B Takip&#xe7;i, 12 Takip"'
         self.assertEqual(guncelle.sayaclar(AYAR, {}, getir({"//y": yt, "//i": ig})), ({"youtube": "1,2 bin", "instagram": "12,3 bin"}, []))

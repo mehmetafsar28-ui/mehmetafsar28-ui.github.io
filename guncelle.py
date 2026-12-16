@@ -5,9 +5,10 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from html import unescape
 from pathlib import Path
 
@@ -54,6 +55,51 @@ def sayfadan_sira(sayfa):
     return list(dict.fromkeys(re.findall(r'"(?:contentId":"|entityId":"shorts-shelf-item-)([\w-]{11})"', sayfa)))
 
 
+AYLAR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
+
+
+def ara(veri, anahtar):
+    """İç içe veride anahtarın ilk değerini bulur."""
+    for v in (veri.values() if isinstance(veri, dict) else veri if isinstance(veri, list) else ()):
+        if isinstance(veri, dict) and anahtar in veri:
+            return veri[anahtar]
+        bulunan = ara(v, anahtar)
+        if bulunan is not None:
+            return bulunan
+    return None
+
+
+def gorunen_bilgi(kimlik, sayfa, simdi=None):
+    """YouTube oynatıcı bilgisini vermediğinde (GitHub'da böyle) sayfada görünen yazılardan okur."""
+    m = re.search(r"ytInitialData\s*=\s*(?={)", sayfa)
+    adres = re.search(r'<link rel="canonical" href="([^"]+)"', sayfa)
+    if not m or not adres or kimlik not in adres[1]:
+        return None
+    veri = json.JSONDecoder().raw_decode(sayfa[m.end():])[0].get("contents", {})
+    ust, alt = ara(veri, "videoPrimaryInfoRenderer") or {}, ara(veri, "videoSecondaryInfoRenderer") or {}
+    baslik = "".join(r.get("text", "") for r in ust.get("title", {}).get("runs", []))
+    kanal = ara(alt.get("owner", {}), "browseId")
+    gun = re.search(rf"(\d+) ({'|'.join(AYLAR)})\w* (\d{{4}})", ust.get("dateText", {}).get("simpleText", ""))
+    if not (baslik and kanal and gun):
+        return None
+    tarih = datetime(int(gun[3]), AYLAR.index(gun[2]) + 1, int(gun[1]), 12, tzinfo=timezone.utc)
+    once = re.search(r"(\d+) (saniye|dakika|saat) önce", json.dumps(ust.get("relativeDateText", {}), ensure_ascii=False))
+    if once:
+        birim = {"saniye": "seconds", "dakika": "minutes", "saat": "hours"}[once[2]]
+        tarih = (simdi or datetime.now(timezone.utc)).replace(microsecond=0) - timedelta(**{birim: int(once[1])})
+    # Uzun adresler "..." ile kısaltılmış görünür; tam adres bağlantının içindedir. Konumlar UTF-16 sayılır.
+    metin = alt.get("attributedDescription", {})
+    ham = metin.get("content", "").encode("utf-16-le")
+    for r in sorted(metin.get("commandRuns", []), key=lambda r: -r.get("startIndex", 0)):
+        url = (ara(r, "urlEndpoint") or {}).get("url", "")
+        hedef = urllib.parse.parse_qs(urllib.parse.urlparse(url).query).get("q", [""])[0]
+        if hedef.startswith("http"):
+            bas = r.get("startIndex", 0) * 2
+            ham = ham[:bas] + hedef.encode("utf-16-le") + ham[bas + r["length"] * 2:]
+    return {"id": kimlik, "kanal": kanal, "baslik": baslik, "tarih": tarih.isoformat(),
+            "aciklama": ham.decode("utf-16-le"), "short": "/shorts/" in adres[1], "yaklasik": True}
+
+
 def videoyu_oku(kimlik, getir=indir):
     """Akış bozukken tek videonun bilgisini kendi sayfasından okur. Okunamazsa None."""
     sayfa = getir("https://www.youtube.com/watch?v=" + kimlik)
@@ -66,7 +112,7 @@ def videoyu_oku(kimlik, getir=indir):
     baslik = bul(rf'"videoDetails":\{{"videoId":"{re.escape(kimlik)}","title":{metin}')
     kanal, tarih = bul(r'"externalChannelId":"([^"]+)"'), bul(r'"publishDate":"([^"]+)"')
     if not (baslik and kanal and tarih):
-        return None
+        return gorunen_bilgi(kimlik, sayfa)
     return {"id": kimlik, "kanal": kanal, "baslik": json.loads(baslik),
             "tarih": datetime.fromisoformat(tarih).astimezone(timezone.utc).isoformat(),
             "aciklama": json.loads(bul(rf'"shortDescription":{metin}') or '""'),
@@ -93,7 +139,10 @@ def guncelle(ayar, eski, getir=indir):
         for v in kayitlar:
             if v["kanal"] != ayar["kanal_kimligi"]:
                 continue
-            videolar[v["id"]] = {k: v[k] for k in ("baslik", "tarih", "aciklama", "short")}
+            if v.get("yaklasik") and v["id"] in videolar:
+                videolar[v["id"]]["baslik"] = v["baslik"]  # kesin tarih ve metin korunur
+            else:
+                videolar[v["id"]] = {k: v[k] for k in ("baslik", "tarih", "aciklama", "short")}
             gorulen.add(v["id"])
 
     kanal_okundu = False
@@ -115,7 +164,7 @@ def guncelle(ayar, eski, getir=indir):
                 continue
             try:
                 kayit = videoyu_oku(kimlik, getir)
-            except OSError:
+            except (OSError, ValueError):
                 kayit = None
             if kayit:
                 isle([kayit])
