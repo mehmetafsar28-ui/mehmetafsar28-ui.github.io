@@ -147,6 +147,7 @@ main>.bolum:last-of-type{padding-bottom:4rem}
 .kunye{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin-bottom:1.5rem}
 .kunye a{color:var(--sari);font-weight:800;text-underline-offset:.25em}
 .metin{margin-bottom:1.8rem;overflow-wrap:anywhere}
+.ipucu{margin:-1rem 0 1.4rem;padding:.6rem .9rem;border-left:4px solid var(--sari);background:var(--lacivert);font-weight:700}
 .metin p{margin-bottom:1rem}
 .izle.uzun .bilgi{margin:0 auto}
 .izle.kisa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.5rem,5vw,5rem);align-items:start}

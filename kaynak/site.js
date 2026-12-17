@@ -82,15 +82,27 @@ if (suz) {
 }
 
 // Oynatıcı yalnızca tıklanınca yüklenir
+// YouTube'da bulunmayan kapak boyu 404 ya da 120x90'lık gri yer tutucu döner: o zaman her videoda olan hqdefault'a dön.
+const kapakDuzelt = e => {
+  const r = e.target;
+  if (r.tagName === "IMG" && r.srcset && (e.type === "error" || r.naturalWidth === 120)) r.removeAttribute("srcset");
+};
+document.addEventListener("error", kapakDuzelt, true);
+document.addEventListener("load", kapakDuzelt, true);
+
 const oynatici = bul(".oynatici");
+// Kapağa basınca yalnız YouTube oynatıcısı yüklenir; video, oynatıcının kendi oynat düğmesiyle başlar.
+// Otomatik oynatma kullanılmaz (V1.2 kararı). YouTube'un yerleşik oynatıcı kurallarına uygun yol: ziyaretçi oynat düğmesine kendisi basar.
 oynatici?.querySelector("a").addEventListener("click", e => {
   if (e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
   const f = document.createElement("iframe");
-  f.src = `https://www.youtube-nocookie.com/embed/${oynatici.dataset.id}?autoplay=1&playsinline=1&rel=0`;
+  f.src = `https://www.youtube-nocookie.com/embed/${oynatici.dataset.id}?playsinline=1&rel=0`;
   f.title = bul("h1").textContent;
-  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  f.allow = "encrypted-media; picture-in-picture; fullscreen";
   f.referrerPolicy = "strict-origin-when-cross-origin";
   oynatici.replaceChildren(f);
+  const ipucu = bul(".ipucu");
+  if (ipucu) ipucu.hidden = false;
   f.focus();
 });

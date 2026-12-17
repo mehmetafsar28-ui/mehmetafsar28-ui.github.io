@@ -1,5 +1,12 @@
-"""veri.json, ayarlar.json ve takvim.json dosyalarından siteyi yayin/ klasörüne yazar."""
+"""veri.json, ayarlar.json, takvim.json ve konular/ klasöründen siteyi yayin/ klasörüne yazar.
+
+Yayın kilidi: konular/ içindeki bir konu sayfası yalnız durumu "onayli", yayın günü gelmiş ve bağlı bütün
+videoları YouTube'da herkese açık (veri.json'da) ise yazılır. Taslaklar depoya konmaz; yerelde görmek için
+GG404_TASLAK ortam değişkeni depo DIŞINDAKİ taslak klasörünü gösterir (yalnız önizleme, site haritasına girmez).
+"""
+import hashlib
 import json
+import os
 import re
 import shutil
 import sys
@@ -63,8 +70,60 @@ def json_gom(veri):
     return json.dumps(veri, ensure_ascii=False).replace("<", "\\u003c")
 
 
-def kapak(kimlik):
-    return f"https://i.ytimg.com/vi/{kimlik}/hq720.jpg"
+def kapak(kimlik, boy="hq720"):
+    return f"https://i.ytimg.com/vi/{kimlik}/{boy}.jpg"
+
+
+# Kartın ekrandaki genişliği (412 ve 1350 px pencerede ölçüldü); tarayıcı srcset'ten buna uygun kapağı seçer.
+# Telefonda tam genişlik kart ~91vw; 86vw yazıldı ki 1,75 piksel yoğunluklu telefonlar 640'lık kapağı seçsin
+# (gereken 654 px, fark %2, gözle görülmez). Daha yoğun ekranlar 1280'i seçmeye devam eder.
+BOY_LISTE = "(max-width:760px) 86vw, 24.5rem"
+BOY_BUYUK = "(max-width:760px) 86vw, 58vw"
+BOY_KUCUK = "(max-width:760px) 45vw, 13rem"
+BOY_TARIH = "(max-width:760px) 78vw, 24rem"
+
+
+def kapak_img(d, boy=BOY_LISTE, tembel=True, oncelik=False):
+    """Uzun videolarda 320/480/640/1280 piksellik dört kapak sunulur (hq720 ortalama ~220 KB, sddefault ~80 KB).
+    hqdefault ve sddefault 4:3 ve üstü-altı siyah şeritli; 16:9 kutuda object-fit:cover şeritleri tam keser.
+    Bir boy YouTube'da yoksa site.js srcset'i kaldırır, her videoda bulunan hqdefault gösterilir.
+    Short kapakları dikey kırpıldığı için hq720 kalır."""
+    ek = (' loading="lazy"' if tembel else "") + (' fetchpriority="high"' if oncelik else "")
+    k = d["id"]
+    if d["short"]:
+        return f'<img src="{kapak(k)}" alt=""{ek} width="1280" height="720">'
+    return (f'<img src="{kapak(k, "hqdefault")}" srcset="{kapak(k, "mqdefault")} 320w, {kapak(k, "hqdefault")} 480w, '
+            f'{kapak(k, "sddefault")} 640w, {kapak(k)} 1280w" sizes="{boy}" alt=""{ek} width="1280" height="720">')
+
+
+def satir(metin):
+    """Konu metnindeki **kalın** ve [bağlantı](https://…) işaretlerini güvenli HTML'e çevirir."""
+    h = escape(metin)
+    h = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", h)
+    return re.sub(r"\[([^\]]+)\]\((https://[^\s)]+|/[^\s)]*)\)",
+                  lambda m: '<a href="' + m[2] + '"' + (' rel="noopener"' if m[2].startswith("https") else "") + ">" + m[1] + "</a>", h)
+
+
+def kaynak_no(nolar):
+    """Paragrafın sonuna kaynakçadaki numaralara giden küçük bağlantılar."""
+    if not nolar:
+        return ""
+    return ' <sup class="kn">[' + ", ".join(f'<a href="#kaynak-{int(n)}">{int(n)}</a>' for n in nolar) + "]</sup>"
+
+
+def paragraf(x):
+    """Paragraf düz yazı ya da {"metin": ..., "kaynak": [1, 3]} olabilir."""
+    return f"<p>{satir(x)}</p>" if isinstance(x, str) else f'<p>{satir(x["metin"])}{kaynak_no(x.get("kaynak"))}</p>'
+
+
+def konu_imzasi(k):
+    """Onaylanan metnin parmak izi. Onaydan sonra metinde tek harf değişirse imza tutmaz ve sayfa yayınlanmaz."""
+    icerik = {a: v for a, v in k.items() if a not in ("durum", "onay_imzasi", "taslak")}
+    return hashlib.sha256(json.dumps(icerik, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+
+
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+CF_TOKEN = re.compile(r"[0-9a-f]{32}")
 
 
 DONEMLER = ((500, "Eski Çağ", "eski-cag"), (1453, "Orta Çağ", "orta-cag"), (1800, "1453–1799", "1453"),
@@ -88,7 +147,7 @@ def ara_yazisi(once, sonra):
 
 
 class Site:
-    def __init__(self, ayar, veri, takvim, tarih=None):
+    def __init__(self, ayar, veri, takvim, tarih=None, konular=None, bugun=None, taslaklar=None):
         self.ayar, self.takvim, self.sayac = ayar, takvim, veri.get("sayac", {})
         self.v = {k: {**d, "id": k, "baslik": temiz_baslik(d["baslik"])} for k, d in veri["videolar"].items()}
         self.yeni = sorted(self.v.values(), key=lambda d: d["tarih"], reverse=True)
@@ -99,6 +158,27 @@ class Site:
                 if kimlikler:
                     self.seriler.append({**s, "grup": g["ad"], "videolar": kimlikler})
         self.olaylar = self.tarihle(tarih or {"olaylar": [], "disarida": []})
+        self.bugun = bugun or datetime.now(TR).date().isoformat()
+        dogrulama = veri.get("son_dogrulama")
+        self.dogrulama_gunu = datetime.fromisoformat(dogrulama).astimezone(TR).date().isoformat() if dogrulama else None
+        sluglar = [k.get("slug", "") for k in (konular or [])]
+        for slug in sluglar:
+            if not SLUG.fullmatch(slug) or sluglar.count(slug) > 1:
+                raise ValueError(f"Konu adresi geçersiz ya da iki kez kullanılmış: {slug!r}")
+        # Yayın kilidi: yalnız yayınlanabilir konular siteye girer. Taslaklar (yalnız yerel önizleme) ayrı tutulur.
+        self.konular = sorted((k for k in (konular or []) if self.yayinlanabilir(k)), key=lambda k: k["yayin"], reverse=True)
+        self.taslaklar = [{**k, "taslak": True} for k in (taslaklar or [])]
+
+    def yayinlanabilir(self, k):
+        """Onaylı, onaydan sonra değişmemiş, yayın günü gelmiş, YouTube verisi o günden sonra doğrulanmış
+        ve bütün videoları herkese açık (silinmemiş, gizli ya da liste dışı değil) olan konu yayınlanır."""
+        return (k.get("durum") == "onayli" and k.get("onay_imzasi") == konu_imzasi(k)
+                and k.get("yayin", "9999") <= self.bugun
+                and self.dogrulama_gunu is not None and k["yayin"] <= self.dogrulama_gunu
+                and bool(k.get("videolar")) and all(v in self.v and not self.v[v].get("liste_disi") for v in k["videolar"]))
+
+    def video_konulari(self, kimlik):
+        return [k for k in self.konular if kimlik in k["videolar"]]
 
     def tarihle(self, tarih):
         """Aynı yılın videoları tek olayda birleşir, olaylar eskiden yeniye sıralanır."""
@@ -114,34 +194,42 @@ class Site:
         return [{"yil": y, "yazi": z, "kimlik": f"y{y}" if y > 0 else f"mo{-y}", "videolar": sorted(vs, key=lambda d: d["short"])}
                 for (y, z), vs in sorted(olaylar.items(), key=lambda x: x[0])]
 
-    def sayfa(self, yol, baslik, aciklama, govde, sinif="", resim=None):
+    def olcum(self):
+        """Cloudflare Web Analytics (ücretsiz, çerezsiz). ayarlar.json'da geçerli bir anahtar yoksa hiçbir şey eklenmez."""
+        t = self.ayar.get("cloudflare_analytics", "")
+        if not CF_TOKEN.fullmatch(t):
+            return ""
+        return f"""<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{t}"}}'></script>"""
+
+    def sayfa(self, yol, baslik, aciklama, govde, sinif="", resim=None, tur="website", kanonik=True, ek_bas=""):
         a = self.ayar
         adres = a["adres"] + yol
         resim = resim or a["adres"] + "/dosya/paylasim.jpg"
         tam = baslik if "Gerçek Gibi 404" in baslik else f"{baslik} | Gerçek Gibi 404"
+        konular = '<a href="/konular/">Konular</a>' if self.konular else ""
         return f"""<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(tam)}</title><meta name="description" content="{escape(aciklama)}">
-<link rel="canonical" href="{adres}"><meta name="theme-color" content="#0b1a38">
-<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Gerçek Gibi 404">
+{f'<link rel="canonical" href="{adres}">' if kanonik else ""}<meta name="theme-color" content="#0b1a38">{ek_bas}
+<meta property="og:type" content="{tur}"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Gerçek Gibi 404">
 <meta property="og:title" content="{escape(baslik)}"><meta property="og:description" content="{escape(aciklama)}">
 <meta property="og:url" content="{adres}"><meta property="og:image" content="{resim}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/dosya/simge.png"><link rel="preload" href="/dosya/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/dosya/stil.css"><script src="/dosya/site.js" defer></script></head>
 <body class="{sinif}"><a class="atla" href="#icerik">İçeriğe geç</a>
 <header class="ust"><a class="marka" href="/"><img src="/dosya/simge.png" alt="" width="40" height="40">Gerçek Gibi 404</a>
-<nav aria-label="Ana menü"><a href="/#seriler">Seriler</a><a href="/tarih/">Tarih çizgisi</a><a href="/videolar/">Videolar</a><a href="/#hakkinda">Hakkında</a><a href="/iletisim/">Bize ulaşın</a></nav>
+<nav aria-label="Ana menü"><a href="/#seriler">Seriler</a>{konular}<a href="/tarih/">Tarih çizgisi</a><a href="/videolar/">Videolar</a><a href="/#hakkinda">Hakkında</a><a href="/iletisim/">Bize ulaşın</a></nav>
 <a class="sosyal" href="{a['instagram']}" aria-label="Instagram">{IG_LOGO}</a>
 <a class="dugme abone" href="{a['youtube']}?sub_confirmation=1" aria-label="YouTube'da abone ol">{YT_LOGO}Abone ol</a></header>
 <main id="icerik">{govde}</main>
 <footer class="alt"><p>Gerçek Gibi 404</p><nav aria-label="Alt menü"><a href="{a['youtube']}">{YT_LOGO}YouTube</a><a href="{a['instagram']}">{IG_LOGO}Instagram</a>{f'<a href="mailto:{a["eposta"]}">{a["eposta"]}</a>' if a.get("eposta") else ""}<a href="/iletisim/">Bize ulaşın</a>{'<a href="/rehberler/">Rehberler</a>' if a.get("rehberler") else ""}<a href="/is-birligi/">İş birliği</a><a href="/nasil-hazirliyoruz/">Nasıl hazırlıyoruz?</a><a href="/gizlilik/">Gizlilik</a></nav></footer>
-</body></html>"""
+{self.olcum()}</body></html>"""
 
-    def kart(self, d, sira=None, etiket="h3"):
+    def kart(self, d, sira=None, etiket="h3", boy=BOY_LISTE, tembel=True):
         tur = "kisa" if d["short"] else "uzun"
         no = f"{sira}. " if sira else ""
         return (f'<a class="kart {tur}" href="/video/{d["id"]}/"><span class="kapak">'
-                f'<img src="{kapak(d["id"])}" alt="" loading="lazy" width="1280" height="720"></span>'
+                f'{kapak_img(d, boy, tembel)}</span>'
                 f'<{etiket}>{no}{escape(d["baslik"])}</{etiket}><time datetime="{d["tarih"]}">{tarih_yaz(d["tarih"])}</time></a>')
 
     def anasayfa(self):
@@ -153,7 +241,7 @@ class Site:
             kutular = ""
             for s in (x for x in self.seriler if x["grup"] == g["ad"]):
                 uzunlar = [k for k in s["videolar"] if not self.v[k]["short"]]
-                kapaklar = "".join(f'<img src="{kapak(k)}" alt="" loading="lazy">' for k in uzunlar[:1] or s["videolar"][:3])
+                kapaklar = "".join(kapak_img(self.v[k], BOY_LISTE) for k in uzunlar[:1] or s["videolar"][:3])
                 kutular += (f'<a class="seri" href="/seri/{s["slug"]}/"><span class="serit">{kapaklar}</span>'
                             f'<h4>{escape(s["ad"])}</h4><p>{escape(s["aciklama"])} <b>{len(s["videolar"])} video</b></p></a>')
             if kutular:
@@ -167,8 +255,8 @@ class Site:
 <input id="ara" name="ara" type="search" placeholder="Selçuklu, penguen, deney" autocomplete="off"><button class="dugme">Video ara</button></form>
 <button class="dugme ikinci" id="rastgele" type="button" hidden>Rastgele bir video aç</button>{sayac}</div>{MASKOT.format(yuk=590)}</section>
 <section class="yayin" id="yayin" hidden aria-label="Yayın saatleri"><div class="siradaki"><h2>Sıradaki yayın</h2><p class="ne-zaman"></p><p class="kalan"></p></div><ol class="sonrakiler"></ol></section>
-<section class="bolum" id="son"><h2>Son uzun videolar</h2><div class="uzunlar">{"".join(self.kart(d) for d in uzun)}</div></section>
-<section class="bolum"><div class="baslik-satiri"><h2>Son Shorts</h2><a href="/videolar/?tur=kisa">Bütün Shorts videoları</a></div><div class="kisalar" tabindex="0" role="region" aria-label="Son Shorts">{"".join(self.kart(d) for d in kisa)}</div></section>
+<section class="bolum" id="son"><h2>Son uzun videolar</h2><div class="uzunlar">{"".join(self.kart(d, boy=BOY_BUYUK if i == 0 else BOY_KUCUK, tembel=i > 0) for i, d in enumerate(uzun))}</div></section>
+<section class="bolum"><div class="baslik-satiri"><h2>Son Shorts</h2><a href="/videolar/?tur=kisa">Bütün Shorts videoları</a></div><div class="kisalar" tabindex="0" role="region" aria-label="Son Shorts">{"".join(self.kart(d, boy=BOY_KUCUK) for d in kisa)}</div></section>
 {self.tarih_seridi()}<section class="bolum" id="seriler"><h2>Seriler</h2>{gruplar}</section>
 <section class="hakkinda" id="hakkinda"><div><h2>Hakkında</h2>
 <p>Gerçek Gibi 404 iki tür hikâye anlatır: tarihte yaşanmış olaylar ve bilgisayarda çalıştırılan deneyler.</p>
@@ -191,14 +279,15 @@ class Site:
     def tarih(self):
         bolumler, gecis, onceki = "", "", None
         kalan = list(self.olaylar)
+        ilk = True
         for sinir, ad, kimlik in DONEMLER:
             satirlar = ""
             while kalan and kalan[0]["yil"] < sinir:
                 o = kalan.pop(0)
                 ara = ara_yazisi(onceki, o) if onceki else ""
                 satirlar += ((f'<li class="ara-yil">{ara}</li>' if ara else "")
-                             + f'<li class="olay" id="{o["kimlik"]}"><h3>{escape(o["yazi"])}</h3><div>{"".join(self.kart(d, etiket="h4") for d in o["videolar"])}</div></li>')
-                onceki = o
+                             + f'<li class="olay" id="{o["kimlik"]}"><h3>{escape(o["yazi"])}</h3><div>{"".join(self.kart(d, etiket="h4", boy=BOY_TARIH, tembel=not ilk) for d in o["videolar"])}</div></li>')
+                onceki, ilk = o, False
             if satirlar:
                 gecis += f'<a href="#{kimlik}">{ad}</a>'
                 bolumler += f'<section class="donem" id="{kimlik}"><h2>{ad}</h2><ol>{satirlar}</ol></section>'
@@ -218,7 +307,7 @@ class Site:
         return self.sayfa("/videolar/", "Videolar", "Gerçek Gibi 404 kanalındaki bütün uzun videolar ve Shorts.", govde)
 
     def seri(self, s):
-        kartlar = "".join(f"<li>{self.kart(self.v[k], i if s['sirali'] else None, 'h2')}</li>"
+        kartlar = "".join(f"<li>{self.kart(self.v[k], i if s['sirali'] else None, 'h2', tembel=i > 2)}</li>"
                           for i, k in enumerate(s["videolar"], 1))
         govde = f"""<section class="bolum ilk"><a class="geri" href="/#seriler">Bütün seriler</a><h1>{escape(s['ad'])}</h1><p class="aciklama">{escape(s['aciklama'])}</p>
 <ul class="liste">{kartlar}</ul></section>"""
@@ -238,23 +327,31 @@ class Site:
         for o in self.olaylar:
             if d in o["videolar"]:
                 baglar += f' <a href="/tarih/#{o["kimlik"]}">Tarih çizgisinde: {escape(o["yazi"])}</a>'
+        for k in self.video_konulari(d["id"]):
+            baglar += f' <a href="/konu/{k["slug"]}/">Konu: {escape(k["baslik"])}</a>'
         kisa_metin = ozet(d["aciklama"]) or d["baslik"]
         yt = f"https://www.youtube.com/watch?v={d['id']}"
         ld = {"@context": "https://schema.org", "@type": "VideoObject", "name": d["baslik"], "description": kisa_metin,
               "thumbnailUrl": kapak(d["id"]), "uploadDate": d["tarih"],
               "embedUrl": f"https://www.youtube-nocookie.com/embed/{d['id']}"}
         govde = f"""<article class="izle {'kisa' if d['short'] else 'uzun'}"><div class="oynatici" data-id="{d['id']}"><a href="{yt}" aria-label="Videoyu oynat: {escape(d['baslik'])}">
-<img src="{kapak(d['id'])}" alt=""><span class="oynat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a></div>
+{kapak_img(d, "(max-width:760px) 86vw, 80vw", tembel=False, oncelik=True)}<span class="oynat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a></div>
 <div class="bilgi"><h1>{escape(d['baslik'])}</h1><p class="kunye"><time datetime="{d['tarih']}">{tarih_yaz(d['tarih'])}</time> {baglar}</p>
+<p class="ipucu" hidden>YouTube oynatıcısı açıldı. Videoyu başlatmak için oynatıcının ortasındaki oynat düğmesine bas.</p>
 <div class="metin">{aciklama_html(d['aciklama'])}</div><a class="dugme ikinci" href="{yt}">{YT_LOGO}YouTube'da aç</a></div></article>{seri}
 <script type="application/ld+json">{json_gom(ld)}</script>"""
         return self.sayfa(f"/video/{d['id']}/", d["baslik"], kisa_metin, govde, resim=kapak(d["id"]))
 
     def gizlilik(self):
-        govde = """<section class="bolum ilk duz"><h1>Gizlilik</h1>
-<p>Bu sitede üyelik, form, reklam ve ziyaretçi takibi yok. Site çerez kullanmaz.</p>
+        if self.olcum():
+            giris = """<p>Bu sitede üyelik, form ve reklam yok. Site çerez kullanmaz.</p>
+<h2>Ziyaret istatistikleri</h2><p>Hangi sayfaların okunduğunu görmek için Cloudflare Web Analytics kullanıyoruz. Bu araç çerez kullanmaz, tarayıcına bilgi kaydetmez ve seni siteden siteye izlemez. Yalnızca sayfa görüntülenme sayısı, ülke, tarayıcı türü ve sayfanın ne kadar hızlı açıldığı gibi toplu bilgileri gösterir. Bu sayılar YouTube izlenmeleriyle karıştırılmaz.</p>"""
+        else:
+            giris = "<p>Bu sitede üyelik, form, reklam ve ziyaretçi takibi yok. Site çerez kullanmaz.</p>"
+        govde = f"""<section class="bolum ilk duz"><h1>Gizlilik</h1>
+{giris}
 <h2>Video kapakları ve videolar</h2><p>Kapak resimleri YouTube'un sunucusundan gelir. Bu yüzden sayfayı açtığında YouTube, IP adresin gibi teknik bilgileri görebilir.</p>
-<p>Videoyu oynatana kadar YouTube oynatıcısı yüklenmez. Oynattığında video YouTube'un gelişmiş gizlilik modunda açılır ve Google'ın gizlilik politikası geçerli olur.</p>
+<p>Kapağa basana kadar YouTube oynatıcısı yüklenmez. Bastığında oynatıcı YouTube'un gelişmiş gizlilik modunda açılır ve Google'ın gizlilik politikası geçerli olur. Video, oynatıcının kendi oynat düğmesine bastığında başlar.</p>
 <h2>Barındırma</h2><p>Siteyi barındıran şirket, güvenlik için IP adresi gibi bağlantı kayıtları tutabilir.</p></section>"""
         return self.sayfa("/gizlilik/", "Gizlilik", "Gerçek Gibi 404 sitesinin gizlilik bilgileri.", govde)
 
@@ -315,7 +412,79 @@ class Site:
 
     def yok(self):
         govde = f"""<section class="yok">{MASKOT.format(yuk=850)}<div><h1>Bu sayfa gerçek gibi ama yok</h1><p>Adres yanlış yazılmış ya da video yayından kalkmış olabilir.</p><a class="dugme" href="/videolar/">Videolara dön</a></div></section>"""
-        return self.sayfa("/404.html", "Sayfa bulunamadı", "Aradığın sayfa bulunamadı.", govde)
+        return self.sayfa("/404.html", "Sayfa bulunamadı", "Aradığın sayfa bulunamadı.", govde, kanonik=False,
+                          ek_bas='<meta name="robots" content="noindex">')
+
+    def agac(self, dugum):
+        """Soy ağacı: iç içe liste. JavaScript'siz, ekran okuyucuyla okunur, dar ekranda sola yaslı kalır."""
+        not_ = f' <span class="not">{escape(dugum["not"])}</span>' if dugum.get("not") else ""
+        alt = "".join(self.agac(c) for c in dugum.get("cocuklar", []))
+        return f'<li><span class="ad">{escape(dugum["ad"])}</span>{not_}{f"<ul>{alt}</ul>" if alt else ""}</li>'
+
+    def konu(self, k):
+        a = self.ayar
+        yol = f"/konu/{k['slug']}/"
+        bolumler = "".join(f'<h2 id="{escape(b["kimlik"])}">{escape(b["baslik"])}</h2>' + "".join(paragraf(x) for x in b["paragraflar"])
+                           for b in k["bolumler"])
+        icindekiler = "".join(f'<li><a href="#{escape(b["kimlik"])}">{escape(b["baslik"])}</a></li>' for b in k["bolumler"])
+        tartisma = "".join(f'<li><b>{escape(t["konu"])}:</b> {satir(t["metin"])}</li>' for t in k.get("tartismali", []))
+        cizelge = "".join(f'<li><span class="yil">{escape(c["yil"])}</span> {satir(c["olay"])}</li>' for c in k.get("cizelge", []))
+        gorseller = "".join(f'<figure><img src="/dosya/konu/{escape(g["dosya"])}" alt="{escape(g["alt"])}" loading="lazy" width="1200" height="675">'
+                            f'<figcaption>{escape(g["yazi"])} <span class="temsili">Temsilî, yaklaşık harita.</span></figcaption></figure>'
+                            for g in k.get("gorseller", []))
+        kaynak = "".join(f'<li id="kaynak-{i}">{escape(x["yazar"])}, <a href="{escape(x["adres"])}" rel="noopener">{escape(x["ad"])}</a>, {escape(x["yayin"])}.</li>'
+                         for i, x in enumerate(k.get("kaynakca", []), 1))
+        videolar = "".join(f"<li>{self.kart(self.v[v], etiket='h3')}</li>" for v in k["videolar"] if v in self.v)
+        agac = f'<h2 id="soy-agaci">{escape(k["soy_agaci"]["baslik"])}</h2><p>{satir(k["soy_agaci"]["aciklama"])}</p><ul class="agac">{self.agac(k["soy_agaci"]["kok"])}</ul>' if k.get("soy_agaci") else ""
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": k["baslik"], "description": k["aciklama"],
+              "inLanguage": "tr", "datePublished": k["yayin"], "dateModified": k["guncelleme"], "mainEntityOfPage": a["adres"] + yol,
+              "author": {"@type": "Organization", "name": "Gerçek Gibi 404", "url": a["adres"] + "/"},
+              "publisher": {"@type": "Organization", "name": "Gerçek Gibi 404", "url": a["adres"] + "/"},
+              "image": [a["adres"] + "/dosya/konu/" + g["dosya"] for g in k.get("gorseller", [])] or [a["adres"] + "/dosya/paylasim.jpg"],
+              "citation": [x["adres"] for x in k.get("kaynakca", [])]}
+        taslak = '<p class="taslak" role="note">TASLAK: Bu sayfa yalnız yerel önizlemedir, yayınlanmadı.</p>' if k.get("taslak") else ""
+        govde = f"""<article class="bolum ilk duz konu">{taslak}<a class="geri" href="/konular/">Bütün konular</a><h1>{escape(k['baslik'])}</h1>
+<p class="kunye">Güncelleme: <time datetime="{k['guncelleme']}">{tarih_yaz(k['guncelleme'] + 'T12:00:00+03:00')}</time></p>
+<section class="kisa-cevap" aria-labelledby="kisa-cevap"><h2 id="kisa-cevap">Kısa cevap</h2><p>{satir(k['kisa_cevap'])}{kaynak_no(k.get('kisa_cevap_kaynak'))}</p></section>
+<nav class="icindekiler" aria-label="Bu sayfada"><h2>Bu sayfada</h2><ol>{icindekiler}{'<li><a href="#cizelge">Tarih çizelgesi</a></li>' if cizelge else ''}{'<li><a href="#soy-agaci">Soy ağacı</a></li>' if agac else ''}<li><a href="#videolar">Bu konudaki videolar</a></li><li><a href="#kaynakca">Kaynakça</a></li></ol></nav>
+{bolumler}{gorseller and f'<div class="gorseller">{gorseller}</div>'}
+{tartisma and f'<aside class="tartismali" aria-labelledby="tartismali"><h2 id="tartismali">Kaynakların ayrıldığı yerler</h2><ul>{tartisma}</ul></aside>'}
+{cizelge and f'<h2 id="cizelge">Tarih çizelgesi</h2><ol class="cizelge">{cizelge}</ol>'}
+{agac}
+<h2 id="videolar">Bu konudaki videolar</h2><ul class="liste">{videolar}</ul>
+<h2 id="kaynakca">Kaynakça</h2><ol class="kaynakca">{kaynak}</ol>
+<p class="not">{satir(k.get('kaynak_notu', ''))}</p>
+<p>Bir hata gördüysen <a href="/iletisim/">Bize ulaşın</a> sayfasından kaynağıyla birlikte yaz.</p></article>
+<script type="application/ld+json">{json_gom(ld)}</script>"""
+        return self.sayfa(yol, k["baslik"], k["aciklama"], govde, tur="article",
+                          ek_bas='<link rel="stylesheet" href="/dosya/konu.css">' + ('<meta name="robots" content="noindex">' if k.get("taslak") else ""))
+
+    def konular_dizin(self):
+        liste = "".join(f'<li><a href="/konu/{k["slug"]}/"><h2>{escape(k["baslik"])}</h2></a><p>{escape(k["aciklama"])}</p></li>' for k in self.konular)
+        govde = f"""<section class="bolum ilk duz konular"><h1>Konular</h1><p class="aciklama">Videolarımızın konularını kaynaklarıyla, tarih çizelgesiyle ve kaynakların ayrıldığı yerlerle birlikte anlatan sayfalar.</p>
+<ul class="konu-listesi">{liste}</ul></section>"""
+        return self.sayfa("/konular/", "Konular", "Gerçek Gibi 404 konu sayfaları: kaynaklı, tarih çizelgeli kısa anlatımlar.", govde,
+                          ek_bas='<link rel="stylesheet" href="/dosya/konu.css">')
+
+    def son_degisim(self, yol):
+        """Site haritası için sayfa içeriğinin son değiştiği gün. Derleme zamanı asla kullanılmaz."""
+        # Video: yüklendiği gün ya da başlığının/açıklamasının değiştiği görülen gün (guncelle.py kaydeder).
+        tek = lambda d: max(d["tarih"][:10], d.get("degisti", ""))
+        gun = lambda videolar: max((tek(d) for d in videolar), default=None)
+        if not (yol == "" or yol.split("/")[0] in ("video", "seri", "konu", "konular", "videolar", "tarih")):
+            return None  # Elle yazılmış sayfalar: güvenilir bir değişiklik tarihi yok, tahmin yazılmaz.
+        if yol.startswith("video/"):
+            return tek(self.v[yol.split("/")[1]])
+        if yol.startswith("seri/"):
+            s = next(x for x in self.seriler if x["slug"] == yol.split("/")[1])
+            return gun(self.v[k] for k in s["videolar"])
+        if yol.startswith("konu/"):
+            return next(k for k in self.konular if k["slug"] == yol.split("/")[1])["guncelleme"]
+        if yol == "konular/":
+            return max(k["guncelleme"] for k in self.konular)
+        if yol == "tarih/":
+            return gun(d for o in self.olaylar for d in o["videolar"]) or gun(self.yeni)
+        return gun(self.yeni)
 
     def sayfalar(self):
         yield "index.html", self.anasayfa()
@@ -332,6 +501,15 @@ class Site:
             yield f"seri/{s['slug']}/index.html", self.seri(s)
         for d in self.yeni:
             yield f"video/{d['id']}/index.html", self.video(d)
+        if self.konular:
+            yield "konular/index.html", self.konular_dizin()
+        for k in self.konular:
+            yield f"konu/{k['slug']}/index.html", self.konu(k)
+
+    def taslak_sayfalari(self):
+        """Yalnız yerel önizleme: site haritasına ve menüye girmez."""
+        for k in self.taslaklar:
+            yield f"taslak/{k['slug']}/index.html", self.konu(k)
 
 
 def yaz(site, hedef):
@@ -344,10 +522,14 @@ def yaz(site, hedef):
         dosya.parent.mkdir(parents=True, exist_ok=True)
         dosya.write_text(icerik, "utf-8")
         if yol != "404.html":
-            adresler.append(site.ayar["adres"] + "/" + yol.removesuffix("index.html"))
+            adres = yol.removesuffix("index.html")
+            adresler.append((site.ayar["adres"] + "/" + adres, site.son_degisim(adres)))
+    for yol, icerik in site.taslak_sayfalari():
+        (hedef / yol).parent.mkdir(parents=True, exist_ok=True)
+        (hedef / yol).write_text(icerik, "utf-8")
     (hedef / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-        + "".join(f"<url><loc>{a}</loc></url>" for a in adresler) + "</urlset>", "utf-8")
+        + "".join(f"<url><loc>{a}</loc>{f'<lastmod>{t}</lastmod>' if t else ''}</url>" for a, t in adresler) + "</urlset>", "utf-8")
     (hedef / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site.ayar['adres']}/sitemap.xml\n", "utf-8")
     (hedef / "CNAME").write_text(site.ayar["adres"].split("//")[1] + "\n", "utf-8")
     return len(adresler) + 1
@@ -357,6 +539,32 @@ def oku(ad):
     return json.loads((KLASOR / ad).read_text("utf-8"))
 
 
+def konulari_oku(klasor):
+    klasor = Path(klasor)
+    return [json.loads(f.read_text("utf-8")) for f in sorted(klasor.glob("*.json"))] if klasor.is_dir() else []
+
+
+def taslak_klasoru(yol):
+    """Yerel önizleme için taslak klasörü. Depo içini gösteremez: taslaklar herkese açık depoya konmaz."""
+    if not yol:
+        return None
+    yol = Path(yol).resolve()
+    if yol.is_relative_to(KLASOR.resolve()):
+        raise ValueError("GG404_TASLAK depo içini gösteremez: taslaklar herkese açık depoya konmaz.")
+    return yol
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    print(yaz(Site(oku("ayarlar.json"), oku("veri.json"), oku("takvim.json"), oku("tarih.json")), KLASOR / "yayin"), "sayfa yazıldı")
+    if sys.argv[1:2] == ["imza"]:  # Onaydan sonra: python uret.py imza konular/selcuklular.json
+        print(konu_imzasi(json.loads(Path(sys.argv[2]).read_text("utf-8"))))
+        sys.exit()
+    try:
+        taslak = taslak_klasoru(os.environ.get("GG404_TASLAK"))  # yalnız yerel önizleme
+    except ValueError as hata:
+        sys.exit(str(hata))
+    site = Site(oku("ayarlar.json"), oku("veri.json"), oku("takvim.json"), oku("tarih.json"),
+                konulari_oku(KLASOR / "konular"), taslaklar=konulari_oku(taslak) if taslak else None)
+    print(yaz(site, KLASOR / "yayin"), "sayfa yazıldı")
+    if taslak and (taslak.parent / "konu-gorselleri").is_dir():  # taslak görselleri de yalnız yerel çıktıya
+        shutil.copytree(taslak.parent / "konu-gorselleri", KLASOR / "yayin/dosya/konu", dirs_exist_ok=True)

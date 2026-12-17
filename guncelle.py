@@ -55,6 +55,14 @@ def sayfadan_sira(sayfa):
     return list(dict.fromkeys(re.findall(r'"(?:contentId":"|entityId":"shorts-shelf-item-)([\w-]{11})"', sayfa)))
 
 
+def tam_liste(sayfa):
+    """Yükleme listesi sayfası, sayfada yazan video sayısı kadar video içeriyorsa o listeyi döndürür, yoksa None.
+    Bu liste yalnız herkese açık videoları içerir: gizli ve liste dışı videolar burada görünmez."""
+    sayi = re.search(r'"numVideosText":\{"runs":\[\{"text":"([\d.,]+)"', sayfa)
+    kimlikler = sayfadan_sira(sayfa)
+    return kimlikler if sayi and kimlikler and int(re.sub(r"\D", "", sayi[1])) == len(kimlikler) else None
+
+
 AYLAR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
 
 
@@ -164,36 +172,54 @@ def yayinda_mi(kimlik, getir=indir):
         return True
 
 
-def guncelle(ayar, eski, getir=indir):
+def guncelle(ayar, eski, getir=indir, simdi=None):
     videolar = {k: dict(v) for k, v in eski.get("videolar", {}).items()}
     listeler = {k: list(v) for k, v in eski.get("listeler", {}).items()}
     gorulen, uyari = set(), []
+    simdi = simdi or datetime.now(timezone.utc)
+    bugun = simdi.date().isoformat()
+    yuklemeler_tam = None
 
     def isle(kayitlar):
         for v in kayitlar:
             if v["kanal"] != ayar["kanal_kimligi"]:
                 continue
-            videolar[v["id"]] = {k: v[k] for k in ("baslik", "tarih", "aciklama", "short")}
+            yeni = {k: v[k] for k in ("baslik", "tarih", "aciklama", "short")}
+            onceki = videolar.get(v["id"])
+            # Başlık ya da açıklama gerçekten değiştiyse değişikliğin görüldüğü gün saklanır (site haritası için).
+            if onceki and (onceki["baslik"], onceki["aciklama"]) != (yeni["baslik"], yeni["aciklama"]):
+                yeni["degisti"] = bugun
+            elif onceki and onceki.get("degisti"):
+                yeni["degisti"] = onceki["degisti"]
+            if onceki and onceki.get("liste_disi"):
+                yeni["liste_disi"] = True
+            videolar[v["id"]] = yeni
             gorulen.add(v["id"])
 
     kanal_okundu = False
     try:
         isle(akisi_coz(getir(AKIS + "channel_id=" + ayar["kanal_kimligi"])))
         kanal_okundu = True
+        try:
+            yuklemeler_tam = tam_liste(getir("https://www.youtube.com/playlist?list=UU" + ayar["kanal_kimligi"][2:]))
+        except (OSError, ValueError) as hata:
+            uyari.append(f"Yükleme listesi okunamadı, liste dışı kontrolü atlandı: {hata}")
     except (OSError, ET.ParseError) as hata:
         uyari.append(f"Kanal akışı okunamadı, sayfalardan okunuyor: {hata}")
         # Yedek yol: "UU" listesi kanalın bütün yüklemeleridir, en yenisi başta.
         try:
             sayfa = getir("https://www.youtube.com/playlist?list=UU" + ayar["kanal_kimligi"][2:])
             yuklemeler, kartlar = sayfadan_sira(sayfa), listedeki_basliklar(sayfa)
+            yuklemeler_tam = tam_liste(sayfa)
         except (OSError, ValueError) as hata2:
             yuklemeler, kartlar = [], {}
             uyari.append(f"Yükleme listesi okunamadı: {hata2}")
         gorulen.update(v for v in yuklemeler if v in videolar)
         kanal_okundu = bool(yuklemeler)
         for kimlik in yuklemeler:
-            if kimlik in videolar and kimlik in kartlar:
+            if kimlik in videolar and kimlik in kartlar and videolar[kimlik]["baslik"] != kartlar[kimlik]["baslik"]:
                 videolar[kimlik]["baslik"] = kartlar[kimlik]["baslik"]
+                videolar[kimlik]["degisti"] = bugun
         # YouTube sık isteği reddeder: yalnız yeni ya da eksik videoların sayfası, turda en çok 3 tane açılır.
         yeniler = [k for k in yuklemeler if k not in videolar or videolar[k].get("eksik")]
         for i, kimlik in enumerate(yeniler):
@@ -243,8 +269,21 @@ def guncelle(ayar, eski, getir=indir):
         for kimlik in [k for k in videolar if k not in gorulen]:
             if not yayinda_mi(kimlik, getir):
                 del videolar[kimlik]
+    # Liste dışı: video tam yükleme listesinde yoksa artık herkese açık değildir (oEmbed liste dışı videoyu ayırt etmez).
+    # Liste okunamaz ya da eksik görünürse hiçbir işaret değişmez. Konu sayfaları liste dışı videoya bağlıysa yayınlanmaz.
+    if yuklemeler_tam is not None:
+        for kimlik, v in videolar.items():
+            if kimlik in yuklemeler_tam or kimlik in gorulen:
+                v.pop("liste_disi", None)
+            else:
+                v["liste_disi"] = True
     listeler = {k: [v for v in s if v in videolar] for k, s in listeler.items()}
-    return {"videolar": videolar, "listeler": listeler}, uyari
+    sonuc = {"videolar": videolar, "listeler": listeler}
+    # Son başarılı kanal okuması: konu sayfası, yayın günü bu tarihten sonraysa (eski veriyle) yayınlanmaz.
+    dogrulama = simdi.replace(microsecond=0).isoformat() if kanal_okundu else eski.get("son_dogrulama")
+    if dogrulama:
+        sonuc["son_dogrulama"] = dogrulama
+    return sonuc, uyari
 
 
 SAYI = r"([\d.,]+(?: ?(?:bin|milyon|B|Mn))?)"

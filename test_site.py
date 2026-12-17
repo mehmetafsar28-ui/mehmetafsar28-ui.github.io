@@ -96,7 +96,7 @@ class Guncelle(unittest.TestCase):
         ilk = s["videolar"][b]["tarih"]
         s, _ = guncelle.guncelle(AYAR, s, getir(tablo))
         self.assertEqual(s["videolar"][b]["tarih"], ilk)
-        s, _ = guncelle.guncelle(AYAR, s, getir({"channel_id": akis((b, "Yeni", True)), "playlist_id": akis(), "oembed": "{}"}))
+        s, _ = guncelle.guncelle(AYAR, s, getir({"channel_id": akis((b, "Yeni", True)), "playlist_id": akis(), "list=UU1": "", "oembed": "{}"}))
         self.assertNotIn("eksik", s["videolar"][b])
 
     def test_oynatici_bilgisi_yoksa_gorunen_yazidan_okunur(self):
@@ -174,6 +174,251 @@ class Uret(unittest.TestCase):
             for r in ayar["rehberler"]:
                 self.assertIn("/dosya/rehber/" + r["dosya"], sayfa)
                 self.assertTrue((h / "dosya/rehber" / r["dosya"]).read_bytes().startswith(b"%PDF"))
+
+
+KONU = {"slug": "k", "durum": "onayli", "baslik": "Konu", "aciklama": "A.", "kisa_cevap": "**Kısa** cevap <b>x</b> [bak](https://a.org/x) [kötü](javascript:alert(1))",
+        "yayin": "2026-12-10", "guncelleme": "2026-12-12", "videolar": ["v1"],
+        "bolumler": [{"kimlik": "b1", "baslik": "Bölüm", "paragraflar": ["Metin."]}],
+        "tartismali": [{"konu": "Tarih", "metin": "961 ya da 985."}], "cizelge": [{"yil": "961", "olay": "Göç."}],
+        "soy_agaci": {"baslik": "Soy ağacı", "aciklama": "Sade.", "kok": {"ad": "Dede", "cocuklar": [{"ad": "Baba", "cocuklar": [{"ad": "Torun"}]}]}},
+        "gorseller": [], "kaynakca": [{"yazar": "Y", "ad": "Madde", "adres": "https://a.org/m", "yayin": "Ans."}]}
+
+
+def onayla(k, **degisen):
+    """Onaylanmış konu: içerik değiştirilir, sonra imza atılır."""
+    k = dict(k, **degisen)
+    return dict(k, onay_imzasi=uret.konu_imzasi(k))
+
+
+KONU = onayla(KONU)
+
+
+class V12(unittest.TestCase):
+    """Web güncellemesi V1.2: oynatıcı, kapaklar, site haritası, yayın kilidi, ölçüm."""
+
+    def kur(self, ayar=AYAR, konular=None, bugun="2026-12-17", taslaklar=None, veri=None):
+        veri = veri or {"videolar": {"v1": {"baslik": "Bir", "tarih": "2026-12-01T22:30:00+00:00", "aciklama": "a", "short": False},
+                                     "v2": {"baslik": "İki", "tarih": "2026-12-05T10:00:00+00:00", "aciklama": "b", "short": True}},
+                        "listeler": {"PL1": ["v1", "v2"]}, "son_dogrulama": "2026-12-17T09:00:00+00:00"}
+        site = uret.Site(ayar, veri, {"yayinlar": []}, None, konular, bugun, taslaklar)
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        h = Path(t.name) / "y"
+        uret.yaz(site, h)
+        return site, h
+
+    def oku(self, h, yol):
+        return (h / yol).read_text("utf-8")
+
+    def test_oynatici_otomatik_baslatmaz(self):
+        js = (uret.KLASOR / "kaynak/site.js").read_text("utf-8")
+        self.assertNotIn("autoplay=1", js)
+        self.assertNotRegex(js, r'allow = "[^"]*autoplay')
+        self.assertIn("youtube-nocookie.com/embed/", js)
+        _, h = self.kur()
+        sayfa = self.oku(h, "video/v1/index.html")
+        self.assertIn('class="ipucu" hidden', sayfa)
+        self.assertIn('href="https://www.youtube.com/watch?v=v1"', sayfa)
+        self.assertNotIn("autoplay", sayfa)
+
+    def test_kapaklar_kucuk_boyutla_ve_oncelikli(self):
+        _, h = self.kur()
+        ana = self.oku(h, "index.html")
+        ilk = re.search(r'<div class="uzunlar">(.*?)</div>', ana).group(1)
+        self.assertIn("mqdefault.jpg 320w", ilk)
+        self.assertIn("hqdefault.jpg 480w", ilk)
+        self.assertIn("sddefault.jpg 640w", ilk)
+        self.assertNotIn('loading="lazy"', ilk.split("</a>")[0])
+        self.assertIn('fetchpriority="high"', self.oku(h, "video/v1/index.html"))
+        tarih = self.oku(h, "videolar/index.html")
+        self.assertIn('srcset=', tarih)
+
+    def test_site_haritasi_tarihleri_gercek_icerikten(self):
+        site, h = self.kur(konular=[KONU])
+        harita = self.oku(h, "sitemap.xml")
+        tarihler = dict(re.findall(r"<loc>https://ornek.com/([^<]*)</loc><lastmod>([^<]+)</lastmod>", harita))
+        self.assertEqual(tarihler["video/v1/"], "2026-12-01")
+        self.assertEqual(tarihler[""], "2026-12-05")
+        self.assertEqual(tarihler["seri/s/"], "2026-12-05")
+        self.assertEqual(tarihler["konu/k/"], "2026-12-12")
+        for sabit in ("gizlilik/", "iletisim/", "nasil-hazirliyoruz/", "is-birligi/"):
+            self.assertIn(f"<loc>https://ornek.com/{sabit}</loc></url>", harita, "güvenilir tarihi olmayan sayfaya tahmin yazılmaz")
+        _, h2 = self.kur(konular=[KONU], bugun="2027-03-01")
+        self.assertEqual(harita, self.oku(h2, "sitemap.xml"), "derleme günü değişince harita değişmemeli")
+
+    def test_404_kanonik_degil_dizine_girmez(self):
+        _, h = self.kur()
+        sayfa = self.oku(h, "404.html")
+        self.assertNotIn('rel="canonical"', sayfa)
+        self.assertIn('name="robots" content="noindex"', sayfa)
+        self.assertNotIn("404.html", self.oku(h, "sitemap.xml"))
+
+    def test_yayin_kilidi(self):
+        kilitli = [onayla(KONU, slug="taslak", durum="taslak"), onayla(KONU, slug="gelecek", yayin="2027-01-03"),
+                   onayla(KONU, slug="videosuz", videolar=["yok"]), onayla(KONU, slug="bos", videolar=[])]
+        _, h = self.kur(konular=kilitli)
+        for k in kilitli:
+            self.assertFalse((h / "konu" / k["slug"]).exists(), k["slug"])
+        self.assertFalse((h / "konular").exists())
+        for f in h.rglob("*"):
+            if f.is_file() and f.suffix in (".html", ".xml", ".txt"):
+                metin = f.read_text("utf-8")
+                for k in kilitli:
+                    self.assertNotIn(f"/konu/{k['slug']}/", metin, f)
+        self.assertNotIn("/konular/", self.oku(h, "index.html"))
+
+    def test_konu_sayfasi(self):
+        _, h = self.kur(konular=[KONU])
+        sayfa = self.oku(h, "konu/k/index.html")
+        self.assertIn("<b>Kısa</b> cevap &lt;b&gt;x&lt;/b&gt;", sayfa)
+        self.assertIn('href="/dosya/konu.css"', sayfa)
+        self.assertNotIn("konu.css", self.oku(h, "index.html"))
+        self.assertIn('<a href="https://a.org/x" rel="noopener">bak</a>', sayfa)
+        self.assertNotIn('href="javascript', sayfa)
+        self.assertIn('<ul class="agac"><li><span class="ad">Dede</span><ul><li><span class="ad">Baba</span><ul><li>', sayfa)
+        ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', sayfa).group(1))
+        self.assertEqual((ld["@type"], ld["dateModified"], ld["publisher"]["@type"]), ("Article", "2026-12-12", "Organization"))
+        self.assertIn('href="/video/v1/"', sayfa)
+        self.assertIn('href="/konu/k/"', self.oku(h, "video/v1/index.html"))
+        self.assertIn('href="/konu/k/"', self.oku(h, "konular/index.html"))
+        self.assertIn('<a href="/konular/">Konular</a>', self.oku(h, "index.html"))
+
+    def test_taslak_yalniz_yerel_onizleme(self):
+        _, h = self.kur(taslaklar=[dict(KONU, slug="t", durum="taslak")])
+        sayfa = self.oku(h, "taslak/t/index.html")
+        self.assertIn('content="noindex"', sayfa)
+        self.assertIn("TASLAK", sayfa)
+        self.assertNotIn("taslak", self.oku(h, "sitemap.xml"))
+        self.assertNotIn("/konular/", self.oku(h, "index.html"))
+
+    def test_depodaki_konular_yayinlanabilir(self):
+        """Herkese açık depoya yalnız onaylı ve yayınlanmış konular girer; taslaklar depo dışında tutulur."""
+        site = uret.Site(uret.oku("ayarlar.json"), uret.oku("veri.json"), {"yayinlar": []})
+        for k in uret.konulari_oku(uret.KLASOR / "konular"):
+            self.assertEqual(k.get("durum"), "onayli", k.get("slug"))
+            self.assertEqual(k.get("onay_imzasi"), uret.konu_imzasi(k), f"{k.get('slug')}: onaydan sonra değişmiş")
+            self.assertTrue(all(v in site.v for v in k["videolar"]), k.get("slug"))
+
+    def test_olcum_yalniz_anahtarla(self):
+        _, h = self.kur()
+        self.assertNotIn("cloudflareinsights", "".join(f.read_text("utf-8") for f in h.rglob("*.html")))
+        self.assertIn("ziyaretçi takibi yok", self.oku(h, "gizlilik/index.html"))
+        _, h = self.kur(ayar=dict(AYAR, cloudflare_analytics="'><script>x</script>"))
+        self.assertNotIn("cloudflareinsights", self.oku(h, "index.html"))
+        _, h = self.kur(ayar=dict(AYAR, cloudflare_analytics="0123456789abcdef0123456789abcdef"))
+        ana = self.oku(h, "index.html")
+        self.assertRegex(ana, r'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'\{"token": "0123456789abcdef0123456789abcdef"\}\'></script></body>')
+        gizlilik = self.oku(h, "gizlilik/index.html")
+        self.assertIn("Cloudflare Web Analytics", gizlilik)
+        self.assertIn("çerez kullanmaz", gizlilik)
+        self.assertNotIn("ziyaretçi takibi yok", gizlilik)
+
+
+class YayinKilidi(unittest.TestCase):
+    """ChatGPT değerlendirmesi (17 Ara): yayın kilidinin yedi riski."""
+    VERI = {"videolar": {"v1": {"baslik": "Bir", "tarih": "2026-12-01T22:30:00+00:00", "aciklama": "a", "short": False}},
+            "listeler": {"PL1": ["v1"]}, "son_dogrulama": "2026-12-17T09:00:00+00:00"}
+
+    def site(self, veri=None, konular=(KONU,), bugun="2026-12-17"):
+        return uret.Site(AYAR, veri or self.VERI, {"yayinlar": []}, None, list(konular), bugun)
+
+    def uu(self, *kimlikler):
+        return '"numVideosText":{"runs":[{"text":"%d"}]}' % len(kimlikler) + "".join(f'"contentId":"{k}"' for k in kimlikler)
+
+    def test_gizlenen_video_konuyu_kaldirir(self):
+        self.assertEqual(len(self.site().konular), 1)
+        for kod in (401, 403, 404):
+            veri, _ = guncelle.guncelle(AYAR, self.VERI, getir({"channel_id": akis(), "list=UU1": "", "playlist_id": akis(), "oembed": http(kod)}))
+            self.assertNotIn("v1", veri["videolar"], kod)
+            self.assertEqual(self.site(veri).konular, [], kod)
+
+    def test_liste_disina_alinan_video_konuyu_kaldirir_geri_acilinca_doner(self):
+        a, b = "aaaaaaaaaaa", "bbbbbbbbbbb"  # yükleme listesindeki kimlikler 11 karakter
+        veri = {**self.VERI, "videolar": {a: self.VERI["videolar"]["v1"]}}
+        konu = onayla(KONU, videolar=[a])
+        tablo = {"channel_id": akis((b, "İki", True)), "playlist_id": akis(), "oembed": "{}"}
+        veri, _ = guncelle.guncelle(AYAR, veri, getir({**tablo, "list=UU1": self.uu(b)}))
+        self.assertTrue(veri["videolar"][a]["liste_disi"], "oEmbed açık dese de tam listede yoksa liste dışı")
+        self.assertEqual(self.site(veri, (konu,)).konular, [])
+        eksik, _ = guncelle.guncelle(AYAR, veri, getir({**tablo, "list=UU1": self.uu(b, a).replace('"2"', '"3"')}))
+        self.assertTrue(eksik["videolar"][a]["liste_disi"], "eksik okunan liste işareti değiştirmez")
+        veri, _ = guncelle.guncelle(AYAR, veri, getir({**tablo, "list=UU1": self.uu(b, a)}))
+        self.assertNotIn("liste_disi", veri["videolar"][a])
+        self.assertEqual(len(self.site(veri, (konu,)).konular), 1)
+
+    def test_youtube_okunamazsa_eski_veriyle_yeni_konu_acilmaz(self):
+        veri, uyari = guncelle.guncelle(AYAR, self.VERI, getir({"youtube.com": http(500)}))
+        self.assertEqual(veri["son_dogrulama"], self.VERI["son_dogrulama"])
+        self.assertTrue(uyari)
+        yeni = onayla(KONU, slug="yeni", yayin="2026-12-19")
+        site = self.site(veri, (KONU, yeni), bugun="2026-12-20")
+        self.assertEqual([k["slug"] for k in site.konular], ["k"], "doğrulamadan önce yayınlanmış konu kalır, sonrası beklemede")
+        veri["son_dogrulama"] = "2026-12-19T21:30:00+00:00"  # Türkiye saatiyle 20 Aralık
+        self.assertEqual([k["slug"] for k in self.site(veri, (KONU, yeni), bugun="2026-12-20").konular], ["yeni", "k"])
+        eski_veri = {k: v for k, v in self.VERI.items() if k != "son_dogrulama"}
+        self.assertEqual(self.site(eski_veri).konular, [], "hiç doğrulanmamış veriyle konu açılmaz")
+
+    def test_adres_cakismasi_ve_gecersiz_adres_derlemeyi_durdurur(self):
+        for konular in ((KONU, KONU), (onayla(KONU, slug="Türk Devleti"),), (onayla(KONU, slug="../x"),)):
+            with self.assertRaises(ValueError):
+                self.site(konular=konular)
+
+    def test_onaydan_sonra_degisen_metin_yayinlanmaz(self):
+        degisik = dict(KONU, kisa_cevap=KONU["kisa_cevap"] + " Ek cümle.")
+        self.assertEqual(self.site(konular=(degisik,)).konular, [])
+        self.assertEqual(self.site(konular=(dict(KONU, onay_imzasi=None),)).konular, [])
+        self.assertEqual(len(self.site(konular=(onayla(degisik),)).konular), 1, "yeniden onaylanınca açılır")
+
+    def test_eski_derleme_ciktisi_temizlenir(self):
+        with tempfile.TemporaryDirectory() as t:
+            h = Path(t) / "y"
+            uret.yaz(self.site(), h)
+            self.assertTrue((h / "konu/k/index.html").exists())
+            (h / "taslak/eski").mkdir(parents=True)
+            (h / "taslak/eski/index.html").write_text("eski taslak", "utf-8")
+            uret.yaz(self.site(konular=()), h)
+            self.assertFalse((h / "konu").exists())
+            self.assertFalse((h / "taslak").exists())
+
+    def test_taslak_klasoru_depo_icinde_olamaz(self):
+        with self.assertRaises(ValueError):
+            uret.taslak_klasoru(uret.KLASOR / "konular")
+        with tempfile.TemporaryDirectory() as t:
+            self.assertEqual(uret.taslak_klasoru(t), Path(t).resolve())
+        self.assertIsNone(uret.taslak_klasoru(""))
+
+    def test_git_gecmisinde_onaysiz_konu_yok(self):
+        """Herkese açık depo geçmişinde onaysız ya da imzası tutmayan konu dosyası hiç olmamalı."""
+        import subprocess
+        try:
+            commitler = subprocess.run(["git", "log", "--all", "--format=%H", "--", "konular"], cwd=uret.KLASOR,
+                                       capture_output=True, text=True, check=True).stdout.split()
+        except (OSError, subprocess.CalledProcessError):
+            self.skipTest("git yok")
+        for c in commitler:
+            dosyalar = subprocess.run(["git", "ls-tree", "-r", "--name-only", c, "konular"], cwd=uret.KLASOR,
+                                      capture_output=True, text=True).stdout.split()
+            for f in dosyalar:
+                k = json.loads(subprocess.run(["git", "show", f"{c}:{f}"], cwd=uret.KLASOR, capture_output=True).stdout.decode("utf-8"))
+                self.assertEqual((k.get("durum"), k.get("onay_imzasi")), ("onayli", uret.konu_imzasi(k)), f"{c[:7]} {f}")
+
+    def test_aciklama_degisince_tarih_kaydedilir(self):
+        simdi = guncelle.datetime(2026, 12, 20, 8, tzinfo=guncelle.timezone.utc)
+        tablo = {"list=UU1": "", "playlist_id": akis(), "oembed": "{}"}
+        ayni, _ = guncelle.guncelle(AYAR, self.VERI, getir({**tablo, "channel_id": akis(("v1", "Bir", False))}), simdi)
+        self.assertNotIn("degisti", ayni["videolar"]["v1"])
+        degisen, _ = guncelle.guncelle(AYAR, self.VERI, getir({**tablo, "channel_id": akis(("v1", "Bir (yeni ad)", False))}), simdi)
+        self.assertEqual(degisen["videolar"]["v1"]["degisti"], "2026-12-20")
+        sonra, _ = guncelle.guncelle(AYAR, degisen, getir({**tablo, "channel_id": akis(("v1", "Bir (yeni ad)", False))}))
+        self.assertEqual(sonra["videolar"]["v1"]["degisti"], "2026-12-20", "değişmeyen video tarihini korur")
+        self.assertEqual(self.site(degisen).son_degisim("video/v1/"), "2026-12-20")
+        self.assertEqual(self.site(degisen).son_degisim("gizlilik/"), None)
+
+    def test_tam_liste_sayiyla_dogrulanir(self):
+        self.assertEqual(guncelle.tam_liste(self.uu("aaaaaaaaaaa", "bbbbbbbbbbb")), ["aaaaaaaaaaa", "bbbbbbbbbbb"])
+        self.assertIsNone(guncelle.tam_liste(self.uu("aaaaaaaaaaa", "bbbbbbbbbbb").replace('"2"', '"3"')))
+        self.assertIsNone(guncelle.tam_liste('"contentId":"aaaaaaaaaaa"'))
+        self.assertIsNone(guncelle.tam_liste(""))
 
 
 if __name__ == "__main__":

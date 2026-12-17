@@ -3,3 +3,7 @@ __pycache__/
 TASARIM.md
 ALAN-ADI-ONIZLE.bat
 ONIZLE.bat
+# Konu taslaklari depoya girmez; yerel onizleme GG404_TASLAK ile depo disindan yapilir
+taslak/
+konu-taslaklari/
+*-taslak.json
