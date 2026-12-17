@@ -180,7 +180,7 @@ KONU = {"slug": "k", "durum": "onayli", "baslik": "Konu", "aciklama": "A.", "kis
         "yayin": "2026-12-10", "guncelleme": "2026-12-12", "videolar": ["v1"],
         "bolumler": [{"kimlik": "b1", "baslik": "Bölüm", "paragraflar": ["Metin."]}],
         "tartismali": [{"konu": "Tarih", "metin": "961 ya da 985."}], "cizelge": [{"yil": "961", "olay": "Göç."}],
-        "soy_agaci": {"baslik": "Soy ağacı", "aciklama": "Sade.", "kok": {"ad": "Dede", "cocuklar": [{"ad": "Baba", "cocuklar": [{"ad": "Torun"}]}]}},
+        "soy_agaci": {"baslik": "Soy ağacı", "aciklama": "Sade.", "kok": {"ad": "Dede", "cocuklar": [{"ad": "Baba", "cocuklar": [{"ad": "Torun", "not": "yaklaşık 1029", "kaynak": [1]}]}]}},
         "gorseller": [], "kaynakca": [{"yazar": "Y", "ad": "Madde", "adres": "https://a.org/m", "yayin": "Ans."}]}
 
 
@@ -274,6 +274,7 @@ class V12(unittest.TestCase):
         self.assertIn('href="/dosya/konu.css"', sayfa)
         self.assertNotIn("konu.css", self.oku(h, "index.html"))
         self.assertIn('<a href="https://a.org/x" rel="noopener">bak</a>', sayfa)
+        self.assertIn('<span class="not">yaklaşık 1029</span> <sup class="kn">[<a href="#kaynak-1">1</a>]</sup>', sayfa)
         self.assertNotIn('href="javascript', sayfa)
         self.assertIn('<ul class="agac"><li><span class="ad">Dede</span><ul><li><span class="ad">Baba</span><ul><li>', sayfa)
         ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', sayfa).group(1))

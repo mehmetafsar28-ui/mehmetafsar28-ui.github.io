@@ -418,6 +418,7 @@ class Site:
     def agac(self, dugum):
         """Soy ağacı: iç içe liste. JavaScript'siz, ekran okuyucuyla okunur, dar ekranda sola yaslı kalır."""
         not_ = f' <span class="not">{escape(dugum["not"])}</span>' if dugum.get("not") else ""
+        not_ += kaynak_no(dugum.get("kaynak"))
         alt = "".join(self.agac(c) for c in dugum.get("cocuklar", []))
         return f'<li><span class="ad">{escape(dugum["ad"])}</span>{not_}{f"<ul>{alt}</ul>" if alt else ""}</li>'
 

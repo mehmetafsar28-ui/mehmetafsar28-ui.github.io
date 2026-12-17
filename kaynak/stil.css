@@ -175,8 +175,8 @@ html{scroll-padding-top:7rem}
 .ust .dugme{padding-inline:.85rem;font-size:.95rem}
 .sosyal{margin:0 -.5rem 0 -.4rem}
 .ust nav{order:3;width:100%}
-.ust nav{justify-content:space-between;gap:.6rem}
-.ust nav a{padding:.5rem 0;font-size:min(1.0625rem,4.3vw)}
+.ust nav{justify-content:space-between;gap:.35rem}
+.ust nav a{padding:.5rem 0;font-size:min(1.0625rem,3.9vw)}
 .donemler{top:6.1rem}
 .donem,.olay{scroll-margin-top:10.5rem}
 .olay{grid-template-columns:minmax(0,1fr);gap:.9rem;padding-left:1.5rem}
