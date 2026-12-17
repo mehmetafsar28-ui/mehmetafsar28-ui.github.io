@@ -420,7 +420,8 @@ class Site:
         not_ = f' <span class="not">{escape(dugum["not"])}</span>' if dugum.get("not") else ""
         not_ += kaynak_no(dugum.get("kaynak"))
         alt = "".join(self.agac(c) for c in dugum.get("cocuklar", []))
-        return f'<li><span class="ad">{escape(dugum["ad"])}</span>{not_}{f"<ul>{alt}</ul>" if alt else ""}</li>'
+        kol = f' class="kol-{escape(dugum["kol"])}"' if dugum.get("kol") in ("bozok", "ucok") else ""  # Oğuz kolları renkle ayrılır
+        return f'<li{kol}><span class="ad">{escape(dugum["ad"])}</span>{not_}{f"<ul>{alt}</ul>" if alt else ""}</li>'
 
     def konu(self, k):
         a = self.ayar

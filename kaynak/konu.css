@@ -28,3 +28,7 @@
 .kn{font-size:.75em;font-weight:800}
 .kn a{color:var(--sari)}
 .duz .kaynakca{padding-left:1.6rem;list-style:decimal}
+.agac .kol-bozok>.ad,.agac .kol-ucok>.ad{color:#fff;padding:.1rem .5rem;border-radius:.35rem}
+.agac .kol-bozok>.ad{background:#2f5d8a}.agac .kol-ucok>.ad{background:#a33a30}
+.duz .agac .kol-bozok ul{border-left-color:#5b8fc7}.duz .agac .kol-ucok ul{border-left-color:#d0665b}
+.agac .kol-bozok ul li::before{border-top-color:#5b8fc7}.agac .kol-ucok ul li::before{border-top-color:#d0665b}
