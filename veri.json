@@ -87,6 +87,7 @@
   "instagram": "502",
   "youtube": "1,07 bin"
  },
+ "son_dogrulama": "2026-12-17T13:45:40+00:00",
  "videolar": {
   "-32WWYXpe_o": {
    "aciklama": "Estonya, kişi başına gayrisafi yurt içi hasılada 2021'de Letonya'nın yüzde 20, 2025'te yüzde 7 önündeydi. Bu süredeki değişime üretim ve nüfus açısından bakıyoruz.\n\nKaynak: Dünya Bankası, 11 Kasım 2026 güncellemesi. Satın alma gücü paritesi (SGP) ile, sabit 2021 uluslararası doları. Nüfus verileri de Dünya Bankası'ndan. Yüzdeler kendi hesabımız.\nYüzde 59 ve yüzde 41, farktaki daralmanın logaritmik ayrıştırmasıdır. Neden-sonuç kanıtı değildir. Kişi başına gayrisafi yurt içi hasıla, maaş demek değildir. Veriler sonradan güncellenebilir.\nhttps://api.worldbank.org/v2/country/EST;LVA/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=200&date=2000:2025\nhttps://api.worldbank.org/v2/country/EST;LVA/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2025\n\nAnlatıcı sesi yapay zekâyla üretildi. Araştırma, metin ve grafiklerin hazırlanmasında da yapay zekâdan yararlanıldı.\nSes modeli: yazgı-tts-1, Erkam Kavak (Apache 2.0)\nhttps://huggingface.co/erkamk/yazgi-tts-1",
