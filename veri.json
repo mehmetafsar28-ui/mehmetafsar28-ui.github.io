@@ -3,6 +3,7 @@
   "PLAYb_i6NpQNk": [
    "v1nuaZmNNos",
    "_gDjUDiQtuY",
+   "pN69daxKoAY",
    "ELmMwl_XUgE",
    "nr7oO0Kj_Mo",
    "LsK90ggn3zU"
@@ -88,7 +89,7 @@
   "instagram": "502",
   "youtube": "1,07 bin"
  },
- "son_dogrulama": "2026-12-18T16:40:15+00:00",
+ "son_dogrulama": "2026-12-18T17:39:03+00:00",
  "videolar": {
   "-32WWYXpe_o": {
    "aciklama": "Estonya, kişi başına gayrisafi yurt içi hasılada 2021'de Letonya'nın yüzde 20, 2025'te yüzde 7 önündeydi. Bu süredeki değişime üretim ve nüfus açısından bakıyoruz.\n\nKaynak: Dünya Bankası, 11 Kasım 2026 güncellemesi. Satın alma gücü paritesi (SGP) ile, sabit 2021 uluslararası doları. Nüfus verileri de Dünya Bankası'ndan. Yüzdeler kendi hesabımız.\nYüzde 59 ve yüzde 41, farktaki daralmanın logaritmik ayrıştırmasıdır. Neden-sonuç kanıtı değildir. Kişi başına gayrisafi yurt içi hasıla, maaş demek değildir. Veriler sonradan güncellenebilir.\nhttps://api.worldbank.org/v2/country/EST;LVA/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=200&date=2000:2025\nhttps://api.worldbank.org/v2/country/EST;LVA/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2025\n\nAnlatıcı sesi yapay zekâyla üretildi. Araştırma, metin ve grafiklerin hazırlanmasında da yapay zekâdan yararlanıldı.\nSes modeli: yazgı-tts-1, Erkam Kavak (Apache 2.0)\nhttps://huggingface.co/erkamk/yazgi-tts-1",
@@ -359,6 +360,12 @@
    "baslik": "Astronotun Ay'da Açtığı Kapı",
    "short": true,
    "tarih": "2026-11-30T11:43:44+00:00"
+  },
+  "pN69daxKoAY": {
+   "aciklama": "Anlatıya göre Gazneli Mahmud'un esir aldığı Arslan Yabgu, yeğenleri Tuğrul Bey ve Çağrı Bey'e küçük bir dikiş aleti gönderdi: bir biz. Bu, gizli bir mesajdı. Dört yıl bile geçmeden Tuğrul Bey, Gazneli sultanının tahtına oturacaktı.\n\nMesaj ne demekti? Cevap uzun videoda: Selçuklular (2. Bölüm): Horasan'a Geçiş ve İlk Zaferler\nhttps://youtu.be/_gDjUDiQtuY\n\nDizinin devamı için abone ol, beğen ve bildirimleri aç.\n\nGörseller yapay zekâyla üretilmiş temsilî çizimlerdir.\n\n#Selçuklular #Tarih #TürkTarihi #shorts",
+   "baslik": "Arslan Yabgu Yeğenlerine Neden Bir Biz Gönderdi?",
+   "short": true,
+   "tarih": "2026-12-18T17:00:14+00:00"
   },
   "pmowlQVpUS4": {
    "aciklama": "#letonya #estonya #baltık #ekonomi #veri\n\n2021'de Estonya, kişi başına gayrisafi yurt içi hasılada Letonya'nın yüzde 20 önündeydi. 2025'te fark yüzde 7'ye indi.\nLetonya mı hızlandı, Estonya mı yavaşladı, yoksa gözden kaçan başka bir şey mi var? Cevabı verilerle arıyoruz.\n\nBÖLÜMLER\n00:00 Ne değişti?\n00:20 Neyi ölçüyoruz?\n00:48 2000'den 2007'ye\n01:07 Küresel kriz\n01:31 2021'e kadar\n01:54 2021'den sonra\n02:19 Nüfus neden önemli?\n03:22 Yüzde 59 ve yüzde 41\n03:46 Estonya'da ne oldu?\n04:27 Letonya'da ne oldu?\n04:54 Ölçü değişince\n05:14 Sonuç\n\nKAYNAKLAR\nDünya Bankası verileri (11 Kasım 2026 güncellemesi):\nKişi başına gayrisafi yurt içi hasıla, satın alma gücü paritesi (SGP) ile:\nhttps://api.worldbank.org/v2/country/EST;LVA/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=200&date=2000:2025\n\nKişi başına gayrisafi yurt içi hasıla, sabit 2015 ABD doları ile:\nhttps://api.worldbank.org/v2/country/EST;LVA/indicator/NY.GDP.PCAP.KD?format=json&per_page=200&date=2000:2025\nNüfus:\nhttps://api.worldbank.org/v2/country/EST;LVA/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2025\nOSW, Ocak 2026:\nhttps://www.osw.waw.pl/en/publikacje/osw-commentary/2026-01-07/economies-baltic-states-recession-stagnation-and-acceleration\nEstonya Merkez Bankası, 2023:\nhttps://www.eestipank.ee/en/press/fall-exports-hurting-gdp-01032023\nIMF, 2024:\nhttps://www.imf.org/-/media/files/publications/cr/2024/english/1estea2024002.pdf.md\n\nHESAPLAMA NOTU\nYüzde farkları ve toplam gayrisafi yurt içi hasıladaki değişimi, Dünya Bankası verileriyle biz hesapladık. Yüzde 59 ve yüzde 41, farktaki daralmanın logaritmik ayrıştırmasıdır. Hangi parçalardan oluştuğunu gösterir, neden-sonuç kanıtı değildir. Kişi başına gayrisafi yurt içi hasıla, maaş veya kişisel gelir demek değildir. Veriler sonradan güncellenebilir. Bu video yatırım tavsiyesi değildir.\n\nYAPAY ZEKÂ BİLGİSİ\nBu videodaki anlatıcı sesi yapay zekâyla üretildi. Araştırma, senaryo ve grafiklerin hazırlanmasında da yapay zekâdan yararlanıldı.\nSes modeli: yazgı-tts-1, Erkam Kavak (Apache 2.0)\nhttps://huggingface.co/erkamk/yazgi-tts-1\nModelin eğitim verileri ve kaynak bilgileri:\nhttps://huggingface.co/erkamk/yazgi-tts-1/blob/main/NOTICE\nhttps://huggingface.co/erkamk/yazgi-tts-1/blob/main/ATTRIBUTION.md",
