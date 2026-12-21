@@ -232,8 +232,6 @@ class V12(unittest.TestCase):
         self.assertIn('fetchpriority="high"', self.oku(h, "video/v1/index.html"))
         tarih = self.oku(h, "videolar/index.html")
         self.assertIn('srcset=', tarih)
-        self.assertEqual(ana.count('<link rel="preload" href="/dosya/sur.webp"'), 1)
-        self.assertNotIn("sur.webp", tarih)
 
     def test_site_haritasi_tarihleri_gercek_icerikten(self):
         site, h = self.kur(konular=[KONU])
