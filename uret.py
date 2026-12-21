@@ -81,6 +81,8 @@ BOY_LISTE = "(max-width:760px) 86vw, 24.5rem"
 BOY_BUYUK = "(max-width:760px) 86vw, 58vw"
 BOY_KUCUK = "(max-width:760px) 45vw, 13rem"
 BOY_TARIH = "(max-width:760px) 78vw, 24rem"
+# Ana sayfanın en büyük görseli (LCP) CSS'teki url(sur.webp); CSS beklenmeden aynı adresten önceden yüklenir (tek indirme).
+GIRIS_ONYUKLE = '<link rel="preload" href="/dosya/sur.webp" as="image" fetchpriority="high">'
 
 
 def kapak_img(d, boy=BOY_LISTE, tembel=True, oncelik=False):
@@ -267,7 +269,7 @@ class Site:
 <script type="application/json" id="kimlikler">{json_gom([d["id"] for d in self.yeni])}</script>"""
         return self.sayfa("/", "Gerçek Gibi 404: tarihten ve deneylerden şaşırtıcı hikâyeler",
                           "Türk ve Osmanlı tarihi, bilgisayar deneyleri ve şaşırtıcı gerçek hikâyeler. Gerçek Gibi 404 kanalının bütün videoları ve serileri.",
-                          govde, "ana")
+                          govde, "ana", ek_bas=GIRIS_ONYUKLE)
 
     def tarih_seridi(self):
         if not self.olaylar:
