@@ -180,6 +180,13 @@ class Site:
     def video_konulari(self, kimlik):
         return [k for k in self.konular if kimlik in k["videolar"]]
 
+    def konu_kutusu(self, konular, baslik, kimlik):
+        """Konu yazılarına doğrudan bağlantı (ana sayfa, seri ve konu sayfaları). Konu yoksa hiçbir şey eklenmez."""
+        if not konular:
+            return ""
+        liste = "".join(f'<li><a href="/konu/{k["slug"]}/">{escape(k["baslik"])}</a><p>{escape(k["aciklama"])}</p></li>' for k in konular)
+        return f'<section class="bolum konu-kutusu" aria-labelledby="{kimlik}"><h2 id="{kimlik}">{baslik}</h2><ul>{liste}</ul></section>'
+
     def tarihle(self, tarih):
         """Aynı yılın videoları tek olayda birleşir, olaylar eskiden yeniye sıralanır."""
         yillar = {o["id"]: (o["yil"], o.get("yazi") or str(o["yil"])) for o in tarih["olaylar"]}
@@ -257,7 +264,7 @@ class Site:
 <section class="yayin" id="yayin" hidden aria-label="Yayın saatleri"><div class="siradaki"><h2>Sıradaki yayın</h2><p class="ne-zaman"></p><p class="kalan"></p></div><ol class="sonrakiler"></ol></section>
 <section class="bolum" id="son"><h2>Son uzun videolar</h2><div class="uzunlar">{"".join(self.kart(d, boy=BOY_BUYUK if i == 0 else BOY_KUCUK, tembel=i > 0) for i, d in enumerate(uzun))}</div></section>
 <section class="bolum"><div class="baslik-satiri"><h2>Son Shorts</h2><a href="/videolar/?tur=kisa">Bütün Shorts videoları</a></div><div class="kisalar" tabindex="0" role="region" aria-label="Son Shorts">{"".join(self.kart(d, boy=BOY_KUCUK) for d in kisa)}</div></section>
-{self.tarih_seridi()}<section class="bolum" id="seriler"><h2>Seriler</h2>{gruplar}</section>
+{self.konu_kutusu(self.konular[:4], "Yazıyla oku", "yazilar")}{self.tarih_seridi()}<section class="bolum" id="seriler"><h2>Seriler</h2>{gruplar}</section>
 <section class="hakkinda" id="hakkinda"><div><h2>Hakkında</h2>
 <p>Gerçek Gibi 404 iki tür hikâye anlatır: tarihte yaşanmış olaylar ve bilgisayarda çalıştırılan deneyler.</p>
 <p>Tarih videolarındaki çizimler temsilîdir. Deney videoları bir bilgisayar modelidir; sonuçları gerçek hayat için tavsiye değildir. Yapay zekâyı nerede kullandığımızı <a href="/nasil-hazirliyoruz/">Nasıl hazırlıyoruz?</a> sayfasında anlattık.</p>
@@ -309,8 +316,9 @@ class Site:
     def seri(self, s):
         kartlar = "".join(f"<li>{self.kart(self.v[k], i if s['sirali'] else None, 'h2', tembel=i > 2)}</li>"
                           for i, k in enumerate(s["videolar"], 1))
+        yazilar = [k for k in self.konular if set(k["videolar"]) & set(s["videolar"])]
         govde = f"""<section class="bolum ilk"><a class="geri" href="/#seriler">Bütün seriler</a><h1>{escape(s['ad'])}</h1><p class="aciklama">{escape(s['aciklama'])}</p>
-<ul class="liste">{kartlar}</ul></section>"""
+<ul class="liste">{kartlar}</ul></section>{self.konu_kutusu(yazilar, "Bu serinin yazıları", "yazilar")}"""
         return self.sayfa(f"/seri/{s['slug']}/", s["ad"], f"{s['aciklama']} Serinin bütün videoları sırasıyla.", govde)
 
     def video(self, d):
@@ -445,6 +453,7 @@ class Site:
               "image": [a["adres"] + "/dosya/konu/" + g["dosya"] for g in k.get("gorseller", [])] or [a["adres"] + "/dosya/paylasim.jpg"],
               "citation": [x["adres"] for x in k.get("kaynakca", [])]}
         taslak = '<p class="taslak" role="note">TASLAK: Bu sayfa yalnız yerel önizlemedir, yayınlanmadı.</p>' if k.get("taslak") else ""
+        diger = [x for x in self.konular if x["slug"] != k["slug"]][:4]
         govde = f"""<article class="bolum ilk duz konu">{taslak}<a class="geri" href="/konular/">Bütün konular</a><h1>{escape(k['baslik'])}</h1>
 <p class="kunye">Güncelleme: <time datetime="{k['guncelleme']}">{tarih_yaz(k['guncelleme'] + 'T12:00:00+03:00')}</time></p>
 <section class="kisa-cevap" aria-labelledby="kisa-cevap"><h2 id="kisa-cevap">Kısa cevap</h2><p>{satir(k['kisa_cevap'])}{kaynak_no(k.get('kisa_cevap_kaynak'))}</p></section>
@@ -456,7 +465,7 @@ class Site:
 <h2 id="videolar">Bu konudaki videolar</h2><ul class="liste">{videolar}</ul>
 <h2 id="kaynakca">Kaynakça</h2><ol class="kaynakca">{kaynak}</ol>
 <p class="not">{satir(k.get('kaynak_notu', ''))}</p>
-<p>Bir hata gördüysen <a href="/iletisim/">Bize ulaşın</a> sayfasından kaynağıyla birlikte yaz.</p></article>
+<p>Bir hata gördüysen <a href="/iletisim/">Bize ulaşın</a> sayfasından kaynağıyla birlikte yaz.</p></article>{self.konu_kutusu(diger, "Diğer konular", "diger-konular")}
 <script type="application/ld+json">{json_gom(ld)}</script>"""
         return self.sayfa(yol, k["baslik"], k["aciklama"], govde, tur="article",
                           ek_bas='<link rel="stylesheet" href="/dosya/konu.css">' + ('<meta name="robots" content="noindex">' if k.get("taslak") else ""))

@@ -198,3 +198,7 @@ html{scroll-padding-top:7rem}
 .suz input[type=search]{flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.konu-kutusu ul{list-style:none;margin:0;padding:0}
+.konu-kutusu li{padding:1rem 0;border-bottom:1px solid #2a3f6c}
+.konu-kutusu li a{font-size:1.15rem;font-weight:800}
+.konu-kutusu li p{margin:.3rem 0 0;max-width:46rem}

@@ -294,6 +294,22 @@ class V12(unittest.TestCase):
         self.assertNotIn("taslak", self.oku(h, "sitemap.xml"))
         self.assertNotIn("/konular/", self.oku(h, "index.html"))
 
+    def test_konu_yazilarina_dogrudan_baglanti(self):
+        kok = Path(uret.__file__).parent
+        oku = lambda ad: json.loads((kok / ad).read_text("utf-8"))
+        konular = [json.loads(p.read_text("utf-8")) for p in sorted((kok / "konular").glob("*.json"))]
+        s = uret.Site(oku("ayarlar.json"), oku("veri.json"), oku("takvim.json"), konular=konular)
+        self.assertTrue(s.konular)
+        for k in s.konular:
+            bag = f'href="/konu/{k["slug"]}/"'
+            self.assertIn(bag, s.anasayfa())
+            for seri in s.seriler:
+                self.assertEqual(bag in s.seri(seri), bool(set(k["videolar"]) & set(seri["videolar"])))
+            for d in s.konular:
+                if d is not k:
+                    self.assertIn(bag, s.konu(d))
+        self.assertNotIn("konu-kutusu", uret.Site(oku("ayarlar.json"), oku("veri.json"), oku("takvim.json")).anasayfa())
+
     def test_depodaki_konular_yayinlanabilir(self):
         """Herkese açık depoya yalnız onaylı ve yayınlanmış konular girer; taslaklar depo dışında tutulur."""
         site = uret.Site(uret.oku("ayarlar.json"), uret.oku("veri.json"), {"yayinlar": []})
