@@ -26,6 +26,7 @@ MASKOT = """<svg class="maskot" viewBox="140 110 800 {yuk}" aria-hidden="true">
 <path d="M475 731Q540 780 605 731" fill="none" stroke="#3d1f0f" stroke-width="17"/></svg>"""
 
 
+ABONE_EKI = {"youtube": "?sub_confirmation=1"}  # kanal bağlantısı abone ol penceresiyle açılır
 YT_LOGO = '<svg class="logo" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#f03"/><path d="M11.2 5.7v8.6l7.4-4.3z" fill="#fff"/></svg>'
 IG_LOGO = ('<svg class="logo ig" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1">'
            '<rect x="2" y="2" width="20" height="20" rx="5.8"/><circle cx="12" cy="12" r="4.7"/><circle cx="17.7" cy="6.3" r="1.35" fill="currentColor" stroke="none"/></svg>')
@@ -229,7 +230,7 @@ class Site:
 <a class="sosyal" href="{a['instagram']}" aria-label="Instagram">{IG_LOGO}</a>
 <a class="dugme abone" href="{a['youtube']}?sub_confirmation=1" aria-label="YouTube'da abone ol">{YT_LOGO}Abone ol</a></header>
 <main id="icerik">{govde}</main>
-<footer class="alt"><p>Gerçek Gibi 404</p><nav aria-label="Alt menü"><a href="{a['youtube']}">{YT_LOGO}YouTube</a><a href="{a['instagram']}">{IG_LOGO}Instagram</a>{f'<a href="mailto:{a["eposta"]}">{a["eposta"]}</a>' if a.get("eposta") else ""}<a href="/iletisim/">Bize ulaşın</a>{'<a href="/rehberler/">Rehberler</a>' if a.get("rehberler") else ""}<a href="/is-birligi/">İş birliği</a><a href="/nasil-hazirliyoruz/">Nasıl hazırlıyoruz?</a><a href="/gizlilik/">Gizlilik</a></nav></footer>
+<footer class="alt"><p>Gerçek Gibi 404</p><nav aria-label="Alt menü"><a href="{a['youtube']}?sub_confirmation=1">{YT_LOGO}YouTube</a><a href="{a['instagram']}">{IG_LOGO}Instagram</a>{f'<a href="mailto:{a["eposta"]}">{a["eposta"]}</a>' if a.get("eposta") else ""}<a href="/iletisim/">Bize ulaşın</a>{'<a href="/rehberler/">Rehberler</a>' if a.get("rehberler") else ""}<a href="/is-birligi/">İş birliği</a><a href="/nasil-hazirliyoruz/">Nasıl hazırlıyoruz?</a><a href="/gizlilik/">Gizlilik</a></nav></footer>
 {self.olcum()}</body></html>"""
 
     def kart(self, d, sira=None, etiket="h3", boy=BOY_LISTE, tembel=True):
@@ -254,7 +255,7 @@ class Site:
             if kutular:
                 gruplar += f'<section class="grup"><h3>{escape(g["ad"])}</h3><div class="seriler">{kutular}</div></section>'
         takvim = [{**y, "zaman": y["zaman"] + ":00+03:00" if "T" in y["zaman"] else y["zaman"]} for y in self.takvim["yayinlar"]]
-        sayac = "".join(f'<a href="{a[ad]}">{logo}<b>{escape(self.sayac[ad])}</b> {birim}</a>'
+        sayac = "".join(f'<a href="{a[ad]}{ABONE_EKI.get(ad, "")}">{logo}<b>{escape(self.sayac[ad])}</b> {birim}</a>'
                         for ad, logo, birim in (("youtube", YT_LOGO, "abone"), ("instagram", IG_LOGO, "takipçi")) if self.sayac.get(ad))
         sayac = f'<p class="sayac">{sayac}</p>' if sayac else ""
         govde = f"""<section class="giris"><div class="giris-ic"><h1>Tarihten ve deneylerden şaşırtıcı hikâyeler</h1>
@@ -371,7 +372,7 @@ class Site:
 {f'<h2>E-posta</h2><p><a class="dugme" href="mailto:{posta}">{posta}</a></p><p>Gelen her mesajı okuyoruz.</p>' if posta else ""}
 <h2>İş birliği ve sponsorluk</h2><p>Marka, kurum ya da sponsorluk teklifin varsa önce kanal bilgilerine ve rakamlara göz at. Teklifinde kendini ve düşündüğün iş birliğini kısaca anlat.</p><p><a class="dugme" href="/is-birligi/">İş birliği sayfası</a></p>
 <h2>Sosyal medya</h2><p>Video konusu önermek için bir videonun <a href="{a['youtube']}">YouTube</a> yorumlarına yazabilir ya da <a href="{a['instagram']}">Instagram</a>'dan mesaj gönderebilirsin.</p>
-<p><a class="dugme ikinci" href="{a['youtube']}">{YT_LOGO}YouTube</a> <a class="dugme ikinci" href="{a['instagram']}">{IG_LOGO}Instagram</a></p>
+<p><a class="dugme ikinci" href="{a['youtube']}?sub_confirmation=1">{YT_LOGO}YouTube</a> <a class="dugme ikinci" href="{a['instagram']}">{IG_LOGO}Instagram</a></p>
 <h2>Bir hata mı gördün?</h2><p>Bir videoda yanlış bilgi fark ettiysen videonun adını ve hatayı e-postayla gönder. Kontrol edip gerekirse düzeltiyoruz.</p></section>"""
         return self.sayfa("/iletisim/", "Bize ulaşın", "Gerçek Gibi 404 ile iletişim: e-posta, YouTube ve Instagram.", govde)
 
